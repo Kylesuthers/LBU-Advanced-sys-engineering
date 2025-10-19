@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36429.23 d17.14
+VisualStudioVersion = 17.14.36429.23
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSEappMain", "BOOSEappMain.csproj", "{34F58987-77EE-4BAE-B37E-2D9E3572105F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSEAppFinal", "..\BOOSEAppFinal\BOOSEAppFinal.csproj", "{1B410136-E95C-4B92-A968-59BE2209FBFD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,10 +11,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{34F58987-77EE-4BAE-B37E-2D9E3572105F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{34F58987-77EE-4BAE-B37E-2D9E3572105F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{34F58987-77EE-4BAE-B37E-2D9E3572105F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{34F58987-77EE-4BAE-B37E-2D9E3572105F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1B410136-E95C-4B92-A968-59BE2209FBFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B410136-E95C-4B92-A968-59BE2209FBFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B410136-E95C-4B92-A968-59BE2209FBFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B410136-E95C-4B92-A968-59BE2209FBFD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
