@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            programlabel = new Label();
+            programLabel = new Label();
             outputLabel = new Label();
             programBox = new TextBox();
             outputBox = new TextBox();
@@ -37,22 +37,21 @@
             ((System.ComponentModel.ISupportInitialize)canvasBox).BeginInit();
             SuspendLayout();
             // 
-            // programlabel
+            // programLabel
             // 
-            programlabel.AutoSize = true;
-            programlabel.Dock = DockStyle.Top;
-            programlabel.Location = new Point(0, 0);
-            programlabel.Name = "programlabel";
-            programlabel.Size = new Size(84, 15);
-            programlabel.TabIndex = 0;
-            programlabel.Text = "Program Label";
-            programlabel.Click += programlabel_Click;
+            programLabel.AutoSize = true;
+            programLabel.Dock = DockStyle.Top;
+            programLabel.Location = new Point(0, 0);
+            programLabel.Name = "programLabel";
+            programLabel.Size = new Size(84, 15);
+            programLabel.TabIndex = 0;
+            programLabel.Text = "Program Label";
+            programLabel.Click += programLabel_Click;
             // 
             // outputLabel
             // 
             outputLabel.AutoSize = true;
-            outputLabel.Dock = DockStyle.Bottom;
-            outputLabel.Location = new Point(0, 435);
+            outputLabel.Location = new Point(695, 405);
             outputLabel.Name = "outputLabel";
             outputLabel.Size = new Size(80, 15);
             outputLabel.TabIndex = 1;
@@ -61,42 +60,44 @@
             // programBox
             // 
             programBox.Anchor = AnchorStyles.None;
-            programBox.Location = new Point(12, 44);
+            programBox.Location = new Point(12, 64);
             programBox.Multiline = true;
             programBox.Name = "programBox";
             programBox.ScrollBars = ScrollBars.Vertical;
-            programBox.Size = new Size(137, 51);
+            programBox.Size = new Size(137, 324);
             programBox.TabIndex = 2;
             programBox.Text = "input text";
             // 
             // outputBox
             // 
             outputBox.Anchor = AnchorStyles.None;
-            outputBox.Location = new Point(665, 394);
+            outputBox.BackColor = Color.White;
+            outputBox.Location = new Point(665, 64);
             outputBox.Multiline = true;
             outputBox.Name = "outputBox";
+            outputBox.ReadOnly = true;
             outputBox.ScrollBars = ScrollBars.Vertical;
-            outputBox.Size = new Size(137, 44);
+            outputBox.Size = new Size(137, 324);
             outputBox.TabIndex = 3;
             outputBox.Text = "output text";
-            outputBox.TextChanged += textBox2_TextChanged;
+            outputBox.TextChanged += OutputBox_TextChanged_2;
             // 
             // runButton
             // 
+            runButton.BackColor = Color.Red;
             runButton.Dock = DockStyle.Top;
             runButton.Location = new Point(0, 15);
             runButton.Name = "runButton";
-            runButton.Size = new Size(814, 23);
+            runButton.Size = new Size(814, 34);
             runButton.TabIndex = 4;
             runButton.Text = "RUN";
-            runButton.UseVisualStyleBackColor = true;
-            runButton.Click += button1_Click;
+            runButton.UseVisualStyleBackColor = false;
             // 
             // canvasBox
             // 
-            canvasBox.Location = new Point(12, 101);
+            canvasBox.Location = new Point(174, 64);
             canvasBox.Name = "canvasBox";
-            canvasBox.Size = new Size(790, 287);
+            canvasBox.Size = new Size(468, 324);
             canvasBox.TabIndex = 5;
             canvasBox.TabStop = false;
             // 
@@ -110,8 +111,9 @@
             Controls.Add(outputBox);
             Controls.Add(programBox);
             Controls.Add(outputLabel);
-            Controls.Add(programlabel);
+            Controls.Add(programLabel);
             Name = "Form1";
+            SizeGripStyle = SizeGripStyle.Hide;
             Text = "Form1";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)canvasBox).EndInit();
@@ -121,7 +123,7 @@
 
         #endregion
 
-        private Label programlabel;
+        private Label programLabel;
         private Label outputLabel;
         private TextBox programBox;
         private TextBox outputBox;
