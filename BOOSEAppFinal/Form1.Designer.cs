@@ -95,6 +95,7 @@
             // 
             // canvasBox
             // 
+            canvasBox.BackColor = Color.Transparent;
             canvasBox.Location = new Point(174, 64);
             canvasBox.Name = "canvasBox";
             canvasBox.Size = new Size(468, 324);

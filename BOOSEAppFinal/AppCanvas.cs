@@ -1,6 +1,7 @@
 ﻿using BOOSE;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,14 +20,28 @@ namespace BOOSEAppFinal
         {
             CanvasBitmap = new Bitmap(xsize, ysize);
             g = Graphics.FromImage(CanvasBitmap);
-            xPos = 100;
-            yPos = 100;
-            Pen = new Pen(Color.Black);
+            xPos = 250;
+            yPos = 250;
+            Pen = new Pen(Color.RebeccaPurple);
             
         }
-        public int Xpos { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public int Xpos 
+        { 
+            get => xPos;
+            set => xPos = value;
+        }
+        public int XPos { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+        public int YPos 
+        { 
+            get => yPos; 
+            set => yPos = value; }
         public int Ypos { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public object PenColour { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public Color PenColour 
+        { 
+            get => PenColour;
+           set => PenColour = value; }
+        object ICanvas.PenColour { get => PenColour; set => throw new NotImplementedException(); }
 
         public void Circle(int radius, bool filled)
         {
@@ -52,19 +67,22 @@ namespace BOOSEAppFinal
 
         public void MoveTo(int x, int y)
         {
-            Xpos = x;
-            Ypos = y;
+            xPos = x;
+            yPos = y;
         }
 
         public void Rect(int width, int height, bool filled)
         {
-            throw new NotImplementedException();
-
+            Rectangle rect = new Rectangle(xPos, yPos, width, height);
+            {
+                g.DrawRectangle(Pen, rect);
+            }
         }
 
         public void Reset()
         {
-            throw new NotImplementedException();
+            xPos = 100;
+            yPos = 100;
         }
 
         public void Set(int width, int height)
@@ -74,7 +92,7 @@ namespace BOOSEAppFinal
 
         public void SetColour(int red, int green, int blue)
         {
-            throw new NotImplementedException();
+            Pen.Color = Color.FromArgb(red, green, blue);
         }
 
         public void Tri(int width, int height)

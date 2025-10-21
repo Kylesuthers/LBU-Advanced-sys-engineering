@@ -24,6 +24,7 @@ namespace BOOSEAppFinal
 
             canvas = new AppCanvas(640, 480);
             canvas.Circle(100, true);
+            canvas.Rect(50, 100, false);
 
         }
 
@@ -44,8 +45,8 @@ namespace BOOSEAppFinal
         private void RunBooseProgram(string sourceCode)
         {
             // Clear previous output and drawing
-            outputBox.Clear();
-            canvasBox.Refresh();
+           // outputBox.Clear();
+           // canvasBox.Refresh();
 
             // Compiles and runs BOOSE code
             var canvas = new Canvas();                  // Drawing surface
@@ -91,6 +92,8 @@ namespace BOOSEAppFinal
         {
             Graphics g = e.Graphics;
             Bitmap b = (Bitmap)canvas.getBitmap();
+            //Parser.ParseProgram("moveto 100\ncircle \ndrawto 50,50");
+            //Program.Run();
             g.DrawImage(b, 0, 0);
         }
     }

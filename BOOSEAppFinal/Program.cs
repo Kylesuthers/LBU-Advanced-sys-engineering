@@ -1,7 +1,13 @@
+
 namespace BOOSEAppFinal
 {
     internal static class Program
     {
+        internal static void Run()
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         ///  The main entry point for the application.
         /// </summary>
