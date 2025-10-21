@@ -100,6 +100,7 @@
             canvasBox.Size = new Size(468, 324);
             canvasBox.TabIndex = 5;
             canvasBox.TabStop = false;
+            canvasBox.Click += canvasBox_Click_1;
             // 
             // Form1
             // 
@@ -116,6 +117,7 @@
             SizeGripStyle = SizeGripStyle.Hide;
             Text = "Form1";
             Load += Form1_Load;
+            Paint += Form1_Paint;
             ((System.ComponentModel.ISupportInitialize)canvasBox).EndInit();
             ResumeLayout(false);
             PerformLayout();

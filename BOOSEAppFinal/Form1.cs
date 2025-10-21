@@ -8,6 +8,11 @@ namespace BOOSEAppFinal
 {
     public partial class Form1 : Form
     {
+
+        AppCanvas canvas;
+        CommandFactory factory;
+        StoredProgram program;
+        IParser parser;
         public Form1()
         {
             InitializeComponent();
@@ -16,6 +21,10 @@ namespace BOOSEAppFinal
         private void Form1_Load(object sender, EventArgs e)
         {
             Debug.WriteLine(AboutBOOSE.about());
+
+            canvas = new AppCanvas(640, 480);
+            canvas.Circle(100, true);
+
         }
 
         private void runButton_Click(object sender, EventArgs e)
@@ -24,10 +33,10 @@ namespace BOOSEAppFinal
             {
                 RunBooseProgram(programBox.Text);
             }
-                catch (Exception ex)
+            catch (Exception ex)
             {
-               outputBox.Text = $"Error: {ex.Message}";
-               Debug.WriteLine(ex);
+                outputBox.Text = $"Error: {ex.Message}";
+                Debug.WriteLine(ex);
             }
         }
 
@@ -39,8 +48,8 @@ namespace BOOSEAppFinal
             canvasBox.Refresh();
 
             // Compiles and runs BOOSE code
-            var factory = new CommandFactory();         // Factory that makes commands
             var canvas = new Canvas();                  // Drawing surface
+            var factory = new CommandFactory();         // Factory that makes commands
             var program = new StoredProgram(canvas);    // Holds all commands
             var parser = new Parser(factory, program);  // Builds commands into the program
 
@@ -57,7 +66,7 @@ namespace BOOSEAppFinal
 
 
 
-       
+
         private void programBox_TextChanged(object sender, EventArgs e) { }
         private void canvasBox_Click(object sender, EventArgs e) { }
         private void outputBox_TextChanged(object sender, EventArgs e) { }
@@ -71,6 +80,18 @@ namespace BOOSEAppFinal
         private void OutputBox_TextChanged_2(object sender, EventArgs e)
         {
 
+        }
+
+        private void canvasBox_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Form1_Paint(object sender, PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            Bitmap b = (Bitmap)canvas.getBitmap();
+            g.DrawImage(b, 0, 0);
         }
     }
 }
