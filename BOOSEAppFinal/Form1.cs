@@ -60,8 +60,9 @@ namespace BOOSEAppFinal
             // Run the program and execute all commands
             program.Run();
 
-            // Notify successful run to outputBox
-            outputBox.Text = "Program ran successfully!";
+            canvasBox.Image = (Image)canvas.getBitmap();  // Displays drawing output
+            outputBox.Text = "Program ran successfully!"; // Notify successful run to outputBox
+
             Debug.WriteLine("Program ran successfully.");
         }
 

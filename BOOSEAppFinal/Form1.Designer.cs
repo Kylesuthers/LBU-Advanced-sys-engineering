@@ -92,6 +92,7 @@
             runButton.TabIndex = 4;
             runButton.Text = "RUN";
             runButton.UseVisualStyleBackColor = false;
+            runButton.Click += runButton_Click;
             // 
             // canvasBox
             // 
