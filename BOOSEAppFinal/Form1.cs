@@ -10,9 +10,9 @@ namespace BOOSEAppFinal
     {
 
         AppCanvas canvas;
-        CommandFactory factory;
-        StoredProgram program;
-        IParser parser;
+        CommandFactory Factory;
+        StoredProgram Program;
+        IParser Parser;
         public Form1()
         {
             InitializeComponent();
@@ -23,9 +23,13 @@ namespace BOOSEAppFinal
             Debug.WriteLine(AboutBOOSE.about());
 
             canvas = new AppCanvas(640, 480);
-            canvas.Circle(100, true);
+            canvas.Circle(50, true);
             canvas.Rect(50, 100, false);
-
+            canvasBox.Image = (Image)canvas.getBitmap();
+            Factory = new CommandFactory();
+            Program = new StoredProgram(canvas);
+            Parser = new Parser(Factory, Program);
+            
         }
 
         private void runButton_Click(object sender, EventArgs e)
@@ -44,27 +48,32 @@ namespace BOOSEAppFinal
 
         private void RunBooseProgram(string sourceCode)
         {
-            // Clear previous output and drawing
-           // outputBox.Clear();
-           // canvasBox.Refresh();
+            outputBox.Clear();
 
-            // Compiles and runs BOOSE code
-            var canvas = new Canvas();                  // Drawing surface
-            var factory = new CommandFactory();         // Factory that makes commands
-            var program = new StoredProgram(canvas);    // Holds all commands
-            var parser = new Parser(factory, program);  // Builds commands into the program
+            try
+            {
+                // Create BOOSE components
+                canvas = new AppCanvas(canvasBox.Width, canvasBox.Height);
+                Factory = new CommandFactory();
+                Program = new StoredProgram(canvas);
+                Parser = new Parser(Factory, Program);
 
-            // Parse the BOOSE code
-            parser.ParseProgram(sourceCode);            // Correct method from docs
+                // Parse and run the program
+                Parser.ParseProgram(sourceCode);
+                Program.Run();
 
-            // Run the program and execute all commands
-            program.Run();
-
-            canvasBox.Image = (Image)canvas.getBitmap();  // Displays drawing output
-            outputBox.Text = "Program ran successfully!"; // Notify successful run to outputBox
-
-            Debug.WriteLine("Program ran successfully.");
+                // Show drawing on PictureBox
+                canvasBox.Image = (Image)canvas.getBitmap();
+                outputBox.Text = "Program ran successfully!";
+                Debug.WriteLine("Program ran successfully.");
+            }
+            catch (Exception ex)
+            {
+                outputBox.Text = $"Error: {ex.Message}";
+                Debug.WriteLine(ex);
+            }
         }
+
 
 
 
@@ -93,8 +102,6 @@ namespace BOOSEAppFinal
         {
             Graphics g = e.Graphics;
             Bitmap b = (Bitmap)canvas.getBitmap();
-            //Parser.ParseProgram("moveto 100\ncircle \ndrawto 50,50");
-            //Program.Run();
             g.DrawImage(b, 0, 0);
         }
     }
