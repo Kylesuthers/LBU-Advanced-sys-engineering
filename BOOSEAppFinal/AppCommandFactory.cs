@@ -3,60 +3,62 @@ using BOOSEAppFinal;
 
 internal class AppCommandFactory : CommandFactory
 {
+    // Override the MakeCommand method to create custom command objects
     public override ICommand MakeCommand(string commandType)
     {
+        // Trim and convert to lower case for comparison        
+        // Check for known command types and create corresponding command objects
         commandType = commandType.ToLower().Trim();
 
-        if (commandType.Equals("moveto")) 
-            return new MoveTo();
-
-        if (commandType == "circle") 
+        
+        if (commandType.Equals("moveto"))
+            return new MyMoveTo();
+        
+        if (commandType.Equals("circle"))
             return new MyCircle();
-        return (base.MakeCommand(commandType));
-
-
-        /*if (commandType.Equals("drawto")) 
+         
+        if (commandType.Equals("drawto")) 
             return new DrawTo();
-        if (commandType.Equals("circle")) 
-            return new Circle();*/
 
-        if (commandType.Equals("rect")) 
-            return new Rect();
-        if (commandType.Equals("pencolour")) 
+        if (commandType.Equals("rect"))
+            return new MyRect();
+
+        if (commandType.Equals("pencolour"))
             return new PenColour();
-        if (commandType.Equals("eval")) 
+        if (commandType.Equals("eval"))
             return new Evaluation();
-        if (commandType.Equals("if")) 
+        if (commandType.Equals("if"))
             return new If();
-        if (commandType.Equals("end")) 
+        if (commandType.Equals("end"))
             return new End();
-        if (commandType.Equals("else")) 
+        if (commandType.Equals("else"))
             return new Else();
-        if (commandType.Equals("while")) 
+        if (commandType.Equals("while"))
             return new While();
-        if (commandType.Equals("for")) 
+        if (commandType.Equals("for"))
             return new For();
-        if (commandType.Equals("int")) 
+        if (commandType.Equals("int"))
             return new Int();
-        if (commandType.Equals("real")) 
+        if (commandType.Equals("real"))
             return new Real();
-        if (commandType.Equals("boolean")) 
+        if (commandType.Equals("boolean"))
             return new BOOSE.Boolean();
-        if (commandType.Equals("write")) 
+        if (commandType.Equals("write"))
             return new Write();
-        if (commandType.Equals("array")) 
+        if (commandType.Equals("array"))
             return new BOOSE.Array();
-        if (commandType.Equals("poke")) 
+        if (commandType.Equals("poke"))
             return new Poke();
-        if (commandType.Equals("peek")) 
+        if (commandType.Equals("peek"))
             return new Peek();
-        if (commandType.Equals("cast")) 
+        if (commandType.Equals("cast"))
             return new Cast();
-        if (commandType.Equals("method")) 
+        if (commandType.Equals("method"))
             return new Method();
-        if (commandType.Equals("call")) 
+        if (commandType.Equals("call"))
             return new Call();
 
-        throw new FactoryException("No such command '" + commandType + "'");
+        // If command type is not recognized, defer to base factory method
+        return base.MakeCommand(commandType);
     }
 }

@@ -60,6 +60,7 @@
             // programBox
             // 
             programBox.Anchor = AnchorStyles.None;
+            programBox.BorderStyle = BorderStyle.FixedSingle;
             programBox.Location = new Point(12, 64);
             programBox.Multiline = true;
             programBox.Name = "programBox";
@@ -73,6 +74,7 @@
             // 
             outputBox.Anchor = AnchorStyles.None;
             outputBox.BackColor = Color.White;
+            outputBox.BorderStyle = BorderStyle.FixedSingle;
             outputBox.Location = new Point(12, 405);
             outputBox.Multiline = true;
             outputBox.Name = "outputBox";
@@ -98,10 +100,11 @@
             // 
             // canvasBox
             // 
-            canvasBox.BackColor = Color.Transparent;
+            canvasBox.BackColor = Color.White;
+            canvasBox.BorderStyle = BorderStyle.FixedSingle;
             canvasBox.Location = new Point(174, 18);
             canvasBox.Name = "canvasBox";
-            canvasBox.Size = new Size(617, 370);
+            canvasBox.Size = new Size(601, 370);
             canvasBox.TabIndex = 5;
             canvasBox.TabStop = false;
             canvasBox.Click += canvasBox_Click_1;

@@ -8,7 +8,7 @@ namespace BOOSEAppFinal
 {
     public partial class Form1 : Form
     {
-
+        // BOOSE components
         AppCanvas canvas;
         CommandFactory Factory;
         StoredProgram Program;
@@ -20,28 +20,30 @@ namespace BOOSEAppFinal
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            // Display BOOSE version info
             Debug.WriteLine(AboutBOOSE.about());
 
-            canvas = new AppCanvas(640, 480);
+            canvas = new AppCanvas(640, 480); // create canvas
             canvas.Circle(50, true);
             canvas.Rect(50, 100, false);
-            
+
             Factory = new AppCommandFactory(); // use your custom factory
-            Program = new StoredProgram(canvas);
-            Parser = new Parser(Factory, Program);
-            
+            Program = new StoredProgram(canvas); // create stored program with canvas
+            Parser = new Parser(Factory, Program); // create parser with factory and program
+
         }
 
         private void runButton_Click(object sender, EventArgs e)
         {
+            
             try
             {
-                RunBooseProgram(programBox.Text);
+                RunBooseProgram(programBox.Text); // pass the source code from the textbox
             }
             catch (Exception ex)
             {
-                outputBox.Text = $"Error: {ex.Message}";
-                Debug.WriteLine(ex);
+                outputBox.Text = $"Error: {ex.Message}"; // display error in output box
+                Debug.WriteLine(ex); // log error to debug output
             }
         }
 
@@ -63,7 +65,7 @@ namespace BOOSEAppFinal
                 Program.Run();
 
                 // Show drawing on PictureBox
-                canvasBox.Image = (Image)canvas.getBitmap(); // i believe this line is cause duplication issues in the drawing
+                canvasBox.Image = (Image)canvas.getBitmap(); // assuming getBitmap returns a Bitmap
                 outputBox.Text = "Program ran successfully!";
                 Debug.WriteLine("Program ran successfully.");
             }
@@ -94,7 +96,7 @@ namespace BOOSEAppFinal
 
         }
 
-        private void Form1_Paint(object sender, PaintEventArgs e)
+        private void Form1_Paint(object sender, PaintEventArgs e) // to redraw the canvas when the form is repainted
         {
             //Graphics g = e.Graphics;
             //Bitmap b = (Bitmap)canvas.getBitmap();

@@ -7,6 +7,7 @@ namespace BOOSEAppFinal
 {
     public class AppCanvas : ICanvas
     {
+        // The bitmap representing the canvas.
         Bitmap CanvasBitmap;
         Graphics g;
         private int xPos, yPos;
@@ -15,21 +16,20 @@ namespace BOOSEAppFinal
 
         public AppCanvas(int xsize, int ysize)
         {
+            // Initialize the canvas with given size, set up graphics and pen.
             CanvasBitmap = new Bitmap(xsize, ysize);
             g = Graphics.FromImage(CanvasBitmap);
             g.Clear(Color.Transparent);
             Pen = new Pen(Color.Black);
-
-            // Start at canvas center
-            Xpos = CanvasBitmap.Width / 2;
-            Ypos = CanvasBitmap.Height / 2;
         }
+            
 
         public int Xpos { get => xPos; set => xPos = value; }
         public int Ypos { get => yPos; set => yPos = value; }
 
         public object PenColour
         {
+            // Get and set the pen colour.
             get => penColour;
             set
             {
@@ -40,24 +40,26 @@ namespace BOOSEAppFinal
                 }
                 else
                 {
-                    throw new ArgumentException("PenColour must be a System.Drawing.Color");
+                    throw new ArgumentException("the pen colour must be known colour");
                 }
             }
         }
 
         public void Set(int width, int height)
         {
+            // unknown use case
             throw new NotImplementedException();
         }
 
         public void SetColour(int red, int green, int blue)
         {
+            // Set the pen colour using RGB values.
             PenColour = Color.FromArgb(red, green, blue);
         }
 
-
         public void MoveTo(int x, int y)
         {
+            // Just update the current position.
             Xpos = x;
             Ypos = y;
         }
@@ -73,6 +75,7 @@ namespace BOOSEAppFinal
 
         public void Clear()
         {
+            // Clear the canvas to transparent.
             g.Clear(Color.Transparent);
         }
 
@@ -82,8 +85,10 @@ namespace BOOSEAppFinal
             Xpos = CanvasBitmap.Width / 2;
             Ypos = CanvasBitmap.Height / 2;
         }
+
         public void Circle(int radius, bool filled)
         {
+            // Draw a circle at the current position with given radius, filled or not.
             int diameter = radius * 2;
             int left = Xpos - radius;
             int top = Ypos - radius;
@@ -103,26 +108,34 @@ namespace BOOSEAppFinal
 
         public void Rect(int width, int height, bool filled)
         {
-            g.DrawRectangle(new Pen((Color)PenColour), Xpos, Ypos, width, height);
+            // Draw a rectangle at the current position with given width and height, filled or not.
+            if (filled)
+            {
+                using var brush = new SolidBrush(Pen.Color);
+                g.FillRectangle(brush, Xpos, Ypos, width, height);
+            }
+            else
+            {
+                g.DrawRectangle(Pen, Xpos, Ypos, width, height);
+            }
         }
 
         public void Tri(int width, int height)
         {
+            // unknown use case
             throw new NotImplementedException(); 
         }
 
-
         public void WriteText(string text)
         {
+            // unknown use case
             throw new NotImplementedException();
-            
         }
 
         public object getBitmap()
         {
+            // Return the bitmap representing the canvas.
             return CanvasBitmap;
         }
-
-
     }
 }
