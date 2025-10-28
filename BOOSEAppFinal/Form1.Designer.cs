@@ -66,29 +66,31 @@
             programBox.ScrollBars = ScrollBars.Vertical;
             programBox.Size = new Size(137, 324);
             programBox.TabIndex = 2;
-            programBox.Text = "input text";
+            programBox.Text = "Enter Commands Here!";
+            programBox.TextAlign = HorizontalAlignment.Center;
             // 
             // outputBox
             // 
             outputBox.Anchor = AnchorStyles.None;
             outputBox.BackColor = Color.White;
-            outputBox.Location = new Point(665, 64);
+            outputBox.Location = new Point(12, 405);
             outputBox.Multiline = true;
             outputBox.Name = "outputBox";
             outputBox.ReadOnly = true;
             outputBox.ScrollBars = ScrollBars.Vertical;
-            outputBox.Size = new Size(137, 324);
+            outputBox.Size = new Size(779, 39);
             outputBox.TabIndex = 3;
-            outputBox.Text = "output text";
+            outputBox.Text = "OutPut Messages";
+            outputBox.TextAlign = HorizontalAlignment.Center;
             outputBox.TextChanged += OutputBox_TextChanged_2;
             // 
             // runButton
             // 
+            runButton.Anchor = AnchorStyles.None;
             runButton.BackColor = Color.Red;
-            runButton.Dock = DockStyle.Top;
-            runButton.Location = new Point(0, 15);
+            runButton.Location = new Point(12, 18);
             runButton.Name = "runButton";
-            runButton.Size = new Size(814, 34);
+            runButton.Size = new Size(137, 31);
             runButton.TabIndex = 4;
             runButton.Text = "RUN";
             runButton.UseVisualStyleBackColor = false;
@@ -97,9 +99,9 @@
             // canvasBox
             // 
             canvasBox.BackColor = Color.Transparent;
-            canvasBox.Location = new Point(174, 64);
+            canvasBox.Location = new Point(174, 18);
             canvasBox.Name = "canvasBox";
-            canvasBox.Size = new Size(468, 324);
+            canvasBox.Size = new Size(617, 370);
             canvasBox.TabIndex = 5;
             canvasBox.TabStop = false;
             canvasBox.Click += canvasBox_Click_1;

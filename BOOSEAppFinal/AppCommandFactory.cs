@@ -1,17 +1,25 @@
 ﻿using BOOSE;
+using BOOSEAppFinal;
 
-public class AppCommandFactory : ICommandFactory
+internal class AppCommandFactory : CommandFactory
 {
-    public virtual ICommand MakeCommand(string commandType)
+    public override ICommand MakeCommand(string commandType)
     {
         commandType = commandType.ToLower().Trim();
 
         if (commandType.Equals("moveto")) 
             return new MoveTo();
-        if (commandType.Equals("drawto")) 
+
+        if (commandType == "circle") 
+            return new MyCircle();
+        return (base.MakeCommand(commandType));
+
+
+        /*if (commandType.Equals("drawto")) 
             return new DrawTo();
         if (commandType.Equals("circle")) 
-            return new Circle();
+            return new Circle();*/
+
         if (commandType.Equals("rect")) 
             return new Rect();
         if (commandType.Equals("pencolour")) 

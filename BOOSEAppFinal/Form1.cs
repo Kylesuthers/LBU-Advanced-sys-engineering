@@ -25,8 +25,8 @@ namespace BOOSEAppFinal
             canvas = new AppCanvas(640, 480);
             canvas.Circle(50, true);
             canvas.Rect(50, 100, false);
-            canvasBox.Image = (Image)canvas.getBitmap();
-            Factory = new CommandFactory();
+            
+            Factory = new AppCommandFactory(); // use your custom factory
             Program = new StoredProgram(canvas);
             Parser = new Parser(Factory, Program);
             
@@ -53,8 +53,8 @@ namespace BOOSEAppFinal
             try
             {
                 // Create BOOSE components
-                canvas = new AppCanvas(canvasBox.Width, canvasBox.Height);
-                Factory = new CommandFactory();
+                canvas = new AppCanvas(640, 480);
+                Factory = new AppCommandFactory(); // use your custom factory
                 Program = new StoredProgram(canvas);
                 Parser = new Parser(Factory, Program);
 
@@ -63,7 +63,7 @@ namespace BOOSEAppFinal
                 Program.Run();
 
                 // Show drawing on PictureBox
-                canvasBox.Image = (Image)canvas.getBitmap();
+                canvasBox.Image = (Image)canvas.getBitmap(); // i believe this line is cause duplication issues in the drawing
                 outputBox.Text = "Program ran successfully!";
                 Debug.WriteLine("Program ran successfully.");
             }
@@ -73,10 +73,6 @@ namespace BOOSEAppFinal
                 Debug.WriteLine(ex);
             }
         }
-
-
-
-
 
         private void programBox_TextChanged(object sender, EventArgs e) { }
         private void canvasBox_Click(object sender, EventArgs e) { }
@@ -100,9 +96,9 @@ namespace BOOSEAppFinal
 
         private void Form1_Paint(object sender, PaintEventArgs e)
         {
-            Graphics g = e.Graphics;
-            Bitmap b = (Bitmap)canvas.getBitmap();
-            g.DrawImage(b, 0, 0);
+            //Graphics g = e.Graphics;
+            //Bitmap b = (Bitmap)canvas.getBitmap();
+            //g.DrawImage(b, 0, 0);
         }
     }
 }

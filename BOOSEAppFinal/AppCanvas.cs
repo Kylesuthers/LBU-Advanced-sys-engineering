@@ -5,7 +5,7 @@ using System.Drawing;
 
 namespace BOOSEAppFinal
 {
-    internal class AppCanvas : ICanvas
+    public class AppCanvas : ICanvas
     {
         Bitmap CanvasBitmap;
         Graphics g;
@@ -18,9 +18,11 @@ namespace BOOSEAppFinal
             CanvasBitmap = new Bitmap(xsize, ysize);
             g = Graphics.FromImage(CanvasBitmap);
             g.Clear(Color.Transparent);
-            Xpos = 100;
-            Ypos = 100;
             Pen = new Pen(Color.Black);
+
+            // Start at canvas center
+            Xpos = CanvasBitmap.Width / 2;
+            Ypos = CanvasBitmap.Height / 2;
         }
 
         public int Xpos { get => xPos; set => xPos = value; }
@@ -62,7 +64,11 @@ namespace BOOSEAppFinal
 
         public void DrawTo(int x, int y)
         {
-            throw new NotImplementedException();
+            // Draw a line from the current position to the target, then update the position.
+            g.DrawLine(Pen, Xpos, Ypos, x, y);
+            Xpos = x;
+            Ypos = y;
+
         }
 
         public void Clear()
@@ -72,12 +78,27 @@ namespace BOOSEAppFinal
 
         public void Reset()
         {
-            Xpos = 100;
-            Ypos = 100;
+            // Reset back to canvas center
+            Xpos = CanvasBitmap.Width / 2;
+            Ypos = CanvasBitmap.Height / 2;
         }
         public void Circle(int radius, bool filled)
         {
-            g.DrawEllipse(Pen, Xpos, Ypos, radius * 2, radius * 2);
+            int diameter = radius * 2;
+            int left = Xpos - radius;
+            int top = Ypos - radius;
+
+            if (filled)
+            {
+                using (var brush = new SolidBrush(Pen.Color))
+                {
+                    g.FillEllipse(brush, left, top, diameter, diameter);
+                }
+            }
+            else
+            {
+                g.DrawEllipse(Pen, left, top, diameter, diameter);
+            }
         }
 
         public void Rect(int width, int height, bool filled)
