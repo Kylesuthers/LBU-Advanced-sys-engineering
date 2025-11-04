@@ -1,7 +1,7 @@
 ﻿using BOOSE;
 using BOOSEAppFinal;
 
-internal class AppCommandFactory : CommandFactory
+public class AppCommandFactory : CommandFactory
 {
     // Override the MakeCommand method to create custom command objects
     public override ICommand MakeCommand(string commandType)

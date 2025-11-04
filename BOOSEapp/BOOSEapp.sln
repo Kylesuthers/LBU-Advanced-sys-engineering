@@ -5,7 +5,7 @@ VisualStudioVersion = 17.14.36429.23
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSEAppFinal", "..\BOOSEAppFinal\BOOSEAppFinal.csproj", "{1B410136-E95C-4B92-A968-59BE2209FBFD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSEAppFinal.Tests", "..\BOOSEAppFinal.Tests\BOOSEAppFinal.Tests.csproj", "{581325DC-08E7-4EB0-9F7B-629E2FDD921C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSETestProject", "BOOSETestProject\BOOSETestProject.csproj", "{CE3560F9-94BD-4803-951A-14E8D4A02449}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,10 +17,10 @@ Global
 		{1B410136-E95C-4B92-A968-59BE2209FBFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1B410136-E95C-4B92-A968-59BE2209FBFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1B410136-E95C-4B92-A968-59BE2209FBFD}.Release|Any CPU.Build.0 = Release|Any CPU
-		{581325DC-08E7-4EB0-9F7B-629E2FDD921C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{581325DC-08E7-4EB0-9F7B-629E2FDD921C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{581325DC-08E7-4EB0-9F7B-629E2FDD921C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{581325DC-08E7-4EB0-9F7B-629E2FDD921C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE3560F9-94BD-4803-951A-14E8D4A02449}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE3560F9-94BD-4803-951A-14E8D4A02449}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE3560F9-94BD-4803-951A-14E8D4A02449}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE3560F9-94BD-4803-951A-14E8D4A02449}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
