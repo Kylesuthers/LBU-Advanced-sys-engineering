@@ -1,9 +1,4 @@
 ﻿using BOOSE;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BOOSEAppFinal
 {
@@ -31,10 +26,10 @@ namespace BOOSEAppFinal
             radius = paramsint[0];
 
             // validate radius
-            if (radius < 1 )
-                throw new CanvasException("Circle radius must be positive integer - 1+.");
-            Canvas.Circle(radius, false);   
-            
+            if (radius < 1)
+                throw new CanvasException("Circle radius must be positive integer.");
+            Canvas.Circle(radius, false);
+
         }
 
         public override void CheckParameters(string[] parameterList)
@@ -45,7 +40,7 @@ namespace BOOSEAppFinal
             if (parameterList.Length != 1)
                 throw new CommandException("Circle command requires exactly one parameter.");
             {
-                
+
             }
         }
     }

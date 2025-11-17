@@ -35,7 +35,7 @@ namespace BOOSEAppFinal
             if (x < 0 || y < 0)
                 throw new CanvasException("MoveTo coordinates must be non-negative integers.");
 
-            // Move to the specified coordinates
+            // Move to the coordinates
             Canvas.MoveTo(x, y);
         }
     }

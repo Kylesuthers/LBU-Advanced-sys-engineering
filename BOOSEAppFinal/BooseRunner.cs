@@ -51,30 +51,48 @@ namespace BOOSEAppFinal
         private void RunBooseProgram(string sourceCode)
         {
             outputBox.Clear();
+            canvasBox.Image = null;
 
             try
             {
-                // Create BOOSE components
+                // Fresh canvas for every run
                 canvas = new AppCanvas(640, 480);
-                Factory = new AppCommandFactory(); // use your custom factory
+
+                // Build the BOOSE runtime
+                Factory = new AppCommandFactory();
                 Program = new StoredProgram(canvas);
                 Parser = new Parser(Factory, Program);
 
-                // Parse and run the program
+                // Parse and execute the program
                 Parser.ParseProgram(sourceCode);
                 Program.Run();
 
-                // Show drawing on PictureBox
-                canvasBox.Image = (Image)canvas.getBitmap(); // assuming getBitmap returns a Bitmap
+                // Display final drawing
+                canvasBox.Image = (Image)canvas.getBitmap();
                 outputBox.Text = "Program ran successfully!";
-                Debug.WriteLine("Program ran successfully.");
+            }
+            catch (CanvasException ex)
+            {
+                outputBox.Text = $"Drawing Error: {ex.Message}";
+            }
+            catch (CommandException ex)
+            {
+                outputBox.Text = $"Command Error: {ex.Message}";
+            }
+            catch (ParserException ex)
+            {
+                outputBox.Text = $"Parser Error: {ex.Message}";
+            }
+            catch (StoredProgramException ex)
+            {
+                outputBox.Text = $"Runtime Error: {ex.Message}";
             }
             catch (Exception ex)
             {
-                outputBox.Text = $"Error: {ex.Message}";
-                Debug.WriteLine(ex);
+                outputBox.Text = $"Unexpected Error: {ex.Message}";
             }
         }
+
 
         private void programBox_TextChanged(object sender, EventArgs e) { }
         private void canvasBox_Click(object sender, EventArgs e) { }
