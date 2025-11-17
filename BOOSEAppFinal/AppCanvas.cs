@@ -95,10 +95,8 @@ namespace BOOSEAppFinal
 
             if (filled)
             {
-                using (var brush = new SolidBrush(Pen.Color))
-                {
-                    g.FillEllipse(brush, left, top, diameter, diameter);
-                }
+                using var brush = new SolidBrush(Pen.Color);
+                g.FillEllipse(brush, left, top, diameter, diameter);
             }
             else
             {

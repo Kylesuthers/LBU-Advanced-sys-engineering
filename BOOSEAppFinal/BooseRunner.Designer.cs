@@ -1,6 +1,6 @@
 ﻿namespace BOOSEAppFinal
 {
-    partial class Form1
+    partial class BooseRunner
     {
         /// <summary>
         ///  Required designer variable.
@@ -109,7 +109,7 @@
             canvasBox.TabStop = false;
             canvasBox.Click += canvasBox_Click_1;
             // 
-            // Form1
+            // BooseRunner
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -120,7 +120,7 @@
             Controls.Add(programBox);
             Controls.Add(outputLabel);
             Controls.Add(programLabel);
-            Name = "Form1";
+            Name = "BooseRunner";
             SizeGripStyle = SizeGripStyle.Hide;
             Text = "Form1";
             Load += Form1_Load;

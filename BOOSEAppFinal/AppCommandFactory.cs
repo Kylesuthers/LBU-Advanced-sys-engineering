@@ -18,7 +18,7 @@ public class AppCommandFactory : CommandFactory
             return new MyCircle();
          
         if (commandType.Equals("drawto")) 
-            return new DrawTo();
+            return new MyDrawTo();
 
         if (commandType.Equals("rect"))
             return new MyRect();

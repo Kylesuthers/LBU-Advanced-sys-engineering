@@ -6,14 +6,14 @@ using BOOSE;
 
 namespace BOOSEAppFinal
 {
-    public partial class Form1 : Form
+    public partial class BooseRunner : Form
     {
         // BOOSE components
         AppCanvas canvas;
         CommandFactory Factory;
         StoredProgram Program;
         IParser Parser;
-        public Form1()
+        public BooseRunner()
         {
             InitializeComponent();
         }
