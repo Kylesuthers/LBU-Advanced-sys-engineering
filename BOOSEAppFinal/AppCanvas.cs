@@ -1,139 +1,114 @@
-﻿using BOOSE;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
+﻿using System.Drawing;
+using BOOSE;
 
 namespace BOOSEAppFinal
 {
     public class AppCanvas : ICanvas
     {
-        // The bitmap representing the canvas.
-        Bitmap CanvasBitmap;
-        Graphics g;
-        private int xPos, yPos;
-        Pen Pen;
-        private Color penColour;
+        private Bitmap bitmap;
+        private Graphics graphics;
 
-        public AppCanvas(int xsize, int ysize)
+        public int Xpos { get; set; }
+        public int Ypos { get; set; }
+        public object PenColour { get; set; } = Color.Black;
+
+        public int Width => bitmap.Width;
+        public int Height => bitmap.Height;
+
+        public AppCanvas(int width, int height)
         {
-            // Initialize the canvas with given size, set up graphics and pen.
-            CanvasBitmap = new Bitmap(xsize, ysize);
-            g = Graphics.FromImage(CanvasBitmap);
-            g.Clear(Color.Transparent);
-            Pen = new Pen(Color.Black);
-        }
-            
-
-        public int Xpos { get => xPos; set => xPos = value; }
-        public int Ypos { get => yPos; set => yPos = value; }
-
-        public object PenColour
-        {
-            // Get and set the pen colour.
-            get => penColour;
-            set
-            {
-                if (value is Color color)
-                {
-                    penColour = color;
-                    Pen.Color = color;
-                }
-                else
-                {
-                    throw new ArgumentException("the pen colour must be known colour");
-                }
-            }
+            Set(width, height);
         }
 
         public void Set(int width, int height)
         {
-            // unknown use case
-            throw new NotImplementedException();
+            bitmap = new Bitmap(width, height);
+            graphics = Graphics.FromImage(bitmap);
+            graphics.Clear(Color.White);
+            Xpos = 0;
+            Ypos = 0;
         }
 
         public void SetColour(int red, int green, int blue)
         {
-            // Set the pen colour using RGB values.
             PenColour = Color.FromArgb(red, green, blue);
         }
 
         public void MoveTo(int x, int y)
         {
-            // Just update the current position.
             Xpos = x;
             Ypos = y;
         }
 
         public void DrawTo(int x, int y)
         {
-            // Draw a line from the current position to the target, then update the position.
-            g.DrawLine(Pen, Xpos, Ypos, x, y);
+            using (var pen = new Pen((Color)PenColour))
+            {
+                graphics.DrawLine(pen, Xpos, Ypos, x, y);
+            }
             Xpos = x;
             Ypos = y;
-
         }
 
         public void Clear()
         {
-            // Clear the canvas to transparent.
-            g.Clear(Color.Transparent);
+            graphics.Clear(Color.White);
         }
 
         public void Reset()
         {
-            // Reset back to canvas center
-            Xpos = CanvasBitmap.Width / 2;
-            Ypos = CanvasBitmap.Height / 2;
+            Clear();
+            Xpos = 0;
+            Ypos = 0;
+            PenColour = Color.Black;
         }
 
         public void Circle(int radius, bool filled)
         {
-            // Draw a circle at the current position with given radius, filled or not.
-            int diameter = radius * 2;
-            int left = Xpos - radius;
-            int top = Ypos - radius;
-
+            var rect = new Rectangle(Xpos - radius, Ypos - radius, radius * 2, radius * 2);
             if (filled)
-            {
-                using var brush = new SolidBrush(Pen.Color);
-                g.FillEllipse(brush, left, top, diameter, diameter);
-            }
+                graphics.FillEllipse(new SolidBrush((Color)PenColour), rect);
             else
-            {
-                g.DrawEllipse(Pen, left, top, diameter, diameter);
-            }
+                graphics.DrawEllipse(new Pen((Color)PenColour), rect);
         }
 
         public void Rect(int width, int height, bool filled)
         {
-            // Draw a rectangle at the current position with given width and height, filled or not.
+            var rect = new Rectangle(Xpos, Ypos, width, height);
             if (filled)
-            {
-                using var brush = new SolidBrush(Pen.Color);
-                g.FillRectangle(brush, Xpos, Ypos, width, height);
-            }
+                graphics.FillRectangle(new SolidBrush((Color)PenColour), rect);
             else
-            {
-                g.DrawRectangle(Pen, Xpos, Ypos, width, height);
-            }
+                graphics.DrawRectangle(new Pen((Color)PenColour), rect);
         }
 
         public void Tri(int width, int height)
         {
-            // unknown use case
-            throw new NotImplementedException(); 
+            Point[] points = {
+                new Point(Xpos, Ypos),
+                new Point(Xpos + width, Ypos),
+                new Point(Xpos + width / 2, Ypos - height)
+            };
+            graphics.DrawPolygon(new Pen((Color)PenColour), points);
         }
 
         public void WriteText(string text)
         {
-            // unknown use case
-            throw new NotImplementedException();
+            graphics.DrawString(text, new Font("Arial", 12), new SolidBrush((Color)PenColour), Xpos, Ypos);
         }
 
         public object getBitmap()
         {
-            // Return the bitmap representing the canvas.
-            return CanvasBitmap;
+            return bitmap;
+        }
+
+        public void SetPixel(int v1, int v2, Color red)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Line(int v1, int v2, int v3, int v4)
+        {
+            throw new NotImplementedException();
         }
     }
 }

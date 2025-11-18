@@ -12,7 +12,7 @@ namespace BOOSEAppFinal
         AppCanvas canvas;
         CommandFactory Factory;
         StoredProgram Program;
-        IParser Parser;
+        private IParser Parser;
         public BooseRunner()
         {
             InitializeComponent();
@@ -29,7 +29,7 @@ namespace BOOSEAppFinal
 
             Factory = new AppCommandFactory(); // use your custom factory
             Program = new StoredProgram(canvas); // create stored program with canvas
-            Parser = new Parser(Factory, Program); // create parser with factory and program
+            Parser = new MyParser(Factory, Program); // create parser with factory and program
 
         }
 
@@ -61,7 +61,7 @@ namespace BOOSEAppFinal
                 // Build the BOOSE runtime
                 Factory = new AppCommandFactory();
                 Program = new StoredProgram(canvas);
-                Parser = new Parser(Factory, Program);
+                Parser = new MyParser(Factory, Program);
 
                 // Parse and execute the program
                 Parser.ParseProgram(sourceCode);
@@ -116,9 +116,6 @@ namespace BOOSEAppFinal
 
         private void Form1_Paint(object sender, PaintEventArgs e) // to redraw the canvas when the form is repainted
         {
-            //Graphics g = e.Graphics;
-            //Bitmap b = (Bitmap)canvas.getBitmap();
-            //g.DrawImage(b, 0, 0);
         }
     }
 }

@@ -16,10 +16,10 @@ namespace BOOSETestProject.CommandsTests
         [TestMethod]
         public void Circle_Command_Draws_Correctly()
         {
-            var canvas = new AppCanvas(300, 300);
+            var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
             var program = new StoredProgram(canvas);
-            var parser = new Parser(factory, program);
+            var parser = new MyParser(factory, program);
 
             parser.ParseProgram("circle 50");
             program.Run();
@@ -28,16 +28,15 @@ namespace BOOSETestProject.CommandsTests
         }
 
         /// <summary>
-        /// radius = 0 should throw a CanvasException 
-        /// /// because Execute() checks radius < 1
+        /// Radius = 0 should throw an exception because the check requires radius greater than 0.
         /// </summary>
         [TestMethod]
-        public void Circle_Command_Fails_WithZeroRadius()
+        public void Circle_Command_WithZeroRadius()
         {
-            var canvas = new AppCanvas(300, 300);
+            var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
             var program = new StoredProgram(canvas);
-            var parser = new Parser(factory, program);
+            var parser = new MyParser(factory, program);
 
             Assert.ThrowsException<StoredProgramException>(() =>
             {
@@ -47,15 +46,15 @@ namespace BOOSETestProject.CommandsTests
         }
 
         /// <summary>
-        /// Negative radius should also fail the radius < 1 check.
+        /// Negative radius should fail because the check requires radius is not a negative number.
         /// </summary>
         [TestMethod]
-        public void Circle_Command_Fails_WithNegativeRadius()
+        public void Circle_Command_WithNegativeRadius()
         {
-            var canvas = new AppCanvas(300, 300);
+            var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
             var program = new StoredProgram(canvas);
-            var parser = new Parser(factory, program);
+            var parser = new MyParser(factory, program);
 
             Assert.ThrowsException<StoredProgramException>(() =>
             {
@@ -65,15 +64,15 @@ namespace BOOSETestProject.CommandsTests
         }
 
         /// <summary>
-        /// fails if there a double is used.
+        /// Using a double value for radius should fail because only integers are valid.
         /// </summary>
         [TestMethod]
-        public void Circle_Command_Fails_WithDoubleRadius()
+        public void Circle_Command_WithDoubleRadius()
         {
-            var canvas = new AppCanvas(300, 300);
+            var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
             var program = new StoredProgram(canvas);
-            var parser = new Parser(factory, program);
+            var parser = new MyParser(factory, program);
 
             Assert.ThrowsException<StoredProgramException>(() =>
             {
@@ -83,10 +82,10 @@ namespace BOOSETestProject.CommandsTests
         }
 
         /// <summary>
-        /// Missing parameter: "circle" should fail because CheckParameters() requires exactly 1 param.
+        /// Missing parameter should fail because exactly one parameter is required.
         /// </summary>
         [TestMethod]
-        public void Circle_Command_Fails_WithMissingParameter()
+        public void Circle_Command_WithMissingParameter()
         {
             var cmd = new MyCircle();
 
