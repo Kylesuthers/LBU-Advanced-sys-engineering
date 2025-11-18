@@ -11,6 +11,25 @@ namespace BOOSETestProject.CommandsTests
     public class MoveToTests
     {
         /// <summary>
+        /// Verifies that valid coordinates correctly move the pen to the expected position.
+        /// </summary>
+        [TestMethod]
+        public void MoveTo_Command_SetsPenToCorrectPosition()
+        {
+            var canvas = new AppCanvas(640, 480);
+            var factory = new AppCommandFactory();
+            var program = new StoredProgram(canvas);
+            var parser = new MyParser(factory, program);
+            parser.ParseProgram("moveto 200, 150");
+            program.Run();
+
+            // Assert the pen was moved to the correct coordinates
+            Assert.AreEqual(200, canvas.Xpos, "Pen X position should be 200 after MoveTo command.");
+            Assert.AreEqual(150, canvas.Ypos, "Pen Y position should be 150 after MoveTo command.");
+        }
+
+
+        /// <summary>
         /// Verifies that non-numerical coordinates in the MoveTo command throw an exception.
         /// </summary>
         [TestMethod]
