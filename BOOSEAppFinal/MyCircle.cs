@@ -2,46 +2,62 @@
 
 namespace BOOSEAppFinal
 {
+    /// <summary>
+    /// Represents the Circle command, which drawing a circle
+    /// using the provided radius at the current canvas position.
+    /// </summary>
     public class MyCircle : CommandOneParameter
     {
-        private int radius; //parameter after execution.
+        /// <summary>
+        /// Holds the radius value after the parameters have been processed.
+        /// </summary>
+        private int radius;
 
         /// <summary>
-        /// blank constructor for factory instantiation
+        /// Creates a new instance of <see cref="MyCircle"/>. 
         /// </summary>
         public MyCircle() : base()
         {
-            // initialize radius to zero
             this.radius = radius;
         }
 
+        /// <summary>
+        /// Runs the Circle command.  
+        /// Checks the parameter is valid, then draws a circle
+        /// at the pens current position.
+        /// </summary>
+        /// <exception cref="CanvasException">
+        /// Thrown if the user tries to use a double value, or 
+        /// if the radius is not a positive whole number.
+        /// </exception>
         public override void Execute()
         {
-            // call base execute to process parameters
             base.Execute();
 
-            // check for double parameters
             if (IsDouble)
-                throw new CanvasException("Circle command doesn't accept double parameters.");
+                throw new CanvasException("Circle command does not accept numbers with a decimal.");
+
             radius = paramsint[0];
 
-            // validate radius
             if (radius < 1)
-                throw new CanvasException("Circle radius must be positive integer.");
-            Canvas.Circle(radius, false);
+                throw new CanvasException("Circle radius must be a positive number.");
 
+            Canvas.Circle(radius, false);
         }
 
+        /// <summary>
+        /// Checks that only one parameter was provided for radius.
+        /// </summary>
+        /// <param name="parameterList">The parameter(s) the user entered.</param>
+        /// <exception cref="CommandException">
+        /// Thrown if the user provides anything other than one parameter.
+        /// </exception>
         public override void CheckParameters(string[] parameterList)
         {
-            // call base check parameters
             base.CheckParameters(parameterList);
-            // ensure exactly one parameter is provided
-            if (parameterList.Length != 1)
-                throw new CommandException("Circle command requires exactly one parameter.");
-            {
 
-            }
+            if (parameterList.Length != 1)
+                throw new CommandException("Circle command requires only one parameter.");
         }
     }
 }

@@ -1,0 +1,730 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSETestProject.CommandsTests.RectTests
+  commentId: T:BOOSETestProject.CommandsTests.RectTests
+  id: RectTests
+  parent: BOOSETestProject.CommandsTests
+  children:
+  - BOOSETestProject.CommandsTests.RectTests.Rect_Command_Draws_Correctly
+  - BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithDoubleParameters
+  - BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeHeight
+  - BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeWidth
+  - BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroHeight
+  - BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroWidth
+  - BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_One_Parameter
+  - BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_Three_Parameters
+  langs:
+  - csharp
+  - vb
+  name: RectTests
+  nameWithType: RectTests
+  fullName: BOOSETestProject.CommandsTests.RectTests
+  type: Class
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: RectTests
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+    startLine: 11
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: >-
+    Unit tests for the <xref href="BOOSEAppFinal.MyRect" data-throw-if-not-resolved="false"></xref> command.
+
+    These tests check that rectangles are drawn correctly
+
+    and that invalid input produces the expected exceptions.
+  example: []
+  syntax:
+    content: >-
+      [TestClass]
+
+      public class RectTests
+    content.vb: >-
+      <TestClass>
+
+      Public Class RectTests
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute.#ctor
+    arguments: []
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_Draws_Correctly
+  commentId: M:BOOSETestProject.CommandsTests.RectTests.Rect_Command_Draws_Correctly
+  id: Rect_Command_Draws_Correctly
+  parent: BOOSETestProject.CommandsTests.RectTests
+  langs:
+  - csharp
+  - vb
+  name: Rect_Command_Draws_Correctly()
+  nameWithType: RectTests.Rect_Command_Draws_Correctly()
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_Draws_Correctly()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Rect_Command_Draws_Correctly
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+    startLine: 18
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: >-
+    Verifies that a valid <xref href="BOOSEAppFinal.MyRect" data-throw-if-not-resolved="false"></xref> command runs without errors
+
+    and results in a valid bitmap being produced.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Rect_Command_Draws_Correctly()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Rect_Command_Draws_Correctly()
+  overload: BOOSETestProject.CommandsTests.RectTests.Rect_Command_Draws_Correctly*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroWidth
+  commentId: M:BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroWidth
+  id: Rect_Command_WithZeroWidth
+  parent: BOOSETestProject.CommandsTests.RectTests
+  langs:
+  - csharp
+  - vb
+  name: Rect_Command_WithZeroWidth()
+  nameWithType: RectTests.Rect_Command_WithZeroWidth()
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroWidth()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Rect_Command_WithZeroWidth
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+    startLine: 39
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: >-
+    Verifies that using width = 0 throws an exception,
+
+    as rectangle dimensions must be positive.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Rect_Command_WithZeroWidth()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Rect_Command_WithZeroWidth()
+  overload: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroWidth*
+  exceptions:
+  - type: BOOSE.StoredProgramException
+    commentId: T:BOOSE.StoredProgramException
+    description: Thrown when an invalid width is supplied.
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroHeight
+  commentId: M:BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroHeight
+  id: Rect_Command_WithZeroHeight
+  parent: BOOSETestProject.CommandsTests.RectTests
+  langs:
+  - csharp
+  - vb
+  name: Rect_Command_WithZeroHeight()
+  nameWithType: RectTests.Rect_Command_WithZeroHeight()
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroHeight()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Rect_Command_WithZeroHeight
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+    startLine: 61
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: >-
+    Verifies that using height = 0 throws an exception,
+
+    as rectangle dimensions must be positive.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Rect_Command_WithZeroHeight()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Rect_Command_WithZeroHeight()
+  overload: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroHeight*
+  exceptions:
+  - type: BOOSE.StoredProgramException
+    commentId: T:BOOSE.StoredProgramException
+    description: Thrown when width is zero.
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeHeight
+  commentId: M:BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeHeight
+  id: Rect_Command_WithNegativeHeight
+  parent: BOOSETestProject.CommandsTests.RectTests
+  langs:
+  - csharp
+  - vb
+  name: Rect_Command_WithNegativeHeight()
+  nameWithType: RectTests.Rect_Command_WithNegativeHeight()
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeHeight()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Rect_Command_WithNegativeHeight
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+    startLine: 82
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: Verifies that a negative height value throws an exception.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Rect_Command_WithNegativeHeight()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Rect_Command_WithNegativeHeight()
+  overload: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeHeight*
+  exceptions:
+  - type: BOOSE.StoredProgramException
+    commentId: T:BOOSE.StoredProgramException
+    description: Thrown when height is negative.
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeWidth
+  commentId: M:BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeWidth
+  id: Rect_Command_WithNegativeWidth
+  parent: BOOSETestProject.CommandsTests.RectTests
+  langs:
+  - csharp
+  - vb
+  name: Rect_Command_WithNegativeWidth()
+  nameWithType: RectTests.Rect_Command_WithNegativeWidth()
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeWidth()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Rect_Command_WithNegativeWidth
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+    startLine: 103
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: Verifies that a negative width value throws an exception.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Rect_Command_WithNegativeWidth()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Rect_Command_WithNegativeWidth()
+  overload: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeWidth*
+  exceptions:
+  - type: BOOSE.StoredProgramException
+    commentId: T:BOOSE.StoredProgramException
+    description: Thrown when width is negative.
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithDoubleParameters
+  commentId: M:BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithDoubleParameters
+  id: Rect_Command_WithDoubleParameters
+  parent: BOOSETestProject.CommandsTests.RectTests
+  langs:
+  - csharp
+  - vb
+  name: Rect_Command_WithDoubleParameters()
+  nameWithType: RectTests.Rect_Command_WithDoubleParameters()
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithDoubleParameters()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Rect_Command_WithDoubleParameters
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+    startLine: 124
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: Verifies that double (decimal) values throws an exception.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Rect_Command_WithDoubleParameters()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Rect_Command_WithDoubleParameters()
+  overload: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithDoubleParameters*
+  exceptions:
+  - type: BOOSE.StoredProgramException
+    commentId: T:BOOSE.StoredProgramException
+    description: Thrown when a double (decimal) parameter is supplied.
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_One_Parameter
+  commentId: M:BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_One_Parameter
+  id: Rect_Command_With_One_Parameter
+  parent: BOOSETestProject.CommandsTests.RectTests
+  langs:
+  - csharp
+  - vb
+  name: Rect_Command_With_One_Parameter()
+  nameWithType: RectTests.Rect_Command_With_One_Parameter()
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_One_Parameter()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Rect_Command_With_One_Parameter
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+    startLine: 145
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: Verifies that missing a parameter throws an exception&gt;.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Rect_Command_With_One_Parameter()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Rect_Command_With_One_Parameter()
+  overload: BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_One_Parameter*
+  exceptions:
+  - type: BOOSE.CommandException
+    commentId: T:BOOSE.CommandException
+    description: Thrown when only one parameter is provided.
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_Three_Parameters
+  commentId: M:BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_Three_Parameters
+  id: Rect_Command_With_Three_Parameters
+  parent: BOOSETestProject.CommandsTests.RectTests
+  langs:
+  - csharp
+  - vb
+  name: Rect_Command_With_Three_Parameters()
+  nameWithType: RectTests.Rect_Command_With_Three_Parameters()
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_Three_Parameters()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Rect_Command_With_Three_Parameters
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/RectTests.cs
+    startLine: 166
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: Verifies that more than two parameters throws an exception.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Rect_Command_With_Three_Parameters()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Rect_Command_With_Three_Parameters()
+  overload: BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_Three_Parameters*
+  exceptions:
+  - type: BOOSE.CommandException
+    commentId: T:BOOSE.CommandException
+    description: Thrown when too many parameters are supplied.
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+references:
+- uid: BOOSEAppFinal.MyRect
+  commentId: T:BOOSEAppFinal.MyRect
+  href: BOOSEAppFinal.MyRect.html
+  name: MyRect
+  nameWithType: MyRect
+  fullName: BOOSEAppFinal.MyRect
+- uid: BOOSETestProject.CommandsTests
+  commentId: N:BOOSETestProject.CommandsTests
+  href: BOOSETestProject.html
+  name: BOOSETestProject.CommandsTests
+  nameWithType: BOOSETestProject.CommandsTests
+  fullName: BOOSETestProject.CommandsTests
+  spec.csharp:
+  - uid: BOOSETestProject
+    name: BOOSETestProject
+    href: BOOSETestProject.html
+  - name: .
+  - uid: BOOSETestProject.CommandsTests
+    name: CommandsTests
+    href: BOOSETestProject.CommandsTests.html
+  spec.vb:
+  - uid: BOOSETestProject
+    name: BOOSETestProject
+    href: BOOSETestProject.html
+  - name: .
+  - uid: BOOSETestProject.CommandsTests
+    name: CommandsTests
+    href: BOOSETestProject.CommandsTests.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_Draws_Correctly*
+  commentId: Overload:BOOSETestProject.CommandsTests.RectTests.Rect_Command_Draws_Correctly
+  href: BOOSETestProject.CommandsTests.RectTests.html#BOOSETestProject_CommandsTests_RectTests_Rect_Command_Draws_Correctly
+  name: Rect_Command_Draws_Correctly
+  nameWithType: RectTests.Rect_Command_Draws_Correctly
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_Draws_Correctly
+- uid: BOOSE.StoredProgramException
+  commentId: T:BOOSE.StoredProgramException
+  isExternal: true
+  name: StoredProgramException
+  nameWithType: StoredProgramException
+  fullName: BOOSE.StoredProgramException
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroWidth*
+  commentId: Overload:BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroWidth
+  href: BOOSETestProject.CommandsTests.RectTests.html#BOOSETestProject_CommandsTests_RectTests_Rect_Command_WithZeroWidth
+  name: Rect_Command_WithZeroWidth
+  nameWithType: RectTests.Rect_Command_WithZeroWidth
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroWidth
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroHeight*
+  commentId: Overload:BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroHeight
+  href: BOOSETestProject.CommandsTests.RectTests.html#BOOSETestProject_CommandsTests_RectTests_Rect_Command_WithZeroHeight
+  name: Rect_Command_WithZeroHeight
+  nameWithType: RectTests.Rect_Command_WithZeroHeight
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithZeroHeight
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeHeight*
+  commentId: Overload:BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeHeight
+  href: BOOSETestProject.CommandsTests.RectTests.html#BOOSETestProject_CommandsTests_RectTests_Rect_Command_WithNegativeHeight
+  name: Rect_Command_WithNegativeHeight
+  nameWithType: RectTests.Rect_Command_WithNegativeHeight
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeHeight
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeWidth*
+  commentId: Overload:BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeWidth
+  href: BOOSETestProject.CommandsTests.RectTests.html#BOOSETestProject_CommandsTests_RectTests_Rect_Command_WithNegativeWidth
+  name: Rect_Command_WithNegativeWidth
+  nameWithType: RectTests.Rect_Command_WithNegativeWidth
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithNegativeWidth
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithDoubleParameters*
+  commentId: Overload:BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithDoubleParameters
+  href: BOOSETestProject.CommandsTests.RectTests.html#BOOSETestProject_CommandsTests_RectTests_Rect_Command_WithDoubleParameters
+  name: Rect_Command_WithDoubleParameters
+  nameWithType: RectTests.Rect_Command_WithDoubleParameters
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_WithDoubleParameters
+- uid: BOOSE.CommandException
+  commentId: T:BOOSE.CommandException
+  isExternal: true
+  name: CommandException
+  nameWithType: CommandException
+  fullName: BOOSE.CommandException
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_One_Parameter*
+  commentId: Overload:BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_One_Parameter
+  href: BOOSETestProject.CommandsTests.RectTests.html#BOOSETestProject_CommandsTests_RectTests_Rect_Command_With_One_Parameter
+  name: Rect_Command_With_One_Parameter
+  nameWithType: RectTests.Rect_Command_With_One_Parameter
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_One_Parameter
+- uid: BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_Three_Parameters*
+  commentId: Overload:BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_Three_Parameters
+  href: BOOSETestProject.CommandsTests.RectTests.html#BOOSETestProject_CommandsTests_RectTests_Rect_Command_With_Three_Parameters
+  name: Rect_Command_With_Three_Parameters
+  nameWithType: RectTests.Rect_Command_With_Three_Parameters
+  fullName: BOOSETestProject.CommandsTests.RectTests.Rect_Command_With_Three_Parameters

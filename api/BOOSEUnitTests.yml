@@ -1,0 +1,58 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSEUnitTests
+  commentId: N:BOOSEUnitTests
+  id: BOOSEUnitTests
+  children:
+  - BOOSEUnitTests.MyAppCanvasTests
+  - BOOSEUnitTests.MyCircleTests
+  - BOOSEUnitTests.MyCommandFactoryTests
+  - BOOSEUnitTests.MyDrawToTests
+  - BOOSEUnitTests.MyMoveToTests
+  - BOOSEUnitTests.MyRectTests
+  langs:
+  - csharp
+  - vb
+  name: BOOSEUnitTests
+  nameWithType: BOOSEUnitTests
+  fullName: BOOSEUnitTests
+  type: Namespace
+  assemblies:
+  - BOOSETestProject
+references:
+- uid: BOOSEUnitTests.MyAppCanvasTests
+  commentId: T:BOOSEUnitTests.MyAppCanvasTests
+  href: BOOSEUnitTests.MyAppCanvasTests.html
+  name: MyAppCanvasTests
+  nameWithType: MyAppCanvasTests
+  fullName: BOOSEUnitTests.MyAppCanvasTests
+- uid: BOOSEUnitTests.MyCircleTests
+  commentId: T:BOOSEUnitTests.MyCircleTests
+  href: BOOSEUnitTests.MyCircleTests.html
+  name: MyCircleTests
+  nameWithType: MyCircleTests
+  fullName: BOOSEUnitTests.MyCircleTests
+- uid: BOOSEUnitTests.MyCommandFactoryTests
+  commentId: T:BOOSEUnitTests.MyCommandFactoryTests
+  href: BOOSEUnitTests.MyCommandFactoryTests.html
+  name: MyCommandFactoryTests
+  nameWithType: MyCommandFactoryTests
+  fullName: BOOSEUnitTests.MyCommandFactoryTests
+- uid: BOOSEUnitTests.MyDrawToTests
+  commentId: T:BOOSEUnitTests.MyDrawToTests
+  href: BOOSEUnitTests.MyDrawToTests.html
+  name: MyDrawToTests
+  nameWithType: MyDrawToTests
+  fullName: BOOSEUnitTests.MyDrawToTests
+- uid: BOOSEUnitTests.MyMoveToTests
+  commentId: T:BOOSEUnitTests.MyMoveToTests
+  href: BOOSEUnitTests.MyMoveToTests.html
+  name: MyMoveToTests
+  nameWithType: MyMoveToTests
+  fullName: BOOSEUnitTests.MyMoveToTests
+- uid: BOOSEUnitTests.MyRectTests
+  commentId: T:BOOSEUnitTests.MyRectTests
+  href: BOOSEUnitTests.MyRectTests.html
+  name: MyRectTests
+  nameWithType: MyRectTests
+  fullName: BOOSEUnitTests.MyRectTests

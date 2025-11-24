@@ -1,0 +1,25 @@
+### YamlMime:TableOfContent
+items:
+- uid: BOOSEAppFinal
+  name: BOOSEAppFinal
+  type: Namespace
+  items:
+  - uid: BOOSEAppFinal.AppCanvas
+    name: AppCanvas
+    type: Class
+  - uid: BOOSEAppFinal.BooseRunner
+    name: BooseRunner
+    type: Class
+  - uid: BOOSEAppFinal.MyCircle
+    name: MyCircle
+    type: Class
+  - uid: BOOSEAppFinal.MyDrawTo
+    name: MyDrawTo
+    type: Class
+  - uid: BOOSEAppFinal.MyMoveTo
+    name: MyMoveTo
+    type: Class
+  - uid: BOOSEAppFinal.MyRect
+    name: MyRect
+    type: Class
+memberLayout: SamePage

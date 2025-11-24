@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSEAppFinal.Tests
+  commentId: N:BOOSEAppFinal.Tests
+  id: BOOSEAppFinal.Tests
+  children:
+  - BOOSEAppFinal.Tests.Test1
+  langs:
+  - csharp
+  - vb
+  name: BOOSEAppFinal.Tests
+  nameWithType: BOOSEAppFinal.Tests
+  fullName: BOOSEAppFinal.Tests
+  type: Namespace
+  assemblies:
+  - BOOSEAppFinal.Tests
+references:
+- uid: BOOSEAppFinal.Tests.Test1
+  commentId: T:BOOSEAppFinal.Tests.Test1
+  href: BOOSEAppFinal.Tests.Test1.html
+  name: Test1
+  nameWithType: Test1
+  fullName: BOOSEAppFinal.Tests.Test1

@@ -13,6 +13,9 @@ namespace BOOSEAppFinal
         CommandFactory Factory;
         StoredProgram Program;
         private IParser Parser;
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BooseRunner"/> class.
+        /// </summary>
         public BooseRunner()
         {
             InitializeComponent();

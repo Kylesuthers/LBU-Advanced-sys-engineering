@@ -1,0 +1,456 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSETestProject.CommandsTests.AppCanvasTests
+  commentId: T:BOOSETestProject.CommandsTests.AppCanvasTests
+  id: AppCanvasTests
+  parent: BOOSETestProject.CommandsTests
+  children:
+  - BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Clear_Works_Correctly
+  - BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_GetBitmap_Works_Correctly
+  - BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Initialization_Works_Correctly
+  langs:
+  - csharp
+  - vb
+  name: AppCanvasTests
+  nameWithType: AppCanvasTests
+  fullName: BOOSETestProject.CommandsTests.AppCanvasTests
+  type: Class
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/AppCanvasTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: AppCanvasTests
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/AppCanvasTests.cs
+    startLine: 9
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: Contains unit tests for checking that the AppCanvas behaves as expected.
+  example: []
+  syntax:
+    content: >-
+      [TestClass]
+
+      public class AppCanvasTests
+    content.vb: >-
+      <TestClass>
+
+      Public Class AppCanvasTests
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute.#ctor
+    arguments: []
+- uid: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Initialization_Works_Correctly
+  commentId: M:BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Initialization_Works_Correctly
+  id: AppCanvas_Initialization_Works_Correctly
+  parent: BOOSETestProject.CommandsTests.AppCanvasTests
+  langs:
+  - csharp
+  - vb
+  name: AppCanvas_Initialization_Works_Correctly()
+  nameWithType: AppCanvasTests.AppCanvas_Initialization_Works_Correctly()
+  fullName: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Initialization_Works_Correctly()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/AppCanvasTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: AppCanvas_Initialization_Works_Correctly
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/AppCanvasTests.cs
+    startLine: 15
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: Checks that the canvas is created with the width and height.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void AppCanvas_Initialization_Works_Correctly()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub AppCanvas_Initialization_Works_Correctly()
+  overload: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Initialization_Works_Correctly*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Clear_Works_Correctly
+  commentId: M:BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Clear_Works_Correctly
+  id: AppCanvas_Clear_Works_Correctly
+  parent: BOOSETestProject.CommandsTests.AppCanvasTests
+  langs:
+  - csharp
+  - vb
+  name: AppCanvas_Clear_Works_Correctly()
+  nameWithType: AppCanvasTests.AppCanvas_Clear_Works_Correctly()
+  fullName: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Clear_Works_Correctly()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/AppCanvasTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: AppCanvas_Clear_Works_Correctly
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/AppCanvasTests.cs
+    startLine: 27
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: Checks that calling Clear, clears the canvas while leaving a blank bitmap behind.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void AppCanvas_Clear_Works_Correctly()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub AppCanvas_Clear_Works_Correctly()
+  overload: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Clear_Works_Correctly*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_GetBitmap_Works_Correctly
+  commentId: M:BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_GetBitmap_Works_Correctly
+  id: AppCanvas_GetBitmap_Works_Correctly
+  parent: BOOSETestProject.CommandsTests.AppCanvasTests
+  langs:
+  - csharp
+  - vb
+  name: AppCanvas_GetBitmap_Works_Correctly()
+  nameWithType: AppCanvasTests.AppCanvas_GetBitmap_Works_Correctly()
+  fullName: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_GetBitmap_Works_Correctly()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/AppCanvasTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: AppCanvas_GetBitmap_Works_Correctly
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/AppCanvasTests.cs
+    startLine: 42
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSETestProject.CommandsTests
+  summary: Checks that getBitmap returns a the bitmap and the size is the same as the canvas.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void AppCanvas_GetBitmap_Works_Correctly()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub AppCanvas_GetBitmap_Works_Correctly()
+  overload: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_GetBitmap_Works_Correctly*
+  exceptions:
+  - type: System.InvalidCastException
+    commentId: T:System.InvalidCastException
+    description: Thrown if the returned object cannot be cast to a Bitmap.
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+references:
+- uid: BOOSETestProject.CommandsTests
+  commentId: N:BOOSETestProject.CommandsTests
+  href: BOOSETestProject.html
+  name: BOOSETestProject.CommandsTests
+  nameWithType: BOOSETestProject.CommandsTests
+  fullName: BOOSETestProject.CommandsTests
+  spec.csharp:
+  - uid: BOOSETestProject
+    name: BOOSETestProject
+    href: BOOSETestProject.html
+  - name: .
+  - uid: BOOSETestProject.CommandsTests
+    name: CommandsTests
+    href: BOOSETestProject.CommandsTests.html
+  spec.vb:
+  - uid: BOOSETestProject
+    name: BOOSETestProject
+    href: BOOSETestProject.html
+  - name: .
+  - uid: BOOSETestProject.CommandsTests
+    name: CommandsTests
+    href: BOOSETestProject.CommandsTests.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Initialization_Works_Correctly*
+  commentId: Overload:BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Initialization_Works_Correctly
+  href: BOOSETestProject.CommandsTests.AppCanvasTests.html#BOOSETestProject_CommandsTests_AppCanvasTests_AppCanvas_Initialization_Works_Correctly
+  name: AppCanvas_Initialization_Works_Correctly
+  nameWithType: AppCanvasTests.AppCanvas_Initialization_Works_Correctly
+  fullName: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Initialization_Works_Correctly
+- uid: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Clear_Works_Correctly*
+  commentId: Overload:BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Clear_Works_Correctly
+  href: BOOSETestProject.CommandsTests.AppCanvasTests.html#BOOSETestProject_CommandsTests_AppCanvasTests_AppCanvas_Clear_Works_Correctly
+  name: AppCanvas_Clear_Works_Correctly
+  nameWithType: AppCanvasTests.AppCanvas_Clear_Works_Correctly
+  fullName: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_Clear_Works_Correctly
+- uid: System.InvalidCastException
+  commentId: T:System.InvalidCastException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.invalidcastexception
+  name: InvalidCastException
+  nameWithType: InvalidCastException
+  fullName: System.InvalidCastException
+- uid: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_GetBitmap_Works_Correctly*
+  commentId: Overload:BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_GetBitmap_Works_Correctly
+  href: BOOSETestProject.CommandsTests.AppCanvasTests.html#BOOSETestProject_CommandsTests_AppCanvasTests_AppCanvas_GetBitmap_Works_Correctly
+  name: AppCanvas_GetBitmap_Works_Correctly
+  nameWithType: AppCanvasTests.AppCanvas_GetBitmap_Works_Correctly
+  fullName: BOOSETestProject.CommandsTests.AppCanvasTests.AppCanvas_GetBitmap_Works_Correctly

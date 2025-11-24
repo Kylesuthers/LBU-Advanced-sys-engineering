@@ -1,0 +1,53 @@
+### YamlMime:TableOfContent
+items:
+- uid: BOOSEAppFinal
+  name: BOOSEAppFinal
+  type: Namespace
+  items:
+  - uid: BOOSEAppFinal.AppCanvas
+    name: AppCanvas
+    type: Class
+  - uid: BOOSEAppFinal.AppCommandFactory
+    name: AppCommandFactory
+    type: Class
+  - uid: BOOSEAppFinal.BooseRunner
+    name: BooseRunner
+    type: Class
+  - uid: BOOSEAppFinal.MyCircle
+    name: MyCircle
+    type: Class
+  - uid: BOOSEAppFinal.MyDrawTo
+    name: MyDrawTo
+    type: Class
+  - uid: BOOSEAppFinal.MyMoveTo
+    name: MyMoveTo
+    type: Class
+  - uid: BOOSEAppFinal.MyParser
+    name: MyParser
+    type: Class
+  - uid: BOOSEAppFinal.MyRect
+    name: MyRect
+    type: Class
+- uid: BOOSEUnitTests
+  name: BOOSEUnitTests
+  type: Namespace
+  items:
+  - uid: BOOSEUnitTests.MyAppCanvasTests
+    name: MyAppCanvasTests
+    type: Class
+  - uid: BOOSEUnitTests.MyCircleTests
+    name: MyCircleTests
+    type: Class
+  - uid: BOOSEUnitTests.MyCommandFactoryTests
+    name: MyCommandFactoryTests
+    type: Class
+  - uid: BOOSEUnitTests.MyDrawToTests
+    name: MyDrawToTests
+    type: Class
+  - uid: BOOSEUnitTests.MyMoveToTests
+    name: MyMoveToTests
+    type: Class
+  - uid: BOOSEUnitTests.MyRectTests
+    name: MyRectTests
+    type: Class
+memberLayout: SamePage

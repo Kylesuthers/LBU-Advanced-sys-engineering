@@ -1,0 +1,58 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSEAppFinal
+  commentId: N:BOOSEAppFinal
+  id: BOOSEAppFinal
+  children:
+  - BOOSEAppFinal.AppCanvas
+  - BOOSEAppFinal.BooseRunner
+  - BOOSEAppFinal.MyCircle
+  - BOOSEAppFinal.MyDrawTo
+  - BOOSEAppFinal.MyMoveTo
+  - BOOSEAppFinal.MyRect
+  langs:
+  - csharp
+  - vb
+  name: BOOSEAppFinal
+  nameWithType: BOOSEAppFinal
+  fullName: BOOSEAppFinal
+  type: Namespace
+  assemblies:
+  - BOOSEAppFinal
+references:
+- uid: BOOSEAppFinal.AppCanvas
+  commentId: T:BOOSEAppFinal.AppCanvas
+  href: BOOSEAppFinal.AppCanvas.html
+  name: AppCanvas
+  nameWithType: AppCanvas
+  fullName: BOOSEAppFinal.AppCanvas
+- uid: BOOSEAppFinal.BooseRunner
+  commentId: T:BOOSEAppFinal.BooseRunner
+  href: BOOSEAppFinal.BooseRunner.html
+  name: BooseRunner
+  nameWithType: BooseRunner
+  fullName: BOOSEAppFinal.BooseRunner
+- uid: BOOSEAppFinal.MyCircle
+  commentId: T:BOOSEAppFinal.MyCircle
+  href: BOOSEAppFinal.MyCircle.html
+  name: MyCircle
+  nameWithType: MyCircle
+  fullName: BOOSEAppFinal.MyCircle
+- uid: BOOSEAppFinal.MyDrawTo
+  commentId: T:BOOSEAppFinal.MyDrawTo
+  href: BOOSEAppFinal.MyDrawTo.html
+  name: MyDrawTo
+  nameWithType: MyDrawTo
+  fullName: BOOSEAppFinal.MyDrawTo
+- uid: BOOSEAppFinal.MyMoveTo
+  commentId: T:BOOSEAppFinal.MyMoveTo
+  href: BOOSEAppFinal.MyMoveTo.html
+  name: MyMoveTo
+  nameWithType: MyMoveTo
+  fullName: BOOSEAppFinal.MyMoveTo
+- uid: BOOSEAppFinal.MyRect
+  commentId: T:BOOSEAppFinal.MyRect
+  href: BOOSEAppFinal.MyRect.html
+  name: MyRect
+  nameWithType: MyRect
+  fullName: BOOSEAppFinal.MyRect

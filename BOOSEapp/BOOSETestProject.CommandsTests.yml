@@ -1,0 +1,58 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSETestProject.CommandsTests
+  commentId: N:BOOSETestProject.CommandsTests
+  id: BOOSETestProject.CommandsTests
+  children:
+  - BOOSETestProject.CommandsTests.AppCanvasTests
+  - BOOSETestProject.CommandsTests.CircleTests
+  - BOOSETestProject.CommandsTests.CommandFactoryTests
+  - BOOSETestProject.CommandsTests.MoveToTests
+  - BOOSETestProject.CommandsTests.MyDrawToTests
+  - BOOSETestProject.CommandsTests.RectTests
+  langs:
+  - csharp
+  - vb
+  name: BOOSETestProject.CommandsTests
+  nameWithType: BOOSETestProject.CommandsTests
+  fullName: BOOSETestProject.CommandsTests
+  type: Namespace
+  assemblies:
+  - BOOSETestProject
+references:
+- uid: BOOSETestProject.CommandsTests.AppCanvasTests
+  commentId: T:BOOSETestProject.CommandsTests.AppCanvasTests
+  href: BOOSETestProject.CommandsTests.AppCanvasTests.html
+  name: AppCanvasTests
+  nameWithType: AppCanvasTests
+  fullName: BOOSETestProject.CommandsTests.AppCanvasTests
+- uid: BOOSETestProject.CommandsTests.CircleTests
+  commentId: T:BOOSETestProject.CommandsTests.CircleTests
+  href: BOOSETestProject.CommandsTests.CircleTests.html
+  name: CircleTests
+  nameWithType: CircleTests
+  fullName: BOOSETestProject.CommandsTests.CircleTests
+- uid: BOOSETestProject.CommandsTests.CommandFactoryTests
+  commentId: T:BOOSETestProject.CommandsTests.CommandFactoryTests
+  href: BOOSETestProject.CommandsTests.CommandFactoryTests.html
+  name: CommandFactoryTests
+  nameWithType: CommandFactoryTests
+  fullName: BOOSETestProject.CommandsTests.CommandFactoryTests
+- uid: BOOSETestProject.CommandsTests.MyDrawToTests
+  commentId: T:BOOSETestProject.CommandsTests.MyDrawToTests
+  href: BOOSETestProject.CommandsTests.MyDrawToTests.html
+  name: MyDrawToTests
+  nameWithType: MyDrawToTests
+  fullName: BOOSETestProject.CommandsTests.MyDrawToTests
+- uid: BOOSETestProject.CommandsTests.MoveToTests
+  commentId: T:BOOSETestProject.CommandsTests.MoveToTests
+  href: BOOSETestProject.CommandsTests.MoveToTests.html
+  name: MoveToTests
+  nameWithType: MoveToTests
+  fullName: BOOSETestProject.CommandsTests.MoveToTests
+- uid: BOOSETestProject.CommandsTests.RectTests
+  commentId: T:BOOSETestProject.CommandsTests.RectTests
+  href: BOOSETestProject.CommandsTests.RectTests.html
+  name: RectTests
+  nameWithType: RectTests
+  fullName: BOOSETestProject.CommandsTests.RectTests

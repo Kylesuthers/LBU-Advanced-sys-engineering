@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSETestProject.FactoryTests
+  commentId: N:BOOSETestProject.FactoryTests
+  id: BOOSETestProject.FactoryTests
+  children:
+  - BOOSETestProject.FactoryTests.CommandFactoryTests
+  langs:
+  - csharp
+  - vb
+  name: BOOSETestProject.FactoryTests
+  nameWithType: BOOSETestProject.FactoryTests
+  fullName: BOOSETestProject.FactoryTests
+  type: Namespace
+  assemblies:
+  - BOOSETestProject
+references:
+- uid: BOOSETestProject.FactoryTests.CommandFactoryTests
+  commentId: T:BOOSETestProject.FactoryTests.CommandFactoryTests
+  href: BOOSETestProject.FactoryTests.CommandFactoryTests.html
+  name: CommandFactoryTests
+  nameWithType: CommandFactoryTests
+  fullName: BOOSETestProject.FactoryTests.CommandFactoryTests
