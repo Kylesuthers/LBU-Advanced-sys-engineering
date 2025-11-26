@@ -1,4 +1,5 @@
-﻿using BOOSE;
+﻿
+using BOOSE;
 using BOOSEAppFinal;
 
 namespace BOOSEAppFinal
@@ -45,8 +46,10 @@ namespace BOOSEAppFinal
 
             if (commandType.Equals("pencolour"))
                 return new PenColour();
+
             if (commandType.Equals("eval"))
-                return new Evaluation();
+                return new MyEval();
+
             if (commandType.Equals("if"))
                 return new If();
             if (commandType.Equals("end"))
