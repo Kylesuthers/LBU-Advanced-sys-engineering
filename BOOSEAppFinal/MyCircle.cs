@@ -13,11 +13,31 @@ namespace BOOSEAppFinal
         /// </summary>
         private int radius;
 
+        // store expression for variable/expression support
+        private string radiusExpr = "";
+
         /// <summary>
         /// Creates a new instance of <see cref="MyCircle"/>. 
         /// </summary>
         public MyCircle() : base()
         {
+        }
+
+        /// <summary>
+        /// Checks that only one parameter was provided for radius.
+        /// </summary>
+        /// <param name="parameterList">The parameter(s) the user entered.</param>
+        /// <exception cref="CommandException">
+        /// Thrown if the user provides anything other than one parameter.
+        /// </exception>
+        public override void CheckParameters(string[] parameterList)
+        {
+            // Keep the text for expression evaluation
+            radiusExpr = string.Join(" ", parameterList).Trim();
+            base.CheckParameters(parameterList);
+
+            if (parameterList.Length != 1)
+                throw new CommandException("Circle command requires only one parameter.");
         }
 
         /// <summary>
@@ -31,32 +51,21 @@ namespace BOOSEAppFinal
         /// </exception>
         public override void Execute()
         {
+            // Run base BOOSE parameter logic
             base.Execute();
 
-            if (IsDouble)
+            // evaluate expressions and variable names
+            double value = MyExpressions.Evaluate(radiusExpr);
+
+            if (value % 1 != 0)
                 throw new CanvasException("Circle command does not accept numbers with a decimal.");
 
-            radius = paramsint[0];
+            radius = (int)value;
 
             if (radius < 1)
                 throw new CanvasException("Circle radius must be a positive number.");
 
             Canvas.Circle(radius, false);
-        }
-
-        /// <summary>
-        /// Checks that only one parameter was provided for radius.
-        /// </summary>
-        /// <param name="parameterList">The parameter(s) the user entered.</param>
-        /// <exception cref="CommandException">
-        /// Thrown if the user provides anything other than one parameter.
-        /// </exception>
-        public override void CheckParameters(string[] parameterList)
-        {
-            base.CheckParameters(parameterList);
-
-            if (parameterList.Length != 1)
-                throw new CommandException("Circle command requires only one parameter.");
         }
     }
 }

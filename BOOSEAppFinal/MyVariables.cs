@@ -8,7 +8,7 @@ namespace BOOSEAppFinal
     /// </summary>
     public static class MyVariables
     {
-        private static readonly Dictionary<string, double> values = new();
+        private static readonly Dictionary<string, double> values = [];
 
         /// <summary>
         /// Checks if a variable exists.
@@ -30,7 +30,14 @@ namespace BOOSEAppFinal
         {
             if (!Exists(name))
                 throw new InvalidOperationException($"Variable '{name}' has not been declared.");
+
             return values[name];
         }
+
+        /// <summary>
+        /// Exposes all stored variables for expression evaluation.
+        /// Used by MyExpressions to replace variable names with values.
+        /// </summary>
+        public static IReadOnlyDictionary<string, double> All => values;  // ⭐ ADDED
     }
 }

@@ -1,37 +1,82 @@
 ﻿using System;
+using System.Data;
+using System.Text.RegularExpressions;
 
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Evaluates simple expressions such as 'x + 1'.
+    /// Provides methods for evaluating mathematical expressions with variable substitution.
     /// </summary>
     public static class MyExpressions
     {
         /// <summary>
-        /// Evaluates an expression and returns a real value.
+        /// Evaluates a mathematical expression string, replacing variables with their values.
         /// </summary>
-        public static double Evaluate(string text)
+        /// <param name="expr">The expression to evaluate.</param>
+        /// <returns>The result of the evaluated expression as a double.</returns>
+        /// <exception cref="Exception">Thrown when the expression is empty or invalid.</exception>
+        public static double Evaluate(string expr)
         {
-            text = text.Trim();
-            var parts = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (string.IsNullOrWhiteSpace(expr))
+                throw new Exception("Empty expression.");
 
-            // single number or variable
-            if (parts.Length == 1)
-                return MyVariables.Exists(parts[0]) ? MyVariables.Get(parts[0]) : double.Parse(parts[0]);
+            // Clean the incoming expression
+            expr = Clean(expr);
 
-            // "a + b" style
-            double left = Evaluate(parts[0]);
-            string op = parts[1];
-            double right = Evaluate(parts[2]);
+            // DEBUG: Show raw cleaned text
+            Console.WriteLine($"[DEBUG] Evaluating expression (cleaned): '{expr}'");
 
-            return op switch
+            // Replace variable names with their numeric values
+            expr = ReplaceVariables(expr);
+
+            // DEBUG: Show expression after variable replacement
+            Console.WriteLine($"[DEBUG] Evaluating expression (resolved): '{expr}'");
+
+            try
             {
-                "+" => left + right,
-                "-" => left - right,
-                "*" => left * right,
-                "/" => right == 0 ? throw new DivideByZeroException("Cannot divide by zero.") : left / right,
-                _ => throw new InvalidOperationException($"Unknown operator '{op}'."),
-            };
+                var result = new DataTable().Compute(expr, "");
+                return Convert.ToDouble(result);
+            }
+            catch
+            {
+                throw new Exception($"Invalid expression, can't evaluate {expr}");
+            }
+        }
+
+        private static string Clean(string expr)
+        {
+            // Trim whitespace + CRLF
+            expr = expr.Trim();
+
+            // Remove stray commas at ends
+            expr = expr.Trim(',');
+
+            // Strip surrounding parentheses like (radius)
+            while (expr.StartsWith("(") && expr.EndsWith(")") && expr.Length > 2)
+            {
+                expr = expr.Substring(1, expr.Length - 2).Trim();
+            }
+
+            return expr;
+        }
+
+        private static string ReplaceVariables(string expr)
+        {
+            foreach (var pair in MyVariables.All)
+            {
+                string name = pair.Key;
+                double value = pair.Value;
+
+                // Whole-word replacement only
+                expr = Regex.Replace(
+                    expr,
+                    $@"\b{name}\b",
+                    value.ToString(),
+                    RegexOptions.IgnoreCase
+                );
+            }
+
+            return expr;
         }
     }
 }
