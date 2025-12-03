@@ -29,12 +29,11 @@
         private void InitializeComponent()
         {
             programLabel = new Label();
-            outputLabel = new Label();
-            programBox = new TextBox();
-            outputBox = new TextBox();
-            runButton = new Button();
-            canvasBox = new PictureBox();
-            ((System.ComponentModel.ISupportInitialize)canvasBox).BeginInit();
+            ProgramBox = new TextBox();
+            OutputBox = new TextBox();
+            RunButton = new Button();
+            CanvasBox = new PictureBox();
+            ((System.ComponentModel.ISupportInitialize)CanvasBox).BeginInit();
             SuspendLayout();
             // 
             // programLabel
@@ -43,89 +42,77 @@
             programLabel.Dock = DockStyle.Top;
             programLabel.Location = new Point(0, 0);
             programLabel.Name = "programLabel";
-            programLabel.Size = new Size(84, 15);
+            programLabel.Size = new Size(10, 15);
             programLabel.TabIndex = 0;
-            programLabel.Text = "Program Label";
-            programLabel.Click += programLabel_Click;
+            programLabel.Text = " ";
             // 
-            // outputLabel
+            // ProgramBox
             // 
-            outputLabel.AutoSize = true;
-            outputLabel.Location = new Point(695, 405);
-            outputLabel.Name = "outputLabel";
-            outputLabel.Size = new Size(80, 15);
-            outputLabel.TabIndex = 1;
-            outputLabel.Text = "Output/Errors";
+            ProgramBox.Anchor = AnchorStyles.None;
+            ProgramBox.BorderStyle = BorderStyle.FixedSingle;
+            ProgramBox.Location = new Point(16, 12);
+            ProgramBox.Multiline = true;
+            ProgramBox.Name = "ProgramBox";
+            ProgramBox.ScrollBars = ScrollBars.Vertical;
+            ProgramBox.Size = new Size(168, 386);
+            ProgramBox.TabIndex = 2;
+            ProgramBox.Text = "Enter Commands Here!";
+            ProgramBox.TextAlign = HorizontalAlignment.Center;
             // 
-            // programBox
+            // OutputBox
             // 
-            programBox.Anchor = AnchorStyles.None;
-            programBox.BorderStyle = BorderStyle.FixedSingle;
-            programBox.Location = new Point(12, 64);
-            programBox.Multiline = true;
-            programBox.Name = "programBox";
-            programBox.ScrollBars = ScrollBars.Vertical;
-            programBox.Size = new Size(137, 324);
-            programBox.TabIndex = 2;
-            programBox.Text = "Enter Commands Here!";
-            programBox.TextAlign = HorizontalAlignment.Center;
+            OutputBox.Anchor = AnchorStyles.None;
+            OutputBox.BackColor = Color.White;
+            OutputBox.BorderStyle = BorderStyle.FixedSingle;
+            OutputBox.Location = new Point(650, 12);
+            OutputBox.Multiline = true;
+            OutputBox.Name = "OutputBox";
+            OutputBox.ReadOnly = true;
+            OutputBox.ScrollBars = ScrollBars.Vertical;
+            OutputBox.Size = new Size(97, 386);
+            OutputBox.TabIndex = 3;
+            OutputBox.Text = "OutPut";
+            OutputBox.TextAlign = HorizontalAlignment.Center;
             // 
-            // outputBox
+            // RunButton
             // 
-            outputBox.Anchor = AnchorStyles.None;
-            outputBox.BackColor = Color.White;
-            outputBox.BorderStyle = BorderStyle.FixedSingle;
-            outputBox.Location = new Point(12, 405);
-            outputBox.Multiline = true;
-            outputBox.Name = "outputBox";
-            outputBox.ReadOnly = true;
-            outputBox.ScrollBars = ScrollBars.Vertical;
-            outputBox.Size = new Size(779, 39);
-            outputBox.TabIndex = 3;
-            outputBox.Text = "OutPut Messages";
-            outputBox.TextAlign = HorizontalAlignment.Center;
-            outputBox.TextChanged += OutputBox_TextChanged_2;
+            RunButton.Anchor = AnchorStyles.None;
+            RunButton.BackColor = Color.Red;
+            RunButton.Location = new Point(12, 410);
+            RunButton.Name = "RunButton";
+            RunButton.Size = new Size(168, 56);
+            RunButton.TabIndex = 4;
+            RunButton.Text = "RUN";
+            RunButton.UseVisualStyleBackColor = false;
+            RunButton.Click += RunButton_Click;
             // 
-            // runButton
+            // CanvasBox
             // 
-            runButton.Anchor = AnchorStyles.None;
-            runButton.BackColor = Color.Red;
-            runButton.Location = new Point(12, 18);
-            runButton.Name = "runButton";
-            runButton.Size = new Size(137, 31);
-            runButton.TabIndex = 4;
-            runButton.Text = "RUN";
-            runButton.UseVisualStyleBackColor = false;
-            runButton.Click += runButton_Click;
-            // 
-            // canvasBox
-            // 
-            canvasBox.BackColor = Color.White;
-            canvasBox.BorderStyle = BorderStyle.FixedSingle;
-            canvasBox.Location = new Point(174, 18);
-            canvasBox.Name = "canvasBox";
-            canvasBox.Size = new Size(601, 370);
-            canvasBox.TabIndex = 5;
-            canvasBox.TabStop = false;
-            canvasBox.Click += canvasBox_Click_1;
+            CanvasBox.Anchor = AnchorStyles.None;
+            CanvasBox.BackColor = Color.White;
+            CanvasBox.BorderStyle = BorderStyle.FixedSingle;
+            CanvasBox.Location = new Point(199, 12);
+            CanvasBox.Name = "CanvasBox";
+            CanvasBox.Size = new Size(428, 386);
+            CanvasBox.TabIndex = 5;
+            CanvasBox.TabStop = false;
+            CanvasBox.Click += CanvasBox_Click;
             // 
             // BooseRunner
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(814, 450);
-            Controls.Add(canvasBox);
-            Controls.Add(runButton);
-            Controls.Add(outputBox);
-            Controls.Add(programBox);
-            Controls.Add(outputLabel);
+            ClientSize = new Size(759, 478);
+            Controls.Add(CanvasBox);
+            Controls.Add(RunButton);
+            Controls.Add(OutputBox);
+            Controls.Add(ProgramBox);
             Controls.Add(programLabel);
             Name = "BooseRunner";
             SizeGripStyle = SizeGripStyle.Hide;
-            Text = "Form1";
+            Text = "C3682966_BOOSE";
             Load += Form1_Load;
-            Paint += Form1_Paint;
-            ((System.ComponentModel.ISupportInitialize)canvasBox).EndInit();
+            ((System.ComponentModel.ISupportInitialize)CanvasBox).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -133,10 +120,9 @@
         #endregion
 
         private Label programLabel;
-        private Label outputLabel;
-        private TextBox programBox;
-        private TextBox outputBox;
-        private Button runButton;
-        private PictureBox canvasBox;
+        private TextBox ProgramBox;
+        private TextBox OutputBox;
+        private Button RunButton;
+        private PictureBox CanvasBox;
     }
 }

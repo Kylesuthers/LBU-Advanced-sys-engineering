@@ -52,9 +52,6 @@ namespace BOOSEAppFinal
             if (x < 0 || y < 0)
                 throw new CommandException("MoveTo coordinates must not be a negative number.");
 
-            if (x == 0 || y == 0)
-                throw new CommandException("MoveTo coordinates must be over 0.");
-
             // confirm we can read the canvas bitmap
             if (Canvas.getBitmap() is not Bitmap bmp)
                 throw new CanvasException("Canvas bitmap is unavailable or invalid.");

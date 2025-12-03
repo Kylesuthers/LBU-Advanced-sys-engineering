@@ -18,7 +18,6 @@ namespace BOOSEAppFinal
         /// </summary>
         public MyCircle() : base()
         {
-            this.radius = radius;
         }
 
         /// <summary>

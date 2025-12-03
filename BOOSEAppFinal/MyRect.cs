@@ -20,8 +20,8 @@ namespace BOOSEAppFinal
         /// </summary>
         public MyRect() : base()
         {
-            width = 0;
-            height = 0;
+            this.width = 0;
+            this.height = 0;
         }
 
         /// <summary>

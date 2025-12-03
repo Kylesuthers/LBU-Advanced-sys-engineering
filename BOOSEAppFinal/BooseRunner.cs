@@ -6,119 +6,89 @@ using BOOSE;
 
 namespace BOOSEAppFinal
 {
+    /// <summary>
+    /// Main window for running BOOSE programs.
+    /// </summary>
     public partial class BooseRunner : Form
     {
-        // BOOSE components
-        AppCanvas canvas;
-        CommandFactory Factory;
-        StoredProgram Program;
-        private IParser Parser;
+        private readonly AppCanvas canvas;
+        private readonly CommandFactory Factory;
+        private readonly StoredProgram Program;
+        private readonly MyParser Parser;
+
         /// <summary>
-        /// Initializes a new instance of the <see cref="BooseRunner"/> class.
+        /// Constructor creates ALL BOOSE objects.
         /// </summary>
         public BooseRunner()
         {
             InitializeComponent();
+
+            // Get the canvas size from the PictureBox
+            int w = CanvasBox.Width;
+            int h = CanvasBox.Height;
+
+            // Create BOOSE objects ONCE ONLY
+            canvas = new AppCanvas(w, h);
+            Factory = new AppCommandFactory();
+            Program = new StoredProgram(canvas);
+            Parser = new MyParser(Factory, Program);
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            // Display BOOSE version info
+            // Only display BOOSE version, no object creation here
             Debug.WriteLine(AboutBOOSE.about());
-
-            canvas = new AppCanvas(640, 480); // create canvas
-            canvas.Circle(50, true);
-            canvas.Rect(50, 100, false);
-
-            Factory = new AppCommandFactory(); // use your custom factory
-            Program = new StoredProgram(canvas); // create stored program with canvas
-            Parser = new MyParser(Factory, Program); // create parser with factory and program
-
         }
 
-        private void runButton_Click(object sender, EventArgs e)
+        private void RunButton_Click(object sender, EventArgs e)
         {
-            
             try
             {
-                RunBooseProgram(programBox.Text); // pass the source code from the textbox
-            }
-            catch (Exception ex)
-            {
-                outputBox.Text = $"Error: {ex.Message}"; // display error in output box
-                Debug.WriteLine(ex); // log error to debug output
-            }
-        }
-
-
-        private void RunBooseProgram(string sourceCode)
-        {
-            outputBox.Clear();
-            canvasBox.Image = null;
-
-            try
-            {
-                // Fresh canvas for every run
-                canvas = new AppCanvas(640, 480);
-
-                // Build the BOOSE runtime
-                Factory = new AppCommandFactory();
-                Program = new StoredProgram(canvas);
-                Parser = new MyParser(Factory, Program);
-
-                // Parse and execute the program
-                Parser.ParseProgram(sourceCode);
-                Program.Run();
-
-                // Display final drawing
-                canvasBox.Image = (Image)canvas.getBitmap();
-                outputBox.Text = "Program ran successfully!";
-            }
-            catch (CanvasException ex)
-            {
-                outputBox.Text = $"Drawing Error: {ex.Message}";
-            }
-            catch (CommandException ex)
-            {
-                outputBox.Text = $"Command Error: {ex.Message}";
-            }
-            catch (ParserException ex)
-            {
-                outputBox.Text = $"Parser Error: {ex.Message}";
+                RunBooseProgram(ProgramBox.Text);
             }
             catch (StoredProgramException ex)
             {
-                outputBox.Text = $"Runtime Error: {ex.Message}";
+                OutputBox.Text = $"Error: {ex.Message}";
             }
-            catch (Exception ex)
+        }
+
+        /// <summary>
+        /// Runs  BOOSE program using existing BOOSE runtime (not recreated).
+        /// </summary>
+        private void RunBooseProgram(string sourceCode)
+        {
+            OutputBox.Clear();
+            CanvasBox.Image = null;
+
+            try
             {
-                outputBox.Text = $"Unexpected Error: {ex.Message}";
+                // Resize canvas if PictureBox changed since startup
+                int w = CanvasBox.Width;
+                int h = CanvasBox.Height;
+
+                if (canvas.Width != w || canvas.Height != h)
+                    canvas.Set(w, h);
+                else
+                    canvas.Reset();
+
+                // Clear previous commands from program
+                Program.Clear();
+
+                // Parse & run
+                Parser.ParseProgram(sourceCode);
+                Program.Run();
+
+                // Show drawing
+                CanvasBox.Image = (Image)canvas.getBitmap();
+                OutputBox.Text = "Program ran successfully!";
             }
+            catch (CanvasException ex) { OutputBox.Text = $"Drawing Error: {ex.Message}"; }
+            catch (CommandException ex) { OutputBox.Text = $"Command Error: {ex.Message}"; }
+            catch (ParserException ex) { OutputBox.Text = $"Parser Error: {ex.Message}"; }
+            catch (StoredProgramException ex) { OutputBox.Text = $"Runtime Error: {ex.Message}"; }
+            catch (Exception ex) { OutputBox.Text = $"Unexpected Error: {ex.Message}"; }
         }
 
-
-        private void programBox_TextChanged(object sender, EventArgs e) { }
-        private void canvasBox_Click(object sender, EventArgs e) { }
-        private void outputBox_TextChanged(object sender, EventArgs e) { }
-        private void programLabel_Click(object sender, EventArgs e) { }
-
-        private void outputBox_TextChanged_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void OutputBox_TextChanged_2(object sender, EventArgs e)
-        {
-
-        }
-
-        private void canvasBox_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void Form1_Paint(object sender, PaintEventArgs e) // to redraw the canvas when the form is repainted
-        {
-        }
+        private void CanvasBox_Click(object sender, EventArgs e) { }
     }
 }

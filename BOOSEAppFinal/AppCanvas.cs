@@ -8,8 +8,12 @@ namespace BOOSEAppFinal
     /// </summary>
     public class AppCanvas : ICanvas
     {
-        private Bitmap bitmap;
-        private Graphics graphics;
+        private Bitmap bitmap = null!;
+        private Graphics graphics = null!;
+
+        // Shared pen + brush (re-created whenever colour changes)
+        private Pen currentPen = null!;
+        private SolidBrush currentBrush = null!;
 
         /// <summary>
         /// Gets or sets the current X position of the drawing cursor.
@@ -53,11 +57,22 @@ namespace BOOSEAppFinal
         /// <param name="height">The height of the canvas in pixels.</param>
         public void Set(int width, int height)
         {
+            // Dispose old drawing resources if they exist
+            graphics?.Dispose();
+            bitmap?.Dispose();
+            currentBrush?.Dispose();
+            currentPen?.Dispose();
+
+            // Create new drawing surface
             bitmap = new Bitmap(width, height);
             graphics = Graphics.FromImage(bitmap);
             graphics.Clear(Color.White);
+
             Xpos = 0;
             Ypos = 0;
+
+            // Create default pen/brush
+            UpdateColour(Color.Black);
         }
 
         /// <summary>
@@ -68,7 +83,21 @@ namespace BOOSEAppFinal
         /// <param name="blue">The blue component of the color (0-255).</param>
         public void SetColour(int red, int green, int blue)
         {
-            PenColour = Color.FromArgb(red, green, blue);
+            UpdateColour(Color.FromArgb(red, green, blue));
+        }
+
+        /// <summary>
+        /// Updates shared pen/brush so drawing uses new colour.
+        /// </summary>
+        private void UpdateColour(Color c)
+        {
+            PenColour = c;
+
+            currentPen?.Dispose();
+            currentBrush?.Dispose();
+
+            currentPen = new Pen(c, 1);
+            currentBrush = new SolidBrush(c);
         }
 
         /// <summary>
@@ -89,10 +118,7 @@ namespace BOOSEAppFinal
         /// <param name="y">The Y coordinate to draw to.</param>
         public void DrawTo(int x, int y)
         {
-            using (var pen = new Pen((Color)PenColour))
-            {
-                graphics.DrawLine(pen, Xpos, Ypos, x, y);
-            }
+            graphics.DrawLine(currentPen, Xpos, Ypos, x, y);
             Xpos = x;
             Ypos = y;
         }
@@ -113,70 +139,63 @@ namespace BOOSEAppFinal
             Clear();
             Xpos = 0;
             Ypos = 0;
-            PenColour = Color.Black;
+            UpdateColour(Color.Black);
         }
 
         /// <summary>
         /// Draws a circle centered at the current cursor position with the specified radius.
         /// If <paramref name="filled"/> is true, the circle is filled; otherwise, only the outline is drawn.
         /// </summary>
-        /// <param name="radius">The radius of the circle in pixels.</param>
-        /// <param name="filled">Whether the circle should be filled (true) or just outlined (false).</param>
         public void Circle(int radius, bool filled)
         {
             var rect = new Rectangle(Xpos - radius, Ypos - radius, radius * 2, radius * 2);
+
             if (filled)
-                graphics.FillEllipse(new SolidBrush((Color)PenColour), rect);
+                graphics.FillEllipse(currentBrush, rect);
             else
-                graphics.DrawEllipse(new Pen((Color)PenColour), rect);
+                graphics.DrawEllipse(currentPen, rect);
         }
 
         /// <summary>
         /// Draws a rectangle at the current cursor position with the specified width and height.
         /// If <paramref name="filled"/> is true, the rectangle is filled; otherwise, only the outline is drawn.
         /// </summary>
-        /// <param name="width">The width of the rectangle in pixels.</param>
-        /// <param name="height">The height of the rectangle in pixels.</param>
-        /// <param name="filled">Whether the rectangle should be filled (true) or just outlined (false).</param>
         public void Rect(int width, int height, bool filled)
         {
             var rect = new Rectangle(Xpos, Ypos, width, height);
+
             if (filled)
-                graphics.FillRectangle(new SolidBrush((Color)PenColour), rect);
+                graphics.FillRectangle(currentBrush, rect);
             else
-                graphics.DrawRectangle(new Pen((Color)PenColour), rect);
+                graphics.DrawRectangle(currentPen, rect);
         }
 
         /// <summary>
         /// Draws a triangle at the current cursor position with the specified width and height.
-        /// The triangle's base is drawn from the current position to (Xpos + width, Ypos),
-        /// and its apex is at (Xpos + width / 2, Ypos - height).
         /// </summary>
-        /// <param name="width">The width of the triangle's base in pixels.</param>
-        /// <param name="height">The height of the triangle in pixels.</param>
         public void Tri(int width, int height)
         {
-            Point[] points = {
+            Point[] points =
+            [
                 new Point(Xpos, Ypos),
                 new Point(Xpos + width, Ypos),
                 new Point(Xpos + width / 2, Ypos - height)
-            };
-            graphics.DrawPolygon(new Pen((Color)PenColour), points);
+            ];
+
+            graphics.DrawPolygon(currentPen, points);
         }
 
         /// <summary>
         /// Draws the specified text at the current cursor position using the current pen color and a default font.
         /// </summary>
-        /// <param name="text">The text string to draw on the canvas.</param>
         public void WriteText(string text)
         {
-            graphics.DrawString(text, new Font("Arial", 12), new SolidBrush((Color)PenColour), Xpos, Ypos);
+            graphics.DrawString(text, new Font("Arial", 12), currentBrush, Xpos, Ypos);
         }
 
         /// <summary>
         /// Gets the underlying bitmap object representing the current state of the canvas.
         /// </summary>
-        /// <returns>The <see cref="Bitmap"/> object containing the canvas drawing.</returns>
         public object getBitmap()
         {
             return bitmap;
@@ -185,17 +204,18 @@ namespace BOOSEAppFinal
         /// <summary>
         /// Sets the pixel at the given (x, y) coordinates.
         /// </summary>
-        /// <param name="v1">The X coordinate of the pixel.</param>
-        /// <param name="v2">The Y coordinate of the pixel.</param>
-        /// <param name="red">The color to set the pixel to.</param>
-        public void SetPixel(int v1, int v2, Color red)
+        public void SetPixel(int x, int y, Color colour)
         {
-            throw new NotImplementedException();
+            if (x >= 0 && x < bitmap.Width && y >= 0 && y < bitmap.Height)
+                bitmap.SetPixel(x, y, colour);
         }
 
+        /// <summary>
+        /// Draws a line from the point (v1, v2) to the point (v3, v4) using the current pen color and width.
+        /// </summary>
         public void Line(int v1, int v2, int v3, int v4)
         {
-            throw new NotImplementedException();
+            graphics.DrawLine(currentPen, v1, v2, v3, v4);
         }
     }
 }

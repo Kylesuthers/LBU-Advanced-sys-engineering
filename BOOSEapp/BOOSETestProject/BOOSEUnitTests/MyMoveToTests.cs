@@ -78,7 +78,7 @@ namespace BOOSEUnitTests
         /// Thrown when x and y equals zero.
         /// </exception>
         [TestMethod]
-        public void MoveTo_Command_WithZeroCoordinates()
+        public void MoveTo_Command_WithNoCoordinates()
         {
             var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
@@ -87,7 +87,7 @@ namespace BOOSEUnitTests
 
             Assert.ThrowsException<StoredProgramException>(() =>
             {
-                parser.ParseProgram("MoveTo 0, 0");
+                parser.ParseProgram("MoveTo , ");
                 program.Run();
             });
         }
