@@ -54,7 +54,7 @@ namespace BOOSEAppFinal
             // Strip surrounding parentheses like (radius)
             while (expr.StartsWith("(") && expr.EndsWith(")") && expr.Length > 2)
             {
-                expr = expr.Substring(1, expr.Length - 2).Trim();
+                expr = expr[1..^1].Trim();
             }
 
             return expr;

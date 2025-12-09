@@ -50,7 +50,7 @@ namespace BOOSEAppFinal
                 return new MyPenColour();
 
             if (commandType.Equals("eval"))
-                return new MyEval();
+                return new Eval();
 
             if (commandType.Equals("if"))
                 return new If();
@@ -63,7 +63,7 @@ namespace BOOSEAppFinal
             if (commandType.Equals("for"))
                 return new For();
             if (commandType.Equals("int"))
-                return new MyInt();
+                return new Int();
             if (commandType.Equals("real"))
                 return new Real();
             if (commandType.Equals("boolean"))
@@ -82,8 +82,7 @@ namespace BOOSEAppFinal
                 return new Method();
             if (commandType.Equals("call"))
                 return new Call();
-            if (commandType.Equals("intdeclarations"))
-                return (ICommand)new MyInt();
+
 
             // If command type is not recognized, defer to base factory method
             return base.MakeCommand(commandType);
