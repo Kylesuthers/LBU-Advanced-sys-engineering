@@ -50,7 +50,7 @@ namespace BOOSEAppFinal
                 return new MyPenColour();
 
             if (commandType.Equals("eval"))
-                return new Eval();
+                return new MyEvalCommand();
 
             if (commandType.Equals("if"))
                 return new If();
@@ -71,11 +71,11 @@ namespace BOOSEAppFinal
             if (commandType.Equals("write"))
                 return new Write();
             if (commandType.Equals("array"))
-                return new BOOSE.Array();
+                return new MyArray();
             if (commandType.Equals("poke"))
-                return new Poke();
+                return new MyPoke();
             if (commandType.Equals("peek"))
-                return new Peek();
+                return new MyPeek();
             if (commandType.Equals("cast"))
                 return new Cast();
             if (commandType.Equals("method"))

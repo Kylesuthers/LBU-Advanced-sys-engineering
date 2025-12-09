@@ -4,14 +4,20 @@ namespace BOOSEAppFinal
 {
     /// <summary>
     /// Base class for all custom BOOSE commands.
-    /// Flow control support only. Canvas is inherited
-    /// from BOOSE.Command via ICommand.
+    /// Adds flow-control support and exposes the custom
+    /// <see cref="MyStoredProgram"/> instance.
     /// </summary>
     public abstract class MyCommand : Command
     {
         /// <summary>
-        /// Returns true when the command may execute
-        /// depending on flow control (IF/WHILE).
+        /// Gives derived commands access to the custom MyStoredProgram.
+        /// This hides the BOOSE StoredProgram reference intentionally.
+        /// </summary>
+        public new MyStoredProgram Program { get; set; }
+
+        /// <summary>
+        /// Returns true when flow control allows command execution.
+        /// If MyFlow.Skip is true, commands inside a false IF/WHILE do not execute.
         /// </summary>
         public bool CanRun => !MyFlow.Skip;
     }

@@ -10,7 +10,7 @@ namespace BOOSEAppFinal
     /// floating-point number and inherits from <see cref="MyEval"/> so that it can
     /// be kept alongside other variable types in <see cref="MyStoredProgram"/>.
     /// </summary>
-    public class MyReal : MyEval
+    public class MyReal : MyVariable
     {
         /// <summary>
         /// The numeric value stored inside this real variable.

@@ -4,50 +4,46 @@ using BOOSE;
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Provides parsing functionality for BOOSE programs, allowing commands to be parsed
-    /// and added to a stored program without enforcing BOOSE-specific limits.
-    /// This parser also supports assignments (width = 2*radius) using MyEval/MyVariables.
+    /// Custom BOOSE parser for Part 2.
+    /// Extends BOOSE.Parser but removes restrictions and adds support for
+    /// natural assignment syntax (e.g. "x = 5 + y") using MyAssign.
     /// </summary>
     public class MyParser : Parser
     {
-        // Keep our own reference to the program so we can add commands.
-        private readonly StoredProgram _program;
+        private readonly MyStoredProgram _myProgram;
+        private readonly CommandFactory _factory;
 
         /// <summary>
-        /// Initialises a new instance of the <see cref="MyParser"/> class,
-        /// linking it to the chosen command factory and stored program.
+        /// Creates a new parser using your custom stored program
+        /// and your custom command factory.
         /// </summary>
-        /// <param name="factory">The factory responsible for creating command objects.</param>
-        /// <param name="program">The stored program where each parsed command is added.</param>
-        public MyParser(CommandFactory factory, StoredProgram program)
-            : base(factory, program)
+        public MyParser(CommandFactory factory, MyStoredProgram myProgram)
+            : base(factory, myProgram)
         {
-            _program = program;
+            _factory = factory;
+            _myProgram = myProgram;
         }
 
         /// <summary>
-        /// Parses a BOOSE program without applying the BOOSE
-        /// limits on things like line count and variable usage (eg. number of used integers).
+        /// Parses a multi-line BOOSE program without BOOSE restrictions.
         /// </summary>
-        public override void ParseProgram(string program)
+        public override void ParseProgram(string programText)
         {
-            string[] lines = program.Split('\n');
+            string[] lines = programText.Split('\n');
 
-            foreach (var line in lines)
+            foreach (var raw in lines)
             {
+                string line = raw.Trim();
                 if (string.IsNullOrWhiteSpace(line))
                     continue;
 
-                // Use our overridden ParseCommand for each line.
-                ParseCommand(line.Trim());
+                ParseCommand(line);
             }
         }
 
         /// <summary>
-        /// Parses a single BOOSE command. 
-        /// Intercepts bare assignments (e.g. width = 2*radius) and routes them
-        /// through MyEval/MyVariables, while delegating all other commands to
-        /// the original BOOSE Parser logic.
+        /// Intercepts assignment ("x = 5") and handles it with MyAssign.
+        /// All other commands go to the base parser.
         /// </summary>
         public override ICommand ParseCommand(string line)
         {
@@ -56,45 +52,54 @@ namespace BOOSEAppFinal
 
             line = line.Trim();
 
-            // Skip comment lines (BOOSE uses '*' at start for comments)
-            if (line[0] == '*')
+            // Ignore BOOSE comments
+            if (line.StartsWith("*"))
                 return null;
 
-            // Split once to inspect the first word (command or variable name)
-            string[] tokens = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            string first = tokens[0].ToLowerInvariant();
-
-            // Detect bare assignment (e.g. "width = 2*radius"),
-            // but DO NOT treat declarations (int x = 10) as assignments here.
-            if (line.Contains('=') &&
-                !first.Equals("int", StringComparison.OrdinalIgnoreCase) &&
-                !first.Equals("real", StringComparison.OrdinalIgnoreCase) &&
-                !first.Equals("bool", StringComparison.OrdinalIgnoreCase) &&
-                !first.Equals("boolean", StringComparison.OrdinalIgnoreCase))
+            //-------------------------------------------------------
+            // DETECT ASSIGNMENT STATEMENT
+            //-------------------------------------------------------
+            if (IsAssignment(line))
             {
-                // Use Myevaluator for assignments.
-                // The whole line (e.g. "width = 2*radius") is passed as the parameter text.
-                var eval = new MyEval();
+                // Create MyAssign
+                var assign = new MyAssign();
 
-                // Set the stored program so the command is properly initialised.
-                // The second argument is the raw text used by Command.Compile/CheckParameters.
-                eval.Set(_program, line);
+                // The parameter list for a command is everything after the command word.
+                // But here we pass the whole line (e.g. "x = 5 + y").
+                assign.Set(_myProgram, line);
+                assign.Compile();
 
-                // Let the command parse its own parameters.
-                eval.Compile();
-
-                // Add the command to the stored program.
-                _program.Add(eval);
-
-                return eval;
+                _myProgram.Add(assign);
+                return assign;
             }
 
-            // For non-assignment commands, fall back to the original BOOSE parser logic.
-            // This will:
-            //  - normalise the line (뻨)
-            //  - choose the proper command via the factory
-            //  - call Set(program, parameters) and Compile()
+            //-------------------------------------------------------
+            // FALL BACK TO BOOSE PARSER FOR ALL OTHER COMMANDS
+            //-------------------------------------------------------
             return base.ParseCommand(line);
+        }
+
+        /// <summary>
+        /// Detects whether a line is a standalone assignment (e.g. "x = y + 2"),
+        /// but NOT a declaration like "int x = 4".
+        /// </summary>
+        private bool IsAssignment(string line)
+        {
+            if (!line.Contains("="))
+                return false;
+
+            // First token (command keyword or variable name)
+            string[] tokens = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            string first = tokens[0].ToLower();
+
+            // If the line begins with int/real/bool/etc → NOT an assignment, it's a declaration
+            if (first == "int" || first == "real" ||
+                first == "boolean" || first == "bool" ||
+                first == "array")
+                return false;
+
+            // Otherwise treat it as assignment
+            return true;
         }
     }
 }

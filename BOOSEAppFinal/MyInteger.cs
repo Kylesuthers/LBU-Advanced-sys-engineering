@@ -17,7 +17,7 @@ namespace BOOSEAppFinal
     /// variable types (e.g., <see cref="MyReal"/>, <see cref="MyArray"/>),
     /// allowing mixed-type variable tables like BOOSE expects.
     /// </summary>
-    public class MyInteger : MyEval
+    public class MyInteger : MyVariable
     {
         /// <summary>
         /// The current integer value assigned to this variable.
