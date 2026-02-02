@@ -1,104 +1,145 @@
-﻿using BOOSE;
-using System;
+﻿using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Text;
+using BOOSE;
 
 namespace BOOSEAppFinal
 {
+
     /// <summary>
-    /// Holds all variables created during program execution.
-    /// 
-    /// This class replaces BOOSE's internal StoredProgram variable system
-    /// and removes the restrictions present in the DLL version.
-    /// 
-    /// It stores all variables (e.g., <see cref="MyInteger"/>,
-    /// <see cref="MyReal"/>, <see cref="MyArray"/>) as <see cref="MyEval"/>
-    /// instances inside a single ArrayList. This allows mixed-type variable tables
-    /// just like BOOSE, but without the original limitations.
+    /// Represents a stored program containing commands, variables, and output management for execution.
     /// </summary>
-    public class MyStoredProgram
+    public class MyStoredProgram : StoredProgram
+
+
     {
         /// <summary>
-        /// The internal list storing all variables created so far.
-        /// Each item is a <see cref="MyEval"/> subclass:
-        /// MyInteger, MyReal, MyArray, etc.
+        /// Initializes a new instance of the <see cref="MyStoredProgram"/> class with the specified canvas.
         /// </summary>
+        /// <param name="canvas">The canvas to be used by the stored program.</param>
+        public MyStoredProgram(ICanvas canvas) : base(canvas)
+        {
+        }
+
+        private readonly List<ICommand> _commands = new();
+
+        /// <summary>Program Counter (current command index)</summary>
+        public int PC { get; private set; } = 0;
+
+        /// <summary>Read-only view of commands for Compile-time scanning (IF matching END)</summary>
+        public IReadOnlyList<ICommand> Commands => _commands;
+
+        /// <summary>Clears commands, variables and output (fresh run)</summary>
+        public void ClearAll()
+        {
+            _commands.Clear();
+            PC = 0;
+            ClearVariables();
+            ClearOutput();
+        }
+
+        /// <summary>Add a command to the program</summary>
+        public void Add(ICommand cmd)
+        {
+            if (cmd == null) return;
+            _commands.Add(cmd);
+        }
+
+        /// <summary>Jump to a command index (used by IF/ELSE/END)</summary>
+        public void Jump(int targetIndex)
+        {
+            // clamp: jumping past end just ends execution cleanly
+            if (targetIndex < 0) targetIndex = 0;
+            if (targetIndex > _commands.Count) targetIndex = _commands.Count;
+
+            PC = targetIndex;
+        }
+
+        /// <summary>Run the program from the current PC</summary>
+        public void Run()
+        {
+            while (PC < _commands.Count)
+            {
+                int before = PC;
+
+                // Execute current command
+                _commands[PC].Execute();
+
+                // If command didn't move PC itself, advance normally
+                if (PC == before)
+                    PC++;
+            }
+        }
+
+        // -------------------------
+        // Output capture (for peek/write)
+        // -------------------------
+        private readonly List<string> _output = new();
+
+        public void Output(string message)
+        {
+            _output.Add(message ?? string.Empty);
+        }
+
+        public void ClearOutput() => _output.Clear();
+
+        public string GetOutputText() => string.Join(Environment.NewLine, _output);
+
+        // -------------------------
+        // Variables (unrestricted table)
+        // -------------------------
         private readonly ArrayList variables = new ArrayList();
 
-        /// <summary>
-        /// Determines whether a variable with the given name exists in the table.
-        /// </summary>
-        /// <param name="name">The variable name to search for.</param>
-        /// <returns>True if the variable exists; otherwise false.</returns>
         public bool VariableExists(string name)
         {
             foreach (var v in variables)
             {
-                if (v is MyEval eval && eval.Name == name)
+                if (v is MyVariable mv &&
+                    mv.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
                     return true;
             }
             return false;
         }
 
-        /// <summary>
-        /// Retrieves a variable by name. Throws an exception if not found.
-        /// </summary>
-        /// <param name="name">The variable identifier.</param>
-        /// <returns>The <see cref="MyEval"/> variable object.</returns>
-        /// <exception cref="Exception">Thrown when the variable does not exist.</exception>
-        public MyEval GetVariable(string name)
+        public MyVariable GetVariable(string name)
         {
             foreach (var v in variables)
             {
-                if (v is MyEval eval && eval.Name == name)
-                    return eval;
+                if (v is MyVariable mv &&
+                    mv.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+                    return mv;
             }
 
             throw new Exception($"Variable '{name}' does not exist.");
         }
 
-        /// <summary>
-        /// Adds a new variable or updates an existing one.
-        /// 
-        /// This avoids the BOOSE restriction of "variable cannot be redeclared".
-        /// If a variable already exists, it is overwritten with the new one.
-        /// </summary>
-        /// <param name="variable">The MyEval variable instance to store.</param>
-        public void AddOrUpdateVariable(MyEval variable)
+        public void AddOrUpdateVariable(MyVariable variable)
         {
             for (int i = 0; i < variables.Count; i++)
             {
-                if (variables[i] is MyEval eval && eval.Name == variable.Name)
+                if (variables[i] is MyVariable mv &&
+                    mv.Name.Equals(variable.Name, StringComparison.OrdinalIgnoreCase))
                 {
-                    variables[i] = variable;   // overwrite the existing variable
+                    variables[i] = variable;   // overwrite existing
                     return;
                 }
             }
 
-            variables.Add(variable); // add as a new variable
+            variables.Add(variable);
         }
 
-        /// <summary>
-        /// Clears all stored variables.
-        /// Useful for resetting between program runs.
-        /// </summary>
-        public void Clear()
-        {
-            variables.Clear();
-        }
+        public void ClearVariables() => variables.Clear();
 
-        /// <summary>
-        /// Returns a readable table of all variables for debugging.
-        /// </summary>
-        public override string ToString()
+        public string DumpVariables()
         {
-            string output = "Stored Variables:\n";
+            var sb = new StringBuilder();
+            sb.AppendLine("Stored Variables:");
 
             foreach (var v in variables)
-            {
-                output += "  " + v + "\n";
-            }
+                sb.AppendLine("  " + v);
 
-            return output;
+            return sb.ToString();
         }
     }
 }

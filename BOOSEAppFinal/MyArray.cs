@@ -11,7 +11,7 @@ namespace BOOSEAppFinal
     /// Internally, a <see cref="MyArray"/> stores its elements as a <see cref="double"/>[]
     /// so it can hold integer-like or real-like values consistently.
     /// </summary>
-    public class MyArray : MyEval
+    public class MyArray : MyVariable
     {
         /// <summary>
         /// The internal numeric array. Elements default to 0.

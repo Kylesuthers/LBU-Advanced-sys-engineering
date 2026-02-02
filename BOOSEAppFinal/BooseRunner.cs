@@ -12,8 +12,8 @@ namespace BOOSEAppFinal
     public partial class BooseRunner : Form
     {
         private readonly AppCanvas canvas;
-        private readonly CommandFactory Factory;
-        private readonly StoredProgram Program;
+        private readonly AppCommandFactory Factory;
+        private readonly MyStoredProgram Program;
         private readonly MyParser Parser;
 
         /// <summary>
@@ -30,7 +30,7 @@ namespace BOOSEAppFinal
             // Create BOOSE objects ONCE ONLY
             canvas = new AppCanvas(w, h);
             Factory = new AppCommandFactory();
-            Program = new StoredProgram(canvas);
+            Program = new MyStoredProgram(canvas);
             Parser = new MyParser(Factory, Program);
         }
 
@@ -72,7 +72,8 @@ namespace BOOSEAppFinal
                     canvas.Reset();
 
                 // Clear previous commands from program
-                Program.Clear();
+                Program.ClearAll();
+                MyVariables.Clear();
 
                 // Parse & run
                 Parser.ParseProgram(sourceCode);
@@ -80,7 +81,9 @@ namespace BOOSEAppFinal
 
                 // Show drawing
                 CanvasBox.Image = (Image)canvas.getBitmap();
-                OutputBox.Text = "Program ran successfully!";
+                OutputBox.Text = Program.GetOutputText();
+                if (string.IsNullOrWhiteSpace(OutputBox.Text))
+                    OutputBox.Text = "Program ran successfully!";
             }
             catch (CanvasException ex) { OutputBox.Text = $"Drawing Error: {ex.Message}"; }
             catch (CommandException ex) { OutputBox.Text = $"Command Error: {ex.Message}"; }

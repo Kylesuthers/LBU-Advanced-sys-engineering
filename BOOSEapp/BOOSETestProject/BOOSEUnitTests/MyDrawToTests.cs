@@ -20,7 +20,7 @@ namespace BOOSEUnitTests
         {
             var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
-            var program = new StoredProgram(canvas);
+            var program = new MyStoredProgram(canvas);
             var parser = new MyParser(factory, program);
 
             parser.ParseProgram("drawto 200, 150");
@@ -39,7 +39,7 @@ namespace BOOSEUnitTests
         {
             var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
-            var program = new StoredProgram(canvas);
+            var program = new MyStoredProgram(canvas);
             var parser = new Parser(factory, program);
 
             parser.ParseProgram("DrawTo 150, 100");
@@ -59,7 +59,7 @@ namespace BOOSEUnitTests
         {
             var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
-            var program = new StoredProgram(canvas);
+            var program = new MyStoredProgram(canvas);
             var parser = new Parser(factory, program);
 
             Assert.ThrowsException<StoredProgramException>(() =>
@@ -81,7 +81,7 @@ namespace BOOSEUnitTests
         {
             var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
-            var program = new StoredProgram(canvas);
+            var program = new MyStoredProgram(canvas);
             var parser = new Parser(factory, program);
 
             Assert.ThrowsException<StoredProgramException>(() =>
@@ -102,7 +102,7 @@ namespace BOOSEUnitTests
         {
             var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
-            var program = new StoredProgram(canvas);
+            var program = new MyStoredProgram(canvas);
             var parser = new Parser(factory, program);
 
             Assert.ThrowsException<StoredProgramException>(() =>
@@ -123,7 +123,7 @@ namespace BOOSEUnitTests
         {
             var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
-            var program = new StoredProgram(canvas);
+            var program = new MyStoredProgram(canvas);
             var parser = new MyParser(factory, program);
 
             Assert.ThrowsException<CommandException>(() =>
@@ -144,7 +144,7 @@ namespace BOOSEUnitTests
         {
             var canvas = new AppCanvas(640, 480);
             var factory = new AppCommandFactory();
-            var program = new StoredProgram(canvas);
+            var program = new MyStoredProgram(canvas);
             var parser = new MyParser(factory, program);
 
             Assert.ThrowsException<CommandException>(() =>

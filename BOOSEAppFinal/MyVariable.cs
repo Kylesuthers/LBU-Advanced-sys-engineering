@@ -2,7 +2,6 @@
 {
     /// <summary>
     /// Base class for all variable types in the interpreter.
-    /// Replaces BOOSE Evaluation (as a variable representation).
     /// </summary>
     public abstract class MyVariable
     {

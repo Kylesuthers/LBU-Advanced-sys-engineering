@@ -71,7 +71,7 @@ namespace BOOSEAppFinal
             if (commandType.Equals("write"))
                 return new Write();
             if (commandType.Equals("array"))
-                return new MyArray();
+                return new MyArrayCommand();
             if (commandType.Equals("poke"))
                 return new MyPoke();
             if (commandType.Equals("peek"))

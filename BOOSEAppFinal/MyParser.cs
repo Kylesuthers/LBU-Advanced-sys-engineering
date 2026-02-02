@@ -4,101 +4,98 @@ using BOOSE;
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Custom BOOSE parser for Part 2.
-    /// Extends BOOSE.Parser but removes restrictions and adds support for
-    /// natural assignment syntax (e.g. "x = 5 + y") using MyAssign.
+    /// Custom parser.
+    /// Reads program text line-by-line, creates command objects via AppCommandFactory,
+    /// compiles them, and stores them in MyStoredProgram.
     /// </summary>
-    public class MyParser : Parser
+    public class MyParser
     {
-        private readonly MyStoredProgram _myProgram;
-        private readonly CommandFactory _factory;
+        private readonly AppCommandFactory _factory;
+        private readonly MyStoredProgram _program;
 
         /// <summary>
-        /// Creates a new parser using your custom stored program
-        /// and your custom command factory.
+        /// Initializes a new instance of the <see cref="MyParser"/> class.
         /// </summary>
-        public MyParser(CommandFactory factory, MyStoredProgram myProgram)
-            : base(factory, myProgram)
+        /// <param name="factory">The command factory to use for creating commands.</param>
+        /// <param name="program">The program storage to load commands into.</param>
+        public MyParser(AppCommandFactory factory, MyStoredProgram program)
         {
             _factory = factory;
-            _myProgram = myProgram;
+            _program = program;
         }
 
         /// <summary>
-        /// Parses a multi-line BOOSE program without BOOSE restrictions.
+        /// Parses and loads a multi-line BOOSE program into MyStoredProgram.
         /// </summary>
-        public override void ParseProgram(string programText)
+        public void ParseProgram(string programText)
         {
-            string[] lines = programText.Split('\n');
+            if (programText == null) programText = string.Empty;
 
-            foreach (var raw in lines)
+            string[] lines = programText
+                .Replace("\r", "")
+                .Split('\n', StringSplitOptions.None);
+
+            foreach (string raw in lines)
             {
                 string line = raw.Trim();
+
                 if (string.IsNullOrWhiteSpace(line))
                     continue;
 
-                ParseCommand(line);
+                // BOOSE comments start with *
+                if (line.StartsWith("*"))
+                    continue;
+
+                ParseAndAddCommand(line);
             }
         }
 
-        /// <summary>
-        /// Intercepts assignment ("x = 5") and handles it with MyAssign.
-        /// All other commands go to the base parser.
-        /// </summary>
-        public override ICommand ParseCommand(string line)
+        private void ParseAndAddCommand(string line)
         {
-            if (string.IsNullOrWhiteSpace(line))
-                return null;
-
-            line = line.Trim();
-
-            // Ignore BOOSE comments
-            if (line.StartsWith("*"))
-                return null;
-
-            //-------------------------------------------------------
-            // DETECT ASSIGNMENT STATEMENT
-            //-------------------------------------------------------
+            // Assignment interception (your unrestricted syntax)
             if (IsAssignment(line))
             {
-                // Create MyAssign
                 var assign = new MyAssign();
-
-                // The parameter list for a command is everything after the command word.
-                // But here we pass the whole line (e.g. "x = 5 + y").
-                assign.Set(_myProgram, line);
+                assign.Set(_program, line);
                 assign.Compile();
-
-                _myProgram.Add(assign);
-                return assign;
+                _program.Add(assign);
+                return;
             }
 
-            //-------------------------------------------------------
-            // FALL BACK TO BOOSE PARSER FOR ALL OTHER COMMANDS
-            //-------------------------------------------------------
-            return base.ParseCommand(line);
+            // Split first token (command word) from remainder (parameters)
+            string[] tokens = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            string commandWord = tokens[0];
+            string[] parameters = tokens.Length > 1
+                ? line.Substring(commandWord.Length).Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                : System.Array.Empty<string>();
+
+            // Create command using your factory
+            ICommand cmd = _factory.MakeCommand(commandWord);
+
+            if (cmd == null)
+                throw new Exception($"Unknown command: {commandWord}");
+
+            // Attach to program + set parameter list (BOOSE ICommand pattern)
+            cmd.Set(_program, line);
+            cmd.Compile();
+
+            _program.Add(cmd);
         }
 
-        /// <summary>
-        /// Detects whether a line is a standalone assignment (e.g. "x = y + 2"),
-        /// but NOT a declaration like "int x = 4".
-        /// </summary>
         private bool IsAssignment(string line)
         {
             if (!line.Contains("="))
                 return false;
 
-            // First token (command keyword or variable name)
             string[] tokens = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            string first = tokens[0].ToLower();
+            if (tokens.Length == 0) return false;
 
-            // If the line begins with int/real/bool/etc → NOT an assignment, it's a declaration
-            if (first == "int" || first == "real" ||
-                first == "boolean" || first == "bool" ||
-                first == "array")
+            string first = tokens[0].ToLowerInvariant();
+
+            // If it starts with a declaration keyword, it's NOT an assignment
+            if (first == "int" || first == "real" || first == "array" || first == "bool" || first == "boolean")
                 return false;
 
-            // Otherwise treat it as assignment
             return true;
         }
     }
