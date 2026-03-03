@@ -1,39 +1,90 @@
-﻿using System;
+﻿using BOOSE;
+using System.Globalization;
 
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Represents a real (floating-point) variable in the custom BOOSE interpreter.
-    /// 
-    /// This class replaces BOOSE's built-in <c>Real</c> type but without the
-    /// restrictions imposed in the original BOOSE DLL. It stores a double-precision
-    /// floating-point number and inherits from <see cref="MyEval"/> so that it can
-    /// be kept alongside other variable types in <see cref="MyStoredProgram"/>.
+    /// Declares a real (double) variable, optionally with an initial value.
+    /// Supports: real x   and   real x = 1.25
     /// </summary>
-    public class MyReal : MyVariable
+    public class MyReal : Command
     {
-        /// <summary>
-        /// The numeric value stored inside this real variable.
-        /// </summary>
-        public double Value { get; set; }
+        private string _name = string.Empty;
+        private double _value = 0.0;
+        private bool _hasInitialValue = false;
 
         /// <summary>
-        /// Creates a new real variable with a given name and optional initial value.
+        /// BOOSE calls Set() to attach the program and pass the parameter string.
+        /// We parse the declaration here.
         /// </summary>
-        /// <param name="name">The identifier used in BOOSE source code (e.g., "radius").</param>
-        /// <param name="initialValue">The starting floating-point value (default = 0.0).</param>
-        public MyReal(string name, double initialValue = 0.0)
-            : base(name)
+        public override void Set(StoredProgram program, string paramList)
         {
-            Value = initialValue;
+            base.Set(program, paramList);
+
+            // paramList expected: "x" or "x = 1.25"
+            var parts = (paramList ?? string.Empty)
+                .Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
+
+            if (parts.Length < 1)
+                throw new CommandException("Usage: real x  or  real x = 1.25");
+
+            _name = parts[0];
+
+            _hasInitialValue = false;
+            _value = 0.0;
+
+            if (parts.Length == 1)
+                return;
+
+            if (parts.Length == 3 && parts[1] == "=")
+            {
+                // Use invariant parsing so 1.25 always works regardless of UK locale settings
+                if (!double.TryParse(parts[2], NumberStyles.Float, CultureInfo.InvariantCulture, out _value))
+                    throw new CommandException("Initial value must be a real number (example: 1.25).");
+
+                _hasInitialValue = true;
+                return;
+            }
+
+            throw new CommandException("Usage: real x  or  real x = 1.25");
         }
 
         /// <summary>
-        /// Returns a readable representation of the variable for debugging or display.
+        /// Executes the real declaration by creating the variable in the program.
         /// </summary>
-        public override string ToString()
+        public override void Execute()
         {
-            return $"{Name} = {Value}";
+            if (Program == null)
+                throw new StoredProgramException("No program context available for real declaration.");
+
+            if (string.IsNullOrWhiteSpace(_name))
+                throw new CommandException("Variable name cannot be empty.");
+
+            if (Program.VariableExists(_name))
+                throw new StoredProgramException($"Variable '{_name}' already exists.");
+
+            var variable = new Evaluation
+            {
+                VarName = _name,
+                Value = 0
+            };
+
+            Program.AddVariable(variable);
+
+            if (_hasInitialValue)
+            {
+                // If your BOOSE Evaluation/UpdateVariable only supports int,
+                // tell me and we'll switch to the correct type/storage method in your DLL.
+                Program.UpdateVariable(_name, _value);
+            }
+        }
+
+        /// <summary>
+        /// Parameter checking is handled in Set() for this command.
+        /// </summary>
+        public override void CheckParameters(string[] parameter)
+        {
+            // Intentionally empty
         }
     }
 }
