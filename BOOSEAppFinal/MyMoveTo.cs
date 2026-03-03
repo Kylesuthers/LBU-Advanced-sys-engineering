@@ -1,66 +1,40 @@
 ﻿using BOOSE;
-using System;
 using System.Drawing;
 
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Represents the MoveTo command, which simply moves the canvas cursor
-    /// to a chosen X and Y position without drawing anything.
+    /// MoveTo: moves the canvas cursor to (x,y) without drawing.
+    /// Whole numbers only. Coordinates must be within the canvas bitmap bounds.
     /// </summary>
     public class MyMoveTo : CommandTwoParameters
     {
-        private int x, y; // values set when the command is executed
-
-        /// <summary>
-        /// Initialises a new instance of the <see cref="MyMoveTo"/> class.
-        /// This constructor is required so the command factory can create the command.
-        /// </summary>
-        public MyMoveTo() : base()
-        {
-            this.x = 0;
-            this.y = 0;
-        }
-
-        /// <summary>
-        /// Carries out the MoveTo command by checking the parameters,
-        /// making sure they are suitable, and then updating the canvas cursor.
-        /// </summary>
-        /// <exception cref="CommandException">
-        /// Thrown if double values are used or the coordinates are invalid.
-        /// </exception>
-        /// <exception cref="CanvasException">
-        /// Thrown if the canvas bitmap cannot be accessed.
-        /// </exception>
-        /// <exception cref="StoredProgramException">
-        /// Thrown if the coordinates fall outside the canvas area.
-        /// </exception>
         public override void Execute()
         {
-            // use the base class to handle initial parameter processing
+            // Let BOOSE parse parameters into paramsint[] and set IsDouble, etc.
             base.Execute();
 
             // MoveTo only accepts whole numbers
             if (IsDouble)
                 throw new CommandException("MoveTo command does not accept decimal numbers.");
 
-            // pull out the integer values
-            x = paramsint[0];
-            y = paramsint[1];
+            // Expect exactly 2 integer parameters already parsed by the base class
+            int x = paramsint[0];
+            int y = paramsint[1];
 
-            // both values must be positive integers
+            // No negatives
             if (x < 0 || y < 0)
-                throw new CommandException("MoveTo coordinates must not be a negative number.");
+                throw new CommandException("MoveTo coordinates must not be negative.");
 
-            // confirm we can read the canvas bitmap
-            if (Canvas.getBitmap() is not Bitmap bmp)
+            // Validate against the bitmap bounds (your BOOSE ICanvas exposes getBitmap())
+            var bmpObj = Canvas?.getBitmap();
+            if (bmpObj is not Bitmap bmp)
                 throw new CanvasException("Canvas bitmap is unavailable or invalid.");
 
-            // ensure the chosen coordinates are actually on the canvas
-            if (x < 0 || x >= bmp.Width || y < 0 || y >= bmp.Height)
-                throw new StoredProgramException($"Coordinates ({x},{y}) are out of bounds.");
+            if (x >= bmp.Width || y >= bmp.Height)
+                throw new CommandException($"MoveTo coordinates ({x},{y}) are outside the canvas bounds ({bmp.Width}x{bmp.Height}).");
 
-            // finally, move the canvas cursor
+            // Move cursor
             Canvas.MoveTo(x, y);
         }
     }
