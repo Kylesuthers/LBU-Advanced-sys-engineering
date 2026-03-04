@@ -91,7 +91,12 @@ namespace BOOSEAppFinal
         // -------------------------
         private readonly ArrayList variables = new ArrayList();
 
-        public bool VariableExists(string name)
+        /// <summary>
+        /// Determines whether a variable with the specified name exists in the stored program.
+        /// </summary>
+        /// <param name="name">The name of the variable to check for existence.</param>
+        /// <returns><c>true</c> if the variable exists; otherwise, <c>false</c>.</returns>
+        public override bool VariableExists(string name)
         {
             foreach (var v in variables)
             {
@@ -102,7 +107,13 @@ namespace BOOSEAppFinal
             return false;
         }
 
-        public MyVariable GetVariable(string name)
+        /// <summary>
+        /// Gets the variable with the specified name from the stored program.
+        /// </summary>
+        /// <param name="name">The name of the variable to retrieve.</param>
+        /// <returns>The <see cref="MyVariable"/> instance with the specified name.</returns>
+        /// <exception cref="Exception">Thrown if the variable does not exist.</exception>
+        public new MyVariable GetVariable(string name)
         {
             foreach (var v in variables)
             {
@@ -114,6 +125,10 @@ namespace BOOSEAppFinal
             throw new Exception($"Variable '{name}' does not exist.");
         }
 
+        /// <summary>
+        /// Adds a new variable to the stored program or updates an existing variable with the same name.
+        /// </summary>
+        /// <param name="variable">The <see cref="MyVariable"/> instance to add or update.</param>
         public void AddOrUpdateVariable(MyVariable variable)
         {
             for (int i = 0; i < variables.Count; i++)
@@ -129,8 +144,17 @@ namespace BOOSEAppFinal
             variables.Add(variable);
         }
 
+        /// <summary>
+        /// Clears all variables from the stored program.
+        /// </summary>
         public void ClearVariables() => variables.Clear();
 
+        /// <summary>
+        /// Dumps all stored variables as a formatted string for inspection or debugging.
+        /// </summary>
+        /// <returns>
+        /// A string containing the names and values of all variables currently stored in the program.
+        /// </returns>
         public string DumpVariables()
         {
             var sb = new StringBuilder();
