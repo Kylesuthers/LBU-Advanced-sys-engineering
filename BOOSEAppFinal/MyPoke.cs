@@ -1,62 +1,65 @@
 ﻿using BOOSE;
-using System;
 
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Writes a value into a specific element of an array variable.
-    /// 
-    /// BOOSE syntax:
-    ///     poke arrayName index value
-    /// 
-    /// Example:
-    ///     poke nums 3 99
-    /// 
-    /// This command replaces the BOOSE Poke class but without the
-    /// original BOOSE DLL restrictions.
+    /// Writes a value into an array.
+    /// Usage: poke arrayName index = value
     /// </summary>
-    public class MyPoke : MyCommand
+    public class MyPoke : Command
     {
-        private string arrayName = string.Empty;
-        private int index;
-        private double newValue;
+        private string arrayName = "";
+        private string indexToken = "";
+        private string valueToken = "";
 
         /// <summary>
-        /// Parses parameters:
-        ///     poke nums 3 99
-        /// which become ["nums", "3", "99"].
+        /// Sets the parameters for the poke command.
+        /// Usage: poke arrayName index = value
         /// </summary>
-        public override void CheckParameters(string[] parameters)
+        /// <param name="program">The stored program context.</param>
+        /// <param name="paramList">The parameter list string.</param>
+        public override void Set(StoredProgram program, string paramList)
         {
-            if (parameters.Length != 3)
-                throw new CommandException("Usage: poke arrayName index value");
+            base.Set(program, paramList);
 
-            arrayName = parameters[0];
+            var p = paramList.Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
 
-            if (!int.TryParse(parameters[1], out index))
-                throw new CommandException("Array index must be an integer.");
+            if (p.Length != 4 || p[2] != "=")
+                throw new CommandException("Usage: poke arrayName index = value");
 
-            if (!double.TryParse(parameters[2], out newValue))
-                throw new CommandException("Array value must be numeric.");
+            arrayName = p[0];
+            indexToken = p[1];
+            valueToken = p[3];
         }
 
+        
         /// <summary>
-        /// Executes the poke operation: array[index] = value.
-        /// Validates the array type and index existence.
+        /// Executes the poke command, writing a value into the specified array at the given index.
         /// </summary>
         public override void Execute()
         {
-            if (!CanRun)
-                return;
+            int index = GetValue(indexToken);
+            int value = GetValue(valueToken);
 
-            // Find the variable from the stored program.
-            var variable = Program.GetVariable(arrayName);
-
-            if (variable is not MyArray arr)
-                throw new CommandException($"'{arrayName}' is not an array.");
-
-            // Perform the write
-            arr.Set(index, newValue);
+            var arr = ArrayStore.Instance.Get(arrayName);
+            arr.Set(index, value);
         }
+
+        private int GetValue(string token)
+        {
+            if (int.TryParse(token, out int n))
+                return n;
+
+            if (!Program.VariableExists(token))
+                throw new StoredProgramException($"Variable '{token}' does not exist.");
+
+            return System.Convert.ToInt32(Program.GetVariable(token).Value);
+        }
+
+        /// <summary>
+        /// Checks the parameters for the poke command.
+        /// </summary>
+        /// <param name="parameter">The array of parameters to check.</param>
+        public override void CheckParameters(string[] parameter) { }
     }
 }

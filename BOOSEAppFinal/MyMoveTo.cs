@@ -9,6 +9,11 @@ namespace BOOSEAppFinal
     /// </summary>
     public class MyMoveTo : CommandTwoParameters
     {
+        /// <summary>
+        /// Executes the MoveTo command, moving the canvas cursor to the specified (x, y) coordinates
+        /// without drawing. Validates that coordinates are whole numbers, non-negative, and within
+        /// the canvas bitmap bounds.
+        /// </summary>
         public override void Execute()
         {
             // Let BOOSE parse parameters into paramsint[] and set IsDouble, etc.

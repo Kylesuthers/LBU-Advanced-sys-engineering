@@ -1,61 +1,62 @@
 ﻿using BOOSE;
-using System;
 
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Reads and outputs a value from an array at a specified index.
-    /// 
-    /// BOOSE syntax:
-    ///     peek arrayName index
-    /// 
-    /// Example:
-    ///     peek nums 3
-    /// 
-    /// This command replaces the BOOSE Peek command but without the
-    /// restrictions found in the original BOOSE DLL.
+    /// Reads a value from an array into a variable.
+    /// Usage: peek varName = arrayName index
     /// </summary>
-    public class MyPeek : MyCommand
+    public class MyPeek : Command
     {
-        private string arrayName = string.Empty;
-        private int index;
+        private string targetVar = "";
+        private string arrayName = "";
+        private string indexToken = "";
 
         /// <summary>
-        /// Parses the parameters for the peek command.
-        /// Expected input:
-        ///     ["arrayName", "index"]
+        /// Sets the parameters for the MyPeek command.
+        /// Usage: peek varName = arrayName index
         /// </summary>
-        public override void CheckParameters(string[] parameters)
+        /// <param name="program">The stored program instance.</param>
+        /// <param name="paramList">The parameter list as a string.</param>
+        public override void Set(StoredProgram program, string paramList)
         {
-            if (parameters.Length != 2)
-                throw new CommandException("Usage: peek arrayName index");
+            base.Set(program, paramList);
 
-            arrayName = parameters[0];
+            var p = (paramList ?? "").Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
+            if (p.Length != 4 || p[1] != "=") throw new CommandException("Usage: peek varName = arrayName index");
 
-            if (!int.TryParse(parameters[1], out index))
-                throw new CommandException("Array index must be an integer.");
+            targetVar = p[0];
+            arrayName = p[2];
+            indexToken = p[3];
         }
 
         /// <summary>
-        /// Executes the peek command:
-        /// Reads array[index] and sends it to the program's output.
+        /// Executes the MyPeek command, reading a value from the specified array at the given index
+        /// and storing it in the target variable.
         /// </summary>
         public override void Execute()
         {
-            if (!CanRun)
-                return;
+            int index = GetInt(indexToken);
+            int value = ArrayStore.Instance.Get(arrayName).Get(index);
 
-            // Retrieve variable
-            var variable = Program.GetVariable(arrayName);
+            if (!Program.VariableExists(targetVar))
+                Program.AddVariable(new Evaluation { VarName = targetVar, Value = 0 });
 
-            if (variable is not MyArray arr)
-                throw new CommandException($"'{arrayName}' is not an array.");
-
-            // Read value from array
-            double value = arr.Get(index);
-
-            // Output it - depending on your program's output system
-            Program.Output(value.ToString());
+            Program.UpdateVariable(targetVar, value);
         }
+
+        private int GetInt(string token)
+        {
+            if (int.TryParse(token, out var n)) return n;
+            if (!Program.VariableExists(token)) throw new StoredProgramException($"Variable '{token}' does not exist.");
+            return System.Convert.ToInt32(Program.GetVariable(token).Value);
+        }
+
+        /// <summary>
+        /// Checks the parameters for the MyPeek command.
+        /// This method is required by the ICommand interface but is not used in this implementation.
+        /// </summary>
+        /// <param name="parameter">The array of parameters to check.</param>
+        public override void CheckParameters(string[] parameter) { }
     }
 }
