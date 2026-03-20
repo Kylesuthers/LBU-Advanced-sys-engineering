@@ -63,10 +63,8 @@ namespace BOOSEAppFinal
             {
                 int before = PC;
 
-                // Execute current command
                 _commands[PC].Execute();
 
-                // If command didn't move PC itself, advance normally
                 if (PC == before)
                     PC++;
             }

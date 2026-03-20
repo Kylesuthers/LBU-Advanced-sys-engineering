@@ -23,11 +23,6 @@ namespace BOOSEAppFinal
         public override void Execute()
         {
             double value = GetValue(expr);
-
-            if (!Program.VariableExists(name))
-                Program.AddVariable(new Evaluation { VarName = name, Value = 0 });
-
-            Program.UpdateVariable(name, value);
             MyVariables.Set(name, value);
         }
 
@@ -36,13 +31,10 @@ namespace BOOSEAppFinal
             if (double.TryParse(token, out var n))
                 return n;
 
-            if (Program.VariableExists(token))
-                return System.Convert.ToDouble(Program.GetVariable(token).Value);
+            if (MyVariables.Exists(token))
+                return MyVariables.Get(token);
 
-            if (Program.IsExpression(token))
-                return double.Parse(Program.EvaluateExpression(token));
-
-            throw new CommandException("Invalid expression.");
+            return MyExpressions.Evaluate(token);
         }
 
         public override void CheckParameters(string[] parameter) { }

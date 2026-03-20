@@ -82,19 +82,26 @@ namespace BOOSEAppFinal
 
         private bool IsAssignment(string line)
         {
-            if (!line.Contains("="))
+            if (string.IsNullOrWhiteSpace(line))
                 return false;
 
-            string[] tokens = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            if (tokens.Length == 0) return false;
+            line = line.Trim().ToLower();
 
-            string first = tokens[0].ToLowerInvariant();
-
-            // If it starts with a declaration keyword, it's NOT an assignment
-            if (first == "int" || first == "real" || first == "array" || first == "bool" || first == "boolean")
+            // Declarations are NOT plain assignments
+            if (line.StartsWith("int "))
                 return false;
 
-            return true;
+            if (line.StartsWith("real "))
+                return false;
+
+            if (line.StartsWith("boolean "))
+                return false;
+
+            if (line.StartsWith("array "))
+                return false;
+
+            // Plain assignment must contain '='
+            return line.Contains("=");
         }
     }
 }

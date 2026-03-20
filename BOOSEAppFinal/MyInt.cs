@@ -75,11 +75,9 @@ namespace BOOSEAppFinal
             }
         }
 
-        /// <summary>
-        /// Parameter checking is handled in Set() for this command.
-        /// </summary>
         public override void CheckParameters(string[] parameter)
         {
+            // handled in Set()
         }
     }
 }

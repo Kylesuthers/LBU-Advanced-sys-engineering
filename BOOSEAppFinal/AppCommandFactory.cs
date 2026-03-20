@@ -53,23 +53,23 @@ namespace BOOSEAppFinal
                 return new MyEvalCommand();
 
             if (commandType.Equals("if"))
-                return new MyIf();
+                return new If();
             if (commandType.Equals("end"))
-                return new MyEnd();
+                return new End();
             if (commandType.Equals("else"))
-                return new MyElse();
+                return new Else();
             if (commandType.Equals("while"))
-                return new MyWhile();
+                return new While();
             if (commandType.Equals("for"))
-                return new MyFor();
+                return new For();
             if (commandType.Equals("int"))
                 return new MyInt();
             if (commandType.Equals("real"))
-                return new MyReal();
+                return new Real();
             if (commandType.Equals("boolean"))
-                return new BOOSE.MyBoolean();
+                return new BOOSE.Boolean();
             if (commandType.Equals("write"))
-                return new MyWrite();
+                return new Write();
             if (commandType.Equals("array"))
                 return new MyArrayCommand();
             if (commandType.Equals("poke"))
@@ -77,11 +77,11 @@ namespace BOOSEAppFinal
             if (commandType.Equals("peek"))
                 return new MyPeek();
             if (commandType.Equals("cast"))
-                return new MyCast();
+                return new Cast();
             if (commandType.Equals("method"))
-                return new MyMethod();
+                return new Method();
             if (commandType.Equals("call"))
-                return new MyCall();
+                return new Call();
 
 
             // If command type is not recognized, defer to base factory method
