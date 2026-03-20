@@ -8,6 +8,8 @@ namespace BOOSEAppFinal
     /// </summary>
     public class AppCanvas : ICanvas
     {
+        public static AppCanvas? Current { get; private set; }
+
         private Bitmap bitmap = null!;
         private Graphics graphics = null!;
 
@@ -47,6 +49,7 @@ namespace BOOSEAppFinal
         /// <param name="height">The height of the canvas.</param>
         public AppCanvas(int width, int height)
         {
+            Current = this;
             Set(width, height);
         }
 
