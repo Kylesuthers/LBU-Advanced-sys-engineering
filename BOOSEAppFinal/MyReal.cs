@@ -21,32 +21,33 @@ namespace BOOSEAppFinal
         {
             base.Set(program, paramList);
 
-            // paramList expected: "x" or "x = 1.25"
-            var parts = (paramList ?? string.Empty)
-                .Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
+            string text = (paramList ?? string.Empty).Trim();
 
-            if (parts.Length < 1)
+            if (string.IsNullOrWhiteSpace(text))
                 throw new CommandException("Usage: real x  or  real x = 1.25");
 
-            _name = parts[0];
-
-            _hasInitialValue = false;
-            _value = 0.0;
-
-            if (parts.Length == 1)
-                return;
-
-            if (parts.Length == 3 && parts[1] == "=")
+            if (!text.Contains("="))
             {
-                // Use invariant parsing so 1.25 always works regardless of UK locale settings
-                if (!double.TryParse(parts[2], NumberStyles.Float, CultureInfo.InvariantCulture, out _value))
-                    throw new CommandException("Initial value must be a real number (example: 1.25).");
-
-                _hasInitialValue = true;
+                _name = text;
+                _hasInitialValue = false;
+                _value = 0.0;
                 return;
             }
 
-            throw new CommandException("Usage: real x  or  real x = 1.25");
+            string[] parts = text.Split('=');
+
+            if (parts.Length != 2)
+                throw new CommandException("Usage: real x  or  real x = 1.25");
+
+            _name = parts[0].Trim();
+
+            if (string.IsNullOrWhiteSpace(_name))
+                throw new CommandException("Variable name cannot be empty.");
+
+            if (!double.TryParse(parts[1].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out _value))
+                throw new CommandException("Initial value must be a real number (example: 1.25).");
+
+            _hasInitialValue = true;
         }
 
         /// <summary>

@@ -19,29 +19,33 @@ namespace BOOSEAppFinal
         {
             base.Set(program, paramList);
 
-            var parts = (paramList ?? string.Empty)
-                .Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
+            string text = (paramList ?? string.Empty).Trim();
 
-            if (parts.Length == 0)
+            if (string.IsNullOrWhiteSpace(text))
                 throw new CommandException("Usage: int x  or  int x = 5");
 
-            _name = parts[0];
-            _hasInitialValue = false;
-            _value = 0;
-
-            if (parts.Length == 1)
-                return;
-
-            if (parts.Length == 3 && parts[1] == "=")
+            if (!text.Contains("="))
             {
-                if (!int.TryParse(parts[2], out _value))
-                    throw new CommandException("Initial value must be a whole number.");
-
-                _hasInitialValue = true;
+                _name = text;
+                _hasInitialValue = false;
+                _value = 0;
                 return;
             }
 
-            throw new CommandException("Usage: int x  or  int x = 5");
+            string[] parts = text.Split('=');
+
+            if (parts.Length != 2)
+                throw new CommandException("Usage: int x  or  int x = 5");
+
+            _name = parts[0].Trim();
+
+            if (string.IsNullOrWhiteSpace(_name))
+                throw new CommandException("Variable name cannot be empty.");
+
+            if (!int.TryParse(parts[1].Trim(), out _value))
+                throw new CommandException("Initial value must be a whole number.");
+
+            _hasInitialValue = true;
         }
 
         /// <summary>
