@@ -1,48 +1,36 @@
-﻿using System;
-using BOOSE;
+﻿using BOOSE;
 
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Represents a command to declare and manage an array variable within the BOOSE application.
+    /// Creates an integer array.
+    /// Usage: array name size
     /// </summary>
-    public class MyArrayCommand : MyCommand
+    public class MyArrayCommand : Command
     {
-        private string varName = string.Empty;
-        private int size;
+        private string name = "";
+        private string sizeToken = "";
 
-        /// <summary>
-        /// Checks the parameters for the array command.
-        /// </summary>
-        /// <param name="parameters">The parameters to check, expected: [type] [name] [size].</param>
-        /// <exception cref="CommandException">Thrown if the parameters are invalid.</exception>
-        public override void CheckParameters(string[] parameters)
+        public override void Set(StoredProgram program, string paramList)
         {
-            // Expected: [type] [name] [size]
-            // e.g. array int nums 10
-            if (parameters.Length < 3)
-                throw new CommandException("Usage: array <type> <name> <size>");
+            base.Set(program, paramList);
 
-            // parameters[0] is type (int/real) - we accept it but we store as double[] anyway
-            varName = parameters[1];
+            var p = (paramList ?? "").Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
+            if (p.Length != 2) throw new CommandException("Usage: array name size");
 
-            // size may be "10" or "10,2" - take first part
-            string rawSize = parameters[2];
-            string firstPart = rawSize.Split(',')[0];
-
-            if (!int.TryParse(firstPart, out size) || size < 1)
-                throw new CommandException("Array size must be a positive integer.");
+            name = p[0];
+            sizeToken = p[1];
         }
 
-        /// <summary>
-        /// Executes the array command, adding or updating an array variable in the program.
-        /// </summary>
         public override void Execute()
         {
-            if (!CanRun)
-                return;
+            int size = int.TryParse(sizeToken, out var n)
+                ? n
+                : System.Convert.ToInt32(Program.GetVariable(sizeToken).Value);
 
-            Program.AddOrUpdateVariable(new MyArray(varName, size));
+            ArrayStore.Instance.Create(name, size);
         }
+
+        public override void CheckParameters(string[] parameter) { }
     }
 }
