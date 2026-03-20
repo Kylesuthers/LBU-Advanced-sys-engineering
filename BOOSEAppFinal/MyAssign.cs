@@ -1,92 +1,49 @@
-﻿using System;
-using BOOSE;
+﻿using BOOSE;
 
 namespace BOOSEAppFinal
 {
-    /// <summary>
-    /// Handles assignment statements in the BOOSE language, such as:
-    ///     x = 5 + 2
-    ///     total = radius * 3
-    ///     value = nums[3] + width
-    /// 
-    /// This replaces BOOSE's internal Evaluation class but without any of the
-    /// restrictions present in the original DLL.
-    /// </summary>
-    public class MyAssign : MyCommand
+    public class MyAssign : Command
     {
-        private string targetName = string.Empty;
-        private string expression = string.Empty;
+        private string name = "";
+        private string expr = "";
 
-        /// <summary>
-        /// Extracts the variable name and expression from a single-line assignment.
-        /// Example:
-        ///     radius = width * 2
-        /// </summary>
-        public override void CheckParameters(string[] parameters)
+        public override void Set(StoredProgram program, string paramList)
         {
-            // Rebuild the full line (CommandFactory passes parameters split)
-            string line = string.Join(" ", parameters);
+            base.Set(program, paramList);
 
-            if (!line.Contains("="))
-                throw new CommandException("Assignment must contain '='.");
-
-            var parts = line.Split('=', StringSplitOptions.RemoveEmptyEntries);
+            var parts = paramList.Split('=');
 
             if (parts.Length != 2)
-                throw new CommandException("Invalid assignment syntax. Use: x = expression");
+                throw new CommandException("Usage: x = expression");
 
-            targetName = parts[0].Trim();
-            expression = parts[1].Trim();
-
-            if (string.IsNullOrEmpty(targetName))
-                throw new CommandException("Left-hand side of assignment cannot be empty.");
+            name = parts[0].Trim();
+            expr = parts[1].Trim();
         }
 
-        /// <summary>
-        /// Executes the assignment:
-        ///  - evaluates the expression
-        ///  - creates or updates the stored variable
-        /// </summary>
         public override void Execute()
         {
-            if (!CanRun)
-                return;
+            double value = GetValue(expr);
 
-            // Evaluate the expression using your custom evaluator
-            double value = MyExpressions.Evaluate(expression, Program);
+            if (!Program.VariableExists(name))
+                Program.AddVariable(new Evaluation { VarName = name, Value = 0 });
 
-            // See if the variable already exists
-            if (Program.VariableExists(targetName))
-            {
-                var variable = Program.GetVariable(targetName);
-
-                switch (variable)
-                {
-                    case MyInteger i:
-                        i.Value = (int)value;
-                        break;
-
-                    case MyReal r:
-                        r.Value = value;
-                        break;
-
-                    case MyArray a:
-                        throw new CommandException("Cannot assign directly to an array variable. Use poke.");
-                }
-            }
-            else
-            {
-                // Create new variable dynamically (unrestricted)
-                // Decide integer vs real based on value type
-                if (Math.Abs(value % 1) < 0.000001)
-                {
-                    Program.AddOrUpdateVariable(new MyInteger(targetName, (int)value));
-                }
-                else
-                {
-                    Program.AddOrUpdateVariable(new MyReal(targetName, value));
-                }
-            }
+            Program.UpdateVariable(name, value);
         }
+
+        private double GetValue(string token)
+        {
+            if (double.TryParse(token, out var n))
+                return n;
+
+            if (Program.VariableExists(token))
+                return System.Convert.ToDouble(Program.GetVariable(token).Value);
+
+            if (Program.IsExpression(token))
+                return double.Parse(Program.EvaluateExpression(token));
+
+            throw new CommandException("Invalid expression.");
+        }
+
+        public override void CheckParameters(string[] parameter) { }
     }
 }
