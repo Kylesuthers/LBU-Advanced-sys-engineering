@@ -53,11 +53,11 @@ namespace BOOSEAppFinal
                 return new MyEvalCommand();
 
             if (commandType.Equals("if"))
-                return new If();
+                return new MyIf();
             if (commandType.Equals("end"))
-                return new End();
+                return new MyEnd();
             if (commandType.Equals("else"))
-                return new Else();
+                return new MyElse();
             if (commandType.Equals("while"))
                 return new While();
             if (commandType.Equals("for"))
@@ -65,7 +65,7 @@ namespace BOOSEAppFinal
             if (commandType.Equals("int"))
                 return new MyInt();
             if (commandType.Equals("real"))
-                return new Real();
+                return new MyReal();
             if (commandType.Equals("boolean"))
                 return new BOOSE.Boolean();
             if (commandType.Equals("write"))
