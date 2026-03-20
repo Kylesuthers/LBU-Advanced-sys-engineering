@@ -28,6 +28,7 @@ namespace BOOSEAppFinal
                 Program.AddVariable(new Evaluation { VarName = name, Value = 0 });
 
             Program.UpdateVariable(name, value);
+            MyVariables.Set(name, value);
         }
 
         private double GetValue(string token)

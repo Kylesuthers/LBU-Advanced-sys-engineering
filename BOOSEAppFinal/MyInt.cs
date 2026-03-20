@@ -61,7 +61,14 @@ namespace BOOSEAppFinal
             Program.AddVariable(new Evaluation { VarName = _name, Value = 0 });
 
             if (_hasInitialValue)
+            {
                 Program.UpdateVariable(_name, _value);
+                MyVariables.Set(_name, _value);
+            }
+            else
+            {
+                MyVariables.Set(_name, 0);
+            }
         }
 
         /// <summary>
