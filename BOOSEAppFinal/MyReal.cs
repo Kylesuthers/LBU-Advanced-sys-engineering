@@ -83,16 +83,6 @@ namespace BOOSEAppFinal
             }
         }
 
-        Program.AddVariable(variable);
-
-            if (_hasInitialValue)
-            {
-                // If your BOOSE Evaluation/UpdateVariable only supports int,
-                // tell me and we'll switch to the correct type/storage method in your DLL.
-                Program.UpdateVariable(_name, _value);
-            }
-        }
-
         /// <summary>
         /// Parameter checking is handled in Set() for this command.
         /// </summary>
