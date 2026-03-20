@@ -1,73 +1,49 @@
-﻿using System;
-using BOOSE;
+﻿using BOOSE;
 
 namespace BOOSEAppFinal
 {
-    /// <summary>
-    /// Replacement for the BOOSE 'eval' command.
-    /// Syntax:
-    ///     eval x 5 + radius
-    ///
-    /// Responsibilities:
-    ///  - Extract variable name
-    ///  - Extract RHS expression
-    ///  - Evaluate expression
-    ///  - Store result in MyStoredProgram
-    /// </summary>
-    public class MyEvalCommand : MyCommand
+    public class MyEvalCommand : Command
     {
-        public string VarName { get; private set; } = string.Empty;
-        public string Expression { get; private set; } = string.Empty;
+        private string varName = "";
+        private string expr = "";
 
-        /// <summary>
-        /// parameters[0] = variable name
-        /// parameters[1..] = expression tokens
-        /// </summary>
-        public override void CheckParameters(string[] parameters)
+        public override void Set(StoredProgram program, string paramList)
         {
-            if (parameters.Length < 2)
-                throw new CommandException("Usage: eval <variable> <expression>");
+            base.Set(program, paramList);
 
-            VarName = parameters[0];
-            Expression = string.Join(" ", parameters, 1, parameters.Length - 1);
+            var p = paramList.Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
+
+            if (p.Length < 2)
+                throw new CommandException("Usage: eval var expression");
+
+            varName = p[0];
+            expr = string.Join(" ", p, 1, p.Length - 1);
         }
 
-        /// <summary>
-        /// Evaluate the expression and place into the variable table.
-        /// </summary>
         public override void Execute()
         {
-            if (!CanRun)
-                return;
+            double value = GetValue(expr);
 
-            double result = MyExpressions.Evaluate(Expression, Program);
+            if (!Program.VariableExists(varName))
+                Program.AddVariable(new Evaluation { VarName = varName, Value = 0 });
 
-            if (Program.VariableExists(VarName))
-            {
-                var variable = Program.GetVariable(VarName);
-
-                switch (variable)
-                {
-                    case MyInteger i:
-                        i.Value = (int)result;
-                        break;
-
-                    case MyReal r:
-                        r.Value = result;
-                        break;
-
-                    case MyArray a:
-                        throw new CommandException("Cannot assign entire array via eval. Use poke.");
-                }
-            }
-            else
-            {
-                // Auto-create a new variable depending on type of result.
-                if (Math.Abs(result % 1) < 0.000001)
-                    Program.AddOrUpdateVariable(new MyInteger(VarName, (int)result));
-                else
-                    Program.AddOrUpdateVariable(new MyReal(VarName, result));
-            }
+            Program.UpdateVariable(varName, value);
         }
+
+        private double GetValue(string token)
+        {
+            if (double.TryParse(token, out var n))
+                return n;
+
+            if (Program.VariableExists(token))
+                return System.Convert.ToDouble(Program.GetVariable(token).Value);
+
+            if (Program.IsExpression(token))
+                return double.Parse(Program.EvaluateExpression(token));
+
+            throw new CommandException("Invalid expression.");
+        }
+
+        public override void CheckParameters(string[] parameter) { }
     }
 }
