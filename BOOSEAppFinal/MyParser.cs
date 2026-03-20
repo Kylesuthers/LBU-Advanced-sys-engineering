@@ -62,21 +62,19 @@ namespace BOOSEAppFinal
                 return;
             }
 
-            // Split first token (command word) from remainder (parameters)
             string[] tokens = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             string commandWord = tokens[0];
-            string[] parameters = tokens.Length > 1
-                ? line.Substring(commandWord.Length).Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries)
-                : System.Array.Empty<string>();
 
-            // Create command using your factory
+            string paramText = line.Length > commandWord.Length
+                ? line.Substring(commandWord.Length).Trim()
+                : string.Empty;
+
             ICommand cmd = _factory.MakeCommand(commandWord);
 
             if (cmd == null)
                 throw new Exception($"Unknown command: {commandWord}");
 
-            // Attach to program + set parameter list (BOOSE ICommand pattern)
-            cmd.Set(_program, line);
+            cmd.Set(_program, paramText);
             cmd.Compile();
 
             _program.Add(cmd);
