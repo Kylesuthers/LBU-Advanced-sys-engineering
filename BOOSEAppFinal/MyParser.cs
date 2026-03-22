@@ -24,9 +24,12 @@ namespace BOOSEAppFinal
             _program = program;
         }
 
+
         /// <summary>
-        /// Parses and loads a multi-line BOOSE program into MyStoredProgram.
+        /// Parses the provided program text, line by line, creating and compiling command objects,
+        /// and storing them in the associated <see cref="MyStoredProgram"/>.
         /// </summary>
+        /// <param name="programText">The program text to parse and load into the program.</param>
         public void ParseProgram(string programText)
         {
             if (programText == null) programText = string.Empty;
@@ -38,20 +41,53 @@ namespace BOOSEAppFinal
                 .Replace("\r", "")
                 .Split('\n', StringSplitOptions.None);
 
-            foreach (string raw in lines)
+            // use for loop so we can skip ahead (needed for blocks like "for ... end for")
+            for (int i = 0; i < lines.Length; i++)
             {
+                string raw = lines[i];
                 string line = raw.Trim();
 
                 if (string.IsNullOrWhiteSpace(line))
                     continue;
 
-                // remove any stray BOM or invisible unicode at start of a pasted line
+                // remove stray BOM characters inside lines
                 if (line.Length > 0 && line[0] == '\uFEFF')
                     line = line.Substring(1).TrimStart();
 
-                // BOOSE comments start with *
                 if (line.StartsWith("*"))
                     continue;
+
+                // Handle FOR block (collect lines until "end for")
+                if (line.StartsWith("for", StringComparison.OrdinalIgnoreCase))
+                {
+                    var loop = new MyFor();
+
+                    string paramText = line.Length > 3
+                        ? line.Substring(3).Trim()
+                        : string.Empty;
+
+                    loop.Set(_program, paramText);
+
+                    while (++i < lines.Length)
+                    {
+                        string body = lines[i].Trim();
+
+                        if (string.IsNullOrWhiteSpace(body))
+                            continue;
+
+                        if (body.StartsWith("*"))
+                            continue;
+
+                        if (body.Equals("end for", StringComparison.OrdinalIgnoreCase))
+                            break;
+
+                        loop.AddBodyLine(body);
+                    }
+
+                    loop.Compile();
+                    _program.Add(loop);
+                    continue;
+                }
 
                 ParseAndAddCommand(line);
             }
@@ -59,7 +95,6 @@ namespace BOOSEAppFinal
 
         private void ParseAndAddCommand(string line)
         {
-            // Assignment interception (your unrestricted syntax)
             if (IsAssignment(line))
             {
                 var assign = new MyAssign();
@@ -94,7 +129,6 @@ namespace BOOSEAppFinal
 
             line = line.Trim().ToLower();
 
-            // Declarations are NOT plain assignments
             if (line.StartsWith("int "))
                 return false;
 
@@ -107,7 +141,21 @@ namespace BOOSEAppFinal
             if (line.StartsWith("array "))
                 return false;
 
-            // Plain assignment must contain '='
+            if (line.StartsWith("if "))
+                return false;
+
+            if (line.StartsWith("while "))
+                return false;
+
+            if (line.StartsWith("for "))
+                return false;
+
+            if (line.StartsWith("method "))
+                return false;
+
+            if (line.StartsWith("call "))
+                return false;
+
             return line.Contains("=");
         }
     }

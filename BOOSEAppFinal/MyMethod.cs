@@ -24,5 +24,13 @@ namespace BOOSEAppFinal
         {
             ((MyStoredProgram)Program).methods[Name] = this;
         }
+
+        /// <summary>
+        /// Sets the program and parameters for the method.
+        /// </summary>
+        public override void Set(StoredProgram program, string paramList)
+        {
+            base.Set(program, paramList);
+        }
     }
 }

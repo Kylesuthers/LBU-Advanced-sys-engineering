@@ -10,6 +10,12 @@ namespace BOOSEAppFinal
     {
         private string condition = "";
 
+        /// <summary>
+        /// Sets the program and condition parameter for the MyWhile command.
+        /// </summary>
+        /// <param name="program">The stored program to associate with this command.</param>
+        /// <param name="paramList">The condition string to evaluate for the while loop.</param>
+        /// <exception cref="CommandException">Thrown if the condition is missing or invalid.</exception>
         public override void Set(StoredProgram program, string paramList)
         {
             base.Set(program, paramList);
@@ -19,6 +25,11 @@ namespace BOOSEAppFinal
                 throw new CommandException("While requires a condition.");
         }
 
+        /// <summary>
+        /// Executes the while loop command. Evaluates the loop condition and, if false,
+        /// skips to the command after the matching <see cref="MyEnd"/>. Throws an exception
+        /// if no matching end is found or if the program is not a <see cref="MyStoredProgram"/>.
+        /// </summary>
         public override void Execute()
         {
             if (Program is not MyStoredProgram p)
@@ -55,7 +66,7 @@ namespace BOOSEAppFinal
             throw new StoredProgramException("While without matching end while.");
         }
 
-        private bool EvaluateCondition(string text)
+        static private bool EvaluateCondition(string text)
         {
             string[] operators = { "<=", ">=", "==", "!=", "<", ">" };
 
@@ -87,11 +98,20 @@ namespace BOOSEAppFinal
             throw new CommandException("Invalid while condition.");
         }
 
+        /// <summary>
+        /// Checks the parameters for the MyWhile command.
+        /// </summary>
+        /// <param name="parameter">The parameters to check.</param>
         public override void CheckParameters(string[] parameter)
         {
         }
 
-        // Allow MyEnd to call this to re-evaluate the loop condition.
+        /// <summary>
+        /// Evaluates the current while loop condition using the previously set condition string.
+        /// </summary>
+        /// <returns>
+        /// <c>true</c> if the condition evaluates to true; otherwise, <c>false</c>.
+        /// </returns>
         public bool EvaluateCondition()
         {
             return EvaluateCondition(condition);

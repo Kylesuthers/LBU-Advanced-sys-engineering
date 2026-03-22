@@ -13,46 +13,43 @@ namespace BOOSEAppFinal
         /// </summary>
         private int radius;
 
-        // store expression for variable/expression support
+        // Store expression for variable/expression support.
         private string radiusExpr = "";
 
         /// <summary>
-        /// Creates a new instance of <see cref="MyCircle"/>. 
+        /// Creates a new instance of <see cref="MyCircle"/>.
         /// </summary>
         public MyCircle() : base()
         {
         }
 
         /// <summary>
-        /// Checks that only one parameter was provided for radius.
+        /// Checks and captures the radius expression.
+        /// Supports spaced expressions such as <c>count * 10</c>.
         /// </summary>
-        /// <param name="parameterList">The parameter(s) the user entered.</param>
+        /// <param name="parameterList">The parameter tokens the user entered.</param>
         /// <exception cref="CommandException">
-        /// Thrown if the user provides anything other than one parameter.
+        /// Thrown if no radius expression is provided.
         /// </exception>
         public override void CheckParameters(string[] parameterList)
         {
-            // Keep the text for expression evaluation
+            // Accept expressions with spaces (e.g. "count * 10").
             radiusExpr = string.Join(" ", parameterList).Trim();
-            
 
-            if (parameterList.Length != 1)
-                throw new CommandException("Circle command requires only one parameter.");
+            if (string.IsNullOrWhiteSpace(radiusExpr))
+                throw new CommandException("Circle command requires a radius parameter.");
         }
 
         /// <summary>
-        /// Runs the Circle command.  
+        /// Runs the Circle command.
         /// Checks the parameter is valid, then draws a circle
         /// at the pens current position.
         /// </summary>
         /// <exception cref="CanvasException">
-        /// Thrown if the user tries to use a double value, or 
-        /// if the radius is not a positive whole number.
+        /// Thrown if the radius is not a positive whole number.
         /// </exception>
         public override void Execute()
         {
-            
-
             double value;
 
             if (MyVariables.Exists(radiusExpr))

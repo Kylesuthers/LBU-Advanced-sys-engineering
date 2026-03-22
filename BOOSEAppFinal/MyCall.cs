@@ -1,5 +1,4 @@
-﻿
-using BOOSE;
+﻿using BOOSE;
 
 namespace BOOSEAppFinal
 {
@@ -10,18 +9,19 @@ namespace BOOSEAppFinal
     /// </summary>
     public class MyCall : Command
     {
-        private string paramList = "";
+        // Renamed from 'paramList' to 'callText' to address ENC0020 diagnostic.
+        private string callText = "";
 
         public override void Set(StoredProgram program, string paramList)
         {
             base.Set(program, paramList);
-            this.paramList = (paramList ?? "").Trim();
+            this.callText = (paramList ?? "").Trim();
         }
 
         public override void Execute()
         {
             // No-op for now. Replace with method lookup/invocation when ready.
-            System.Diagnostics.Debug.WriteLine($"MyCall.Execute() invoked with: {paramList}");
+            System.Diagnostics.Debug.WriteLine($"MyCall.Execute() invoked with: {callText}");
         }
 
         public override void CheckParameters(string[] parameter)
