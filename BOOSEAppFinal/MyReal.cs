@@ -2,17 +2,12 @@
 
 namespace BOOSEAppFinal
 {
-    /// <summary>
-    /// Represents a command to declare a real variable, optionally assigning it a value.
-    /// Usage: real x or real x = value
-    /// </summary>
     public class MyReal : Command
     {
         private string name = "";
         private string expr = "";
         private bool hasValue = false;
 
-        /// <inheritdoc/>
         public override void Set(StoredProgram program, string paramList)
         {
             base.Set(program, paramList);
@@ -21,12 +16,12 @@ namespace BOOSEAppFinal
 
             if (!text.Contains("="))
             {
-                name = text;    
+                name = text;
                 hasValue = false;
                 return;
             }
 
-            string[] parts = text.Split('=');
+            string[] parts = text.Split('=', 2);
 
             if (parts.Length != 2)
                 throw new CommandException("Usage: real x or real x = value");
@@ -36,18 +31,24 @@ namespace BOOSEAppFinal
             hasValue = true;
         }
 
-        /// <inheritdoc/>
         public override void Execute()
         {
             if (hasValue)
-                MyVariables.Set(name, MyExpressions.Evaluate(expr));
+            {
+                double value = MyExpressions.Evaluate(expr);
+                MyVariables.Set(name, value);
+            }
             else
+            {
                 MyVariables.Set(name, 0.0);
+            }
+            System.Windows.Forms.MessageBox.Show($"real set: {name} = {MyVariables.Get(name)}");  //remove when needed
+
         }
 
-        /// <inheritdoc/>
         public override void CheckParameters(string[] parameter)
         {
+
         }
     }
 }

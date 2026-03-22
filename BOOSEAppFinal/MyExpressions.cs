@@ -33,6 +33,7 @@ namespace BOOSEAppFinal
                 throw new Exception("Empty expression.");
 
             expr = Clean(expr);
+            expr = ReplaceVariables(expr, program);
 
             // IMPORTANT: replace variable names before evaluation
             expr = ReplaceVariables(expr, program);

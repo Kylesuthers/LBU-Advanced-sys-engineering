@@ -1,4 +1,5 @@
 ﻿using BOOSE;
+using System.Globalization;
 
 namespace BOOSEAppFinal
 {
@@ -14,12 +15,22 @@ namespace BOOSEAppFinal
 
         public override void Execute()
         {
-            double value = MyExpressions.Evaluate(expr);
-
             if (AppCanvas.Current == null)
                 throw new CommandException("Canvas is not available.");
 
-            AppCanvas.Current.WriteText(value.ToString());
+            string output;
+
+            if (MyVariables.Exists(expr))
+            {
+                output = MyVariables.Get(expr).ToString(CultureInfo.InvariantCulture);
+            }
+            else
+            {
+                double value = MyExpressions.Evaluate(expr);
+                output = value.ToString(CultureInfo.InvariantCulture);
+            }
+
+            AppCanvas.Current.WriteText(output);
         }
 
         public override void CheckParameters(string[] parameter)
