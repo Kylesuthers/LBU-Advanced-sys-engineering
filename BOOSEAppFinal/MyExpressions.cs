@@ -35,9 +35,6 @@ namespace BOOSEAppFinal
             expr = Clean(expr);
             expr = ReplaceVariables(expr, program);
 
-            // IMPORTANT: replace variable names before evaluation
-            expr = ReplaceVariables(expr, program);
-
             try
             {
                 var result = new DataTable().Compute(expr, "");

@@ -3,19 +3,20 @@
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Simple global variable table used by MyExpressions when a program reference
-    /// is not available (e.g., from drawing commands).
+    /// Provides a static collection of named double variables and methods to manage them.
     /// </summary>
     public static class MyVariables
     {
         /// <summary>
-        /// Stores numeric values for variables by name.
+        /// Gets the dictionary containing all variable names and their values.
         /// </summary>
         public static Dictionary<string, double> All { get; } = new();
 
         /// <summary>
-        /// Adds or updates a variable value.
+        /// Sets the value of a variable with the specified name.
         /// </summary>
+        /// <param name="name">The name of the variable.</param>
+        /// <param name="value">The value to assign.</param>
         public static void Set(string name, double value)
         {
             name = name.Trim().ToLower();
@@ -23,8 +24,10 @@ namespace BOOSEAppFinal
         }
 
         /// <summary>
-        /// Checks whether a variable exists.
+        /// Determines whether a variable with the specified name exists.
         /// </summary>
+        /// <param name="name">The name of the variable.</param>
+        /// <returns>True if the variable exists; otherwise, false.</returns>
         public static bool Exists(string name)
         {
             name = name.Trim().ToLower();
@@ -32,8 +35,10 @@ namespace BOOSEAppFinal
         }
 
         /// <summary>
-        /// Gets a variable value.
+        /// Gets the value of a variable with the specified name.
         /// </summary>
+        /// <param name="name">The name of the variable.</param>
+        /// <returns>The value of the variable.</returns>
         public static double Get(string name)
         {
             name = name.Trim().ToLower();
@@ -41,7 +46,7 @@ namespace BOOSEAppFinal
         }
 
         /// <summary>
-        /// Clears all stored variables.
+        /// Clears all variables from the collection.
         /// </summary>
         public static void Clear()
         {

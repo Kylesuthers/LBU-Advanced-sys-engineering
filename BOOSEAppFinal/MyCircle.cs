@@ -34,7 +34,7 @@ namespace BOOSEAppFinal
         {
             // Keep the text for expression evaluation
             radiusExpr = string.Join(" ", parameterList).Trim();
-            base.CheckParameters(parameterList);
+            
 
             if (parameterList.Length != 1)
                 throw new CommandException("Circle command requires only one parameter.");
@@ -51,11 +51,14 @@ namespace BOOSEAppFinal
         /// </exception>
         public override void Execute()
         {
-            // Run base BOOSE parameter logic
-            base.Execute();
+            
 
-            // evaluate expressions and variable names
-            double value = MyExpressions.Evaluate(radiusExpr);
+            double value;
+
+            if (MyVariables.Exists(radiusExpr))
+                value = MyVariables.Get(radiusExpr);
+            else
+                value = MyExpressions.Evaluate(radiusExpr);
 
             radius = (int)value;
 
