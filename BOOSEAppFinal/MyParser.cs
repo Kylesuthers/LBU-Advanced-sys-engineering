@@ -31,11 +31,8 @@ namespace BOOSEAppFinal
         {
             if (programText == null) programText = string.Empty;
 
-            // Reset interpreter state so a new program run doesn't clash with previous runs.
-            // This allows re-running sequences while still in the same debug session.
-            _program.ClearAll();
-            MyVariables.Clear();
-            ArrayStore.Instance.Clear();
+            // remove BOM if present at start of text
+            programText = programText.TrimStart('\uFEFF');
 
             string[] lines = programText
                 .Replace("\r", "")
@@ -47,6 +44,10 @@ namespace BOOSEAppFinal
 
                 if (string.IsNullOrWhiteSpace(line))
                     continue;
+
+                // remove any stray BOM or invisible unicode at start of a pasted line
+                if (line.Length > 0 && line[0] == '\uFEFF')
+                    line = line.Substring(1).TrimStart();
 
                 // BOOSE comments start with *
                 if (line.StartsWith("*"))

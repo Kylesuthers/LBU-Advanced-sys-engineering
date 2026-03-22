@@ -6,14 +6,16 @@ using BOOSE;
 
 namespace BOOSEAppFinal
 {
-
     /// <summary>
-    /// Represents a stored program containing commands, variables, and output management for execution.
+    /// Represents a stored program containing commands, variables, methods, and output management for execution.
     /// </summary>
-    public class MyStoredProgram : StoredProgram
-
-
+    public partial class MyStoredProgram : StoredProgram
     {
+        /// <summary>
+        /// Stores custom methods by name.
+        /// </summary>
+        public Dictionary<string, MyMethod> methods = new Dictionary<string, MyMethod>();
+
         /// <summary>
         /// Initializes a new instance of the <see cref="MyStoredProgram"/> class with the specified canvas.
         /// </summary>
@@ -24,45 +26,57 @@ namespace BOOSEAppFinal
 
         private readonly List<ICommand> _commands = new();
 
-        /// <summary>Program Counter (current command index)</summary>
+        /// <summary>
+        /// Gets the current program counter.
+        /// </summary>
         public int PC { get; private set; } = 0;
 
-        /// <summary>Read-only view of commands for Compile-time scanning (IF matching END)</summary>
+        /// <summary>
+        /// Gets a read-only view of stored commands.
+        /// </summary>
         public IReadOnlyList<ICommand> Commands => _commands;
 
-        /// <summary>Clears commands, variables and output (fresh run)</summary>
+        /// <summary>
+        /// Clears commands, variables, methods, and output ready for a fresh run.
+        /// </summary>
         public void ClearAll()
         {
             _commands.Clear();
+            methods.Clear();
             PC = 0;
             ClearVariables();
             ClearOutput();
         }
 
-        /// <summary>Add a command to the program</summary>
+        /// <summary>
+        /// Adds a command to the stored program.
+        /// </summary>
+        /// <param name="cmd">The command to add.</param>
         public void Add(ICommand cmd)
         {
-            if (cmd == null) return;
-            _commands.Add(cmd);
+            if (cmd != null)
+                _commands.Add(cmd);
         }
 
-        /// <summary>Jump to a command index (used by IF/ELSE/END)</summary>
+        /// <summary>
+        /// Jumps execution to a specific command index.
+        /// </summary>
+        /// <param name="targetIndex">The index to jump to.</param>
         public void Jump(int targetIndex)
         {
-            // clamp: jumping past end just ends execution cleanly
             if (targetIndex < 0) targetIndex = 0;
             if (targetIndex > _commands.Count) targetIndex = _commands.Count;
-
             PC = targetIndex;
         }
 
-        /// <summary>Run the program from the current PC</summary>
+        /// <summary>
+        /// Runs the stored program from the current program counter.
+        /// </summary>
         public void Run()
         {
             while (PC < _commands.Count)
             {
                 int before = PC;
-
                 _commands[PC].Execute();
 
                 if (PC == before)
@@ -70,26 +84,42 @@ namespace BOOSEAppFinal
             }
         }
 
-        // -------------------------
-        // Output capture (for peek/write)
-        // -------------------------
         private readonly List<string> _output = new();
 
+        /// <summary>
+        /// Adds a message to the output log.
+        /// </summary>
+        /// <param name="message">The message to add.</param>
         public void Output(string message)
         {
             _output.Add(message ?? string.Empty);
         }
 
-        public void ClearOutput() => _output.Clear();
+        /// <summary>
+        /// Clears the output log.
+        /// </summary>
+        public void ClearOutput()
+        {
+            _output.Clear();
+        }
 
-        public string GetOutputText() => string.Join(Environment.NewLine, _output);
+        /// <summary>
+        /// Gets all output as one string.
+        /// </summary>
+        /// <returns>The output log text.</returns>
+        public string GetOutputText()
+        {
+            return string.Join(Environment.NewLine, _output);
+        }
 
-        // -------------------------
-        // Variables (unrestricted table)
-        // -------------------------
         private readonly ArrayList variables = new ArrayList();
 
-        public bool VariableExists(string name)
+        /// <summary>
+        /// Checks whether a variable with the given name exists.
+        /// </summary>
+        /// <param name="name">The variable name.</param>
+        /// <returns>True if found; otherwise false.</returns>
+        public new bool VariableExists(string name)
         {
             foreach (var v in variables)
             {
@@ -100,7 +130,13 @@ namespace BOOSEAppFinal
             return false;
         }
 
-        public MyVariable GetVariable(string name)
+        /// <summary>
+        /// Gets a variable by name.
+        /// </summary>
+        /// <param name="name">The variable name.</param>
+        /// <returns>The matching variable.</returns>
+        /// <exception cref="Exception">Thrown if the variable does not exist.</exception>
+        public new MyVariable GetVariable(string name)
         {
             foreach (var v in variables)
             {
@@ -112,6 +148,10 @@ namespace BOOSEAppFinal
             throw new Exception($"Variable '{name}' does not exist.");
         }
 
+        /// <summary>
+        /// Adds a variable or updates an existing one.
+        /// </summary>
+        /// <param name="variable">The variable to add or update.</param>
         public void AddOrUpdateVariable(MyVariable variable)
         {
             for (int i = 0; i < variables.Count; i++)
@@ -119,7 +159,7 @@ namespace BOOSEAppFinal
                 if (variables[i] is MyVariable mv &&
                     mv.Name.Equals(variable.Name, StringComparison.OrdinalIgnoreCase))
                 {
-                    variables[i] = variable;   // overwrite existing
+                    variables[i] = variable;
                     return;
                 }
             }
@@ -127,8 +167,18 @@ namespace BOOSEAppFinal
             variables.Add(variable);
         }
 
-        public void ClearVariables() => variables.Clear();
+        /// <summary>
+        /// Clears all stored variables.
+        /// </summary>
+        public void ClearVariables()
+        {
+            variables.Clear();
+        }
 
+        /// <summary>
+        /// Gets a formatted list of all stored variables.
+        /// </summary>
+        /// <returns>A formatted variable dump.</returns>
         public string DumpVariables()
         {
             var sb = new StringBuilder();

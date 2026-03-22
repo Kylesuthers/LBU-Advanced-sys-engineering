@@ -38,20 +38,21 @@ namespace BOOSEAppFinal
         {
             int index = GetInt(indexToken);
             var array = ArrayStore.Instance.Get(arrayName);
-            int value;
-            if (array.IsReal)
+
+            // Read numeric value (double) from array (works for int and real arrays)
+            double value = array.GetDouble(index);
+
+            // If a stored-program variable already exists, update it there.
+            // If it does not exist, write into the global MyVariables table only
+            // so a later declaration (int/real) won't fail with "already exists".
+            if (Program.VariableExists(targetVar))
             {
-                value = (int)array.GetDouble(index);
+                Program.UpdateVariable(targetVar, value);
             }
             else
             {
-                value = array.GetInt(index);
+                MyVariables.Set(targetVar, value);
             }
-
-            if (!Program.VariableExists(targetVar))
-                Program.AddVariable(new Evaluation { VarName = targetVar, Value = 0 });
-
-            Program.UpdateVariable(targetVar, value);
         }
 
         private int GetInt(string token)
