@@ -9,6 +9,9 @@ namespace BOOSEAppFinal
     {
         private readonly int[] _data;
 
+        /// <summary>
+        /// Gets the number of elements contained in the array.
+        /// </summary>
         public int Length => _data.Length;
 
         /// <summary>
