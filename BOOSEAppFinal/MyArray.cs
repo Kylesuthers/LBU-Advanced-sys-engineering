@@ -7,7 +7,7 @@ namespace BOOSEAppFinal
     /// </summary>
     public class MyArray
     {
-        private readonly int[] _data;
+        private readonly double[] _data;
 
         /// <summary>
         /// Gets the number of elements contained in the array.
@@ -20,12 +20,28 @@ namespace BOOSEAppFinal
         /// <param name="size">The number of elements in the array. Must be greater than 0.</param>
         /// <exception cref="ArgumentException">Thrown when <paramref name="size"/> is less than or equal to 0.</exception>
         public MyArray(int size)
+            : this(size, isReal: false)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MyArray"/> class with the specified size
+        /// and storage type.
+        /// </summary>
+        /// <param name="size">The number of elements in the array. Must be greater than 0.</param>
+        /// <param name="isReal">True to allow real (double) values; false to restrict to integers.</param>
+        public MyArray(int size, bool isReal)
         {
             if (size <= 0)
                 throw new ArgumentException("Array size must be greater than 0.");
-            _data = new int[size];
+            _data = new double[size];
+            IsReal = isReal;
         }
 
+        /// <summary>
+        /// True when this array stores real (double) values; false for integer-only arrays.
+        /// </summary>
+        public bool IsReal { get; }
 
         /// <summary>
         /// Gets the value at the specified index in the array.
@@ -37,7 +53,7 @@ namespace BOOSEAppFinal
         {
             if (index < 0 || index >= _data.Length)
                 throw new IndexOutOfRangeException("Array index out of range.");
-            return _data[index];
+            return Convert.ToInt32(_data[index]);
         }
 
         /// <summary>
@@ -50,6 +66,30 @@ namespace BOOSEAppFinal
         {
             if (index < 0 || index >= _data.Length)
                 throw new IndexOutOfRangeException("Array index out of range.");
+            _data[index] = value;
+        }
+
+        /// <summary>
+        /// Gets the value at the specified index as a double (useful for real arrays).
+        /// </summary>
+        public double GetDouble(int index)
+        {
+            if (index < 0 || index >= _data.Length)
+                throw new IndexOutOfRangeException("Array index out of range.");
+            return _data[index];
+        }
+
+        /// <summary>
+        /// Sets the value at the specified index using a double. Integer arrays reject fractional values.
+        /// </summary>
+        public void SetDouble(int index, double value)
+        {
+            if (index < 0 || index >= _data.Length)
+                throw new IndexOutOfRangeException("Array index out of range.");
+
+            if (!IsReal && value != Math.Truncate(value))
+                throw new ArgumentException("Cannot store non-integer value in integer array.");
+
             _data[index] = value;
         }
     }
