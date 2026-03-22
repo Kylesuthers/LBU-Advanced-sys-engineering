@@ -59,7 +59,7 @@ namespace BOOSEAppFinal
             if (commandType.Equals("else"))
                 return new MyElse();
             if (commandType.Equals("while"))
-                return new While();
+                return new MyWhile();
             if (commandType.Equals("for"))
                 return new For();
             if (commandType.Equals("int"))
