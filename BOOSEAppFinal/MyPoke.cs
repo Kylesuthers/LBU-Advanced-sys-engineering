@@ -42,7 +42,14 @@ namespace BOOSEAppFinal
             int value = GetValue(valueToken);
 
             var arr = ArrayStore.Instance.Get(arrayName);
-            arr.Set(index, value);
+            if (arr.IsReal)
+            {
+                arr.SetDouble(index, value);
+            }
+            else
+            {
+                arr.SetInt(index, value);
+            }
         }
 
         private int GetValue(string token)

@@ -37,7 +37,16 @@ namespace BOOSEAppFinal
         public override void Execute()
         {
             int index = GetInt(indexToken);
-            int value = ArrayStore.Instance.Get(arrayName).Get(index);
+            var array = ArrayStore.Instance.Get(arrayName);
+            int value;
+            if (array.IsReal)
+            {
+                value = (int)array.GetDouble(index);
+            }
+            else
+            {
+                value = array.GetInt(index);
+            }
 
             if (!Program.VariableExists(targetVar))
                 Program.AddVariable(new Evaluation { VarName = targetVar, Value = 0 });
