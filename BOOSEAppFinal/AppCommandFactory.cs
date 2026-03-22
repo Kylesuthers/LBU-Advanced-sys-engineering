@@ -77,12 +77,11 @@ namespace BOOSEAppFinal
             if (commandType.Equals("peek"))
                 return new MyPeek();
             if (commandType.Equals("cast"))
-                return new Cast();
+                return new MyCast();
             if (commandType.Equals("method"))
-                return new Method();
+                return new MyMethod();
             if (commandType.Equals("call"))
-                return new Call();
-
+                return new MyCall();
 
             // If command type is not recognized, defer to base factory method
             return base.MakeCommand(commandType);
