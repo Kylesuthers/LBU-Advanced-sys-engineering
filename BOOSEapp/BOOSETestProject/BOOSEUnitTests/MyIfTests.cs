@@ -10,12 +10,18 @@ namespace BOOSEUnitTests
     [TestClass]
     public class MyIfTests : TestBase
     {
+        /// <summary>
+        /// Clears global variables before each test.
+        /// </summary>
         [TestInitialize]
         public void Setup()
         {
             MyVariables.Clear();
         }
 
+        /// <summary>
+        /// Verifies that IF skips enclosed commands when the condition is false.
+        /// </summary>
         [TestMethod]
         public void Execute_SkipsBody_WhenConditionIsFalse()
         {
@@ -39,6 +45,9 @@ namespace BOOSEUnitTests
             Assert.IsFalse(MyVariables.Exists("x"));
         }
 
+        /// <summary>
+        /// Verifies that IF runs enclosed commands when the condition is true.
+        /// </summary>
         [TestMethod]
         public void Execute_RunsBody_WhenConditionIsTrue()
         {
@@ -62,6 +71,9 @@ namespace BOOSEUnitTests
             Assert.AreEqual(10d, MyVariables.Get("x"));
         }
 
+        /// <summary>
+        /// Verifies that setting IF without a condition throws a <see cref="CommandException"/>.
+        /// </summary>
         [TestMethod]
         public void Set_ThrowsException_WhenConditionIsMissing()
         {

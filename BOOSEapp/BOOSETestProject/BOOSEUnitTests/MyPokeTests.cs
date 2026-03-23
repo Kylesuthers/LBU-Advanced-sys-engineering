@@ -10,6 +10,9 @@ namespace BOOSEUnitTests
     [TestClass]
     public class MyPokeTests : TestBase
     {
+        /// <summary>
+        /// Clears shared array and variable state before each test.
+        /// </summary>
         [TestInitialize]
         public void TestInitialize()
         {
@@ -17,6 +20,9 @@ namespace BOOSEUnitTests
             MyVariables.Clear(); // if available
         }
 
+        /// <summary>
+        /// Clears shared array and variable state after each test.
+        /// </summary>
         [TestCleanup]
         public void TestCleanup()
         {
@@ -24,6 +30,9 @@ namespace BOOSEUnitTests
             MyVariables.Clear(); // if available
         }
 
+        /// <summary>
+        /// Verifies that a valid poke command writes the expected value into an array index.
+        /// </summary>
         [TestMethod]
         public void Execute_WritesValueIntoArray_WhenInputIsValid()
         {
@@ -38,6 +47,9 @@ namespace BOOSEUnitTests
             Assert.AreEqual(99, ArrayStore.Instance.Get("nums").GetInt(2));
         }
 
+        /// <summary>
+        /// Verifies that invalid poke syntax throws a <see cref="CommandException"/>.
+        /// </summary>
         [TestMethod]
         public void Set_ThrowsException_WhenSyntaxIsInvalid()
         {
@@ -51,6 +63,9 @@ namespace BOOSEUnitTests
             });
         }
 
+        /// <summary>
+        /// Verifies that execution fails when the index token references a missing variable.
+        /// </summary>
         [TestMethod]
         public void Execute_ThrowsException_WhenVariableTokenDoesNotExist()
         {

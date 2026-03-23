@@ -9,12 +9,18 @@ namespace BOOSEUnitTests
     [TestClass]
     public class MyStoredProgramTests : TestBase
     {
+        /// <summary>
+        /// Clears global variables before each test.
+        /// </summary>
         [TestInitialize]
         public void Setup()
         {
             MyVariables.Clear();
         }
 
+        /// <summary>
+        /// Verifies that adding a command stores it in the command collection.
+        /// </summary>
         [TestMethod]
         public void Add_AddsCommandToCollection()
         {
@@ -28,6 +34,9 @@ namespace BOOSEUnitTests
             Assert.IsInstanceOfType(program.Commands[0], typeof(MyAssign));
         }
 
+        /// <summary>
+        /// Verifies that commands run in sequence and produce expected variable values.
+        /// </summary>
         [TestMethod]
         public void Run_ExecutesCommandsInOrder()
         {
@@ -49,6 +58,9 @@ namespace BOOSEUnitTests
             Assert.AreEqual(7d, MyVariables.Get("y"));
         }
 
+        /// <summary>
+        /// Verifies that clearing resets commands, output, and program counter.
+        /// </summary>
         [TestMethod]
         public void ClearAll_ClearsCommandsAndOutput_AndResetsProgramCounter()
         {

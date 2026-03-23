@@ -10,6 +10,9 @@ namespace BOOSEUnitTests
     [TestClass]
     public class MyMethodTests : TestBase
     {
+        /// <summary>
+        /// Verifies that the command can be instantiated.
+        /// </summary>
         [TestMethod]
         public void Constructor_CreatesInstance_Successfully()
         {
@@ -18,6 +21,9 @@ namespace BOOSEUnitTests
             Assert.IsNotNull(obj);
         }
 
+        /// <summary>
+        /// Verifies that executing a method command stores it in the program method dictionary.
+        /// </summary>
         [TestMethod]
         public void Execute_StoresMethodInProgramDictionary_WhenNameIsSet()
         {
@@ -33,6 +39,9 @@ namespace BOOSEUnitTests
             Assert.AreSame(cmd, program.methods["testMethod"]);
         }
 
+        /// <summary>
+        /// Verifies that parameter checking throws <see cref="NotImplementedException"/>.
+        /// </summary>
         [TestMethod]
         public void CheckParameters_ThrowsNotImplementedException()
         {

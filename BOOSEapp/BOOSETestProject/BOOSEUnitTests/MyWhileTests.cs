@@ -10,12 +10,18 @@ namespace BOOSEUnitTests
     [TestClass]
     public class MyWhileTests : TestBase
     {
+        /// <summary>
+        /// Clears global variables before each test.
+        /// </summary>
         [TestInitialize]
         public void Setup()
         {
             MyVariables.Clear();
         }
 
+        /// <summary>
+        /// Verifies that WHILE skips enclosed commands when the condition is false.
+        /// </summary>
         [TestMethod]
         public void Execute_SkipsBody_WhenConditionIsFalse()
         {
@@ -40,6 +46,9 @@ namespace BOOSEUnitTests
             Assert.IsFalse(MyVariables.Exists("x"));
         }
 
+        /// <summary>
+        /// Verifies that condition evaluation returns true for a valid true expression.
+        /// </summary>
         [TestMethod]
         public void EvaluateCondition_ReturnsTrue_ForValidTrueCondition()
         {
@@ -52,6 +61,9 @@ namespace BOOSEUnitTests
             Assert.IsTrue(whileCmd.EvaluateCondition());
         }
 
+        /// <summary>
+        /// Verifies that setting WHILE without a condition throws a <see cref="CommandException"/>.
+        /// </summary>
         [TestMethod]
         public void Set_ThrowsException_WhenConditionIsMissing()
         {

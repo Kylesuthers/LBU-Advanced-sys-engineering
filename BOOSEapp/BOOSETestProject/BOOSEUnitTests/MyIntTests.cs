@@ -10,12 +10,18 @@ namespace BOOSEUnitTests
     [TestClass]
     public class MyIntTests : TestBase
     {
+        /// <summary>
+        /// Clears global variables before each test.
+        /// </summary>
         [TestInitialize]
         public void Setup()
         {
             MyVariables.Clear();
         }
 
+        /// <summary>
+        /// Verifies that the command can be instantiated.
+        /// </summary>
         [TestMethod]
         public void Constructor_CreatesInstance_Successfully()
         {
@@ -24,6 +30,9 @@ namespace BOOSEUnitTests
             Assert.IsNotNull(obj);
         }
 
+        /// <summary>
+        /// Verifies declaration without assignment initializes the variable to zero.
+        /// </summary>
         [TestMethod]
         public void Execute_DeclaresVariableWithDefaultZero_WhenNoAssignmentProvided()
         {
@@ -38,6 +47,9 @@ namespace BOOSEUnitTests
             Assert.AreEqual(0d, MyVariables.Get("counter"));
         }
 
+        /// <summary>
+        /// Verifies declaration with assignment stores the initial value.
+        /// </summary>
         [TestMethod]
         public void Execute_AssignsInitialValue_WhenAssignmentProvided()
         {
@@ -52,6 +64,9 @@ namespace BOOSEUnitTests
             Assert.AreEqual(12d, MyVariables.Get("count"));
         }
 
+        /// <summary>
+        /// Verifies that non-integer initial values are rejected.
+        /// </summary>
         [TestMethod]
         public void Set_ThrowsException_WhenInitialValueIsNotWholeNumber()
         {
@@ -65,6 +80,9 @@ namespace BOOSEUnitTests
             });
         }
 
+        /// <summary>
+        /// Verifies that redeclaring an existing variable throws <see cref="StoredProgramException"/>.
+        /// </summary>
         [TestMethod]
         public void Execute_ThrowsException_WhenVariableAlreadyExists()
         {

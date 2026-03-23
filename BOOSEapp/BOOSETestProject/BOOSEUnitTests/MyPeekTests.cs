@@ -11,6 +11,9 @@ namespace BOOSEUnitTests
     [TestClass]
     public class MyPeekTests : TestBase
     {
+        /// <summary>
+        /// Clears shared array and variable state before each test.
+        /// </summary>
         [TestInitialize]
         public void Setup()
         {
@@ -18,6 +21,9 @@ namespace BOOSEUnitTests
             MyVariables.Clear();
         }
 
+        /// <summary>
+        /// Verifies that peek reads an array value into a global variable when the target is not predeclared.
+        /// </summary>
         [TestMethod]
         public void Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared()
         {
@@ -35,6 +41,9 @@ namespace BOOSEUnitTests
             Assert.AreEqual(42d, MyVariables.Get("x"));
         }
 
+        /// <summary>
+        /// Verifies that invalid peek syntax throws a <see cref="CommandException"/>.
+        /// </summary>
         [TestMethod]
         public void Set_ThrowsException_WhenSyntaxIsInvalid()
         {
@@ -48,6 +57,9 @@ namespace BOOSEUnitTests
             });
         }
 
+        /// <summary>
+        /// Verifies that execution throws when the referenced array does not exist.
+        /// </summary>
         [TestMethod]
         public void Execute_ThrowsException_WhenArrayDoesNotExist()
         {

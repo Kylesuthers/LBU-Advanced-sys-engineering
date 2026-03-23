@@ -10,12 +10,18 @@ namespace BOOSEUnitTests
     [TestClass]
     public class MyWriteTests : TestBase
     {
+        /// <summary>
+        /// Clears global variables before each test.
+        /// </summary>
         [TestInitialize]
         public void Setup()
         {
             MyVariables.Clear();
         }
 
+        /// <summary>
+        /// Verifies that writing a variable expression executes without throwing.
+        /// </summary>
         [TestMethod]
         public void Execute_DoesNotThrow_WhenWritingVariableValue()
         {
@@ -36,6 +42,9 @@ namespace BOOSEUnitTests
             }
         }
 
+        /// <summary>
+        /// Verifies that writing a numeric expression executes without throwing.
+        /// </summary>
         [TestMethod]
         public void Execute_DoesNotThrow_WhenWritingExpressionValue()
         {
@@ -54,6 +63,9 @@ namespace BOOSEUnitTests
             }
         }
 
+        /// <summary>
+        /// Verifies that invalid expressions throw during write execution.
+        /// </summary>
         [TestMethod]
         public void Execute_ThrowsException_WhenExpressionIsInvalid()
         {

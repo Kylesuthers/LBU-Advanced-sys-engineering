@@ -11,6 +11,9 @@ namespace BOOSEUnitTests
     [TestClass]
     public class MyPenColourTests : TestBase
     {
+        /// <summary>
+        /// Verifies that valid pen RGB values update the canvas pen colour.
+        /// </summary>
         [TestMethod]
         public void Execute_SetsCanvasPenColour_WhenValuesAreValid()
         {
@@ -25,6 +28,9 @@ namespace BOOSEUnitTests
             Assert.AreEqual(Color.FromArgb(10, 20, 30), canvas.PenColour);
         }
 
+        /// <summary>
+        /// Verifies that out-of-range colour values throw a <see cref="CanvasException"/>.
+        /// </summary>
         [TestMethod]
         public void Execute_ThrowsCanvasException_WhenColourValuesAreOutOfRange()
         {
@@ -41,6 +47,9 @@ namespace BOOSEUnitTests
             });
         }
 
+        /// <summary>
+        /// Verifies that invalid pen parameter counts throw a <see cref="CommandException"/>.
+        /// </summary>
         [TestMethod]
         public void ParseProgram_ThrowsCommandException_WhenParameterCountIsInvalid()
         {

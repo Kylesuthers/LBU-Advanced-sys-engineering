@@ -10,12 +10,18 @@ namespace BOOSEUnitTests
     [TestClass]
     public class MyForTests : TestBase
     {
+        /// <summary>
+        /// Clears global variables before each test.
+        /// </summary>
         [TestInitialize]
         public void Setup()
         {
             MyVariables.Clear();
         }
 
+        /// <summary>
+        /// Verifies that FOR updates the loop variable across the configured range.
+        /// </summary>
         [TestMethod]
         public void Execute_UpdatesLoopVariableAcrossRange_WhenParametersAreValid()
         {
@@ -30,6 +36,9 @@ namespace BOOSEUnitTests
             Assert.AreEqual(3d, MyVariables.Get("i"));
         }
 
+        /// <summary>
+        /// Verifies that FOR respects an explicit step value.
+        /// </summary>
         [TestMethod]
         public void Execute_RespectsStepValue_WhenStepProvided()
         {
@@ -44,6 +53,9 @@ namespace BOOSEUnitTests
             Assert.AreEqual(5d, MyVariables.Get("i"));
         }
 
+        /// <summary>
+        /// Verifies that a step value of zero throws an exception.
+        /// </summary>
         [TestMethod]
         public void Execute_ThrowsException_WhenStepIsZero()
         {
