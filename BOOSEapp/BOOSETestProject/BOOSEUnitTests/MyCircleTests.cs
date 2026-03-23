@@ -8,7 +8,7 @@ namespace BOOSEUnitTests
     /// Unit tests for the command <see cref="MyCircle"/>, thus ensuring radius handling works as expected.
     /// </summary>
     [TestClass]
-    public class MyCircleTests
+    public class MyCircleTests : TestBase
     {
         /// <summary>
         /// A valid radius should work and draws the circle.
@@ -30,7 +30,7 @@ namespace BOOSEUnitTests
         /// <summary>
         /// Using a radius of zero should fail validation.
         /// </summary>
-        /// <exception cref="StoredProgramException">
+        /// <exception cref="CanvasException">
         /// Thrown when the radius value is not valid during execution.
         /// </exception>
         [TestMethod]
@@ -41,7 +41,7 @@ namespace BOOSEUnitTests
             var program = new MyStoredProgram(canvas);
             var parser = new MyParser(factory, program);
 
-            Assert.ThrowsException<StoredProgramException>(() =>
+            Assert.ThrowsException<CanvasException>(() =>
             {
                 parser.ParseProgram("circle 0");
                 program.Run();
@@ -51,7 +51,7 @@ namespace BOOSEUnitTests
         /// <summary>
         /// Negative radius values should be rejected.
         /// </summary>
-        /// <exception cref="StoredProgramException">
+        /// <exception cref="CanvasException">
         /// Thrown when the radius is below zero.
         /// </exception>
         [TestMethod]
@@ -62,7 +62,7 @@ namespace BOOSEUnitTests
             var program = new MyStoredProgram(canvas);
             var parser = new MyParser(factory, program);
 
-            Assert.ThrowsException<StoredProgramException>(() =>
+            Assert.ThrowsException<CanvasException>(() =>
             {
                 parser.ParseProgram("circle -10");
                 program.Run();
@@ -72,7 +72,7 @@ namespace BOOSEUnitTests
         /// <summary>
         /// Circle should only accept an integer – no doubles.
         /// </summary>
-        /// <exception cref="StoredProgramException">
+        /// <exception cref="CanvasException">
         /// Thrown when a double parameter is supplied.
         /// </exception>
         [TestMethod]
@@ -83,7 +83,7 @@ namespace BOOSEUnitTests
             var program = new MyStoredProgram(canvas);
             var parser = new MyParser(factory, program);
 
-            Assert.ThrowsException<StoredProgramException>(() =>
+            Assert.ThrowsException<CanvasException>(() =>
             {
                 parser.ParseProgram("circle 10.5");
                 program.Run();

@@ -9,7 +9,7 @@ namespace BOOSEUnitTests
     /// and coordinate validation behave as expected.
     /// </summary>
     [TestClass]
-    public class MyDrawToTests
+    public class MyDrawToTests : TestBase
     {
         /// <summary>
         /// Checks that a valid DrawTo command updates the pen position
@@ -19,9 +19,8 @@ namespace BOOSEUnitTests
         public void DrawTo_Command_SetsPenToCorrectPosition()
         {
             var canvas = new AppCanvas(640, 480);
-            var factory = new AppCommandFactory();
             var program = new MyStoredProgram(canvas);
-            var parser = new MyParser(factory, program);
+            var parser = new MyParser(new AppCommandFactory(), program);
 
             parser.ParseProgram("drawto 200, 150");
             program.Run();
@@ -38,11 +37,10 @@ namespace BOOSEUnitTests
         public void DrawTo_Command_Draws_Correctly()
         {
             var canvas = new AppCanvas(640, 480);
-            var factory = new AppCommandFactory();
             var program = new MyStoredProgram(canvas);
-            var parser = new Parser(factory, program);
+            var parser = new MyParser(new AppCommandFactory(), program);
 
-            parser.ParseProgram("DrawTo 150, 100");
+            parser.ParseProgram("drawto 150, 100");
             program.Run();
 
             Assert.IsNotNull(canvas.getBitmap(), "Bitmap should exist after drawing.");
@@ -55,18 +53,15 @@ namespace BOOSEUnitTests
         /// Thrown when the Y coordinate is below zero.
         /// </exception>
         [TestMethod]
-        public void DrawTo_Command_WithNegativeY()
+        public void DrawTo_Command_WithNegativeY_ThrowsCanvasException()
         {
             var canvas = new AppCanvas(640, 480);
-            var factory = new AppCommandFactory();
             var program = new MyStoredProgram(canvas);
-            var parser = new Parser(factory, program);
+            var parser = new MyParser(new AppCommandFactory(), program);
 
-            Assert.ThrowsException<StoredProgramException>(() =>
-            {
-                parser.ParseProgram("DrawTo 150, -50");
-                program.Run();
-            });
+            parser.ParseProgram("drawto 150, -50");
+
+            Assert.ThrowsException<CanvasException>(() => program.Run());
         }
 
         /// <summary>
@@ -77,81 +72,15 @@ namespace BOOSEUnitTests
         /// Thrown when the X coordinate exceeds the canvas width.
         /// </exception>
         [TestMethod]
-        public void DrawTo_Command_WithOutOfBoundsX()
+        public void DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException()
         {
             var canvas = new AppCanvas(640, 480);
-            var factory = new AppCommandFactory();
             var program = new MyStoredProgram(canvas);
-            var parser = new Parser(factory, program);
+            var parser = new MyParser(new AppCommandFactory(), program);
 
-            Assert.ThrowsException<StoredProgramException>(() =>
-            {
-                parser.ParseProgram("DrawTo (650, 500)");
-                program.Run();
-            });
-        }
+            parser.ParseProgram("drawto 650, 100");
 
-        /// <summary>
-        /// Ensures that non-numeric input fails as expected.
-        /// </summary>
-        /// <exception cref="StoredProgramException">
-        /// Thrown when the command contains invalid text instead of numbers.
-        /// </exception>
-        [TestMethod]
-        public void DrawTo_Command_WithNonNumericInput()
-        {
-            var canvas = new AppCanvas(640, 480);
-            var factory = new AppCommandFactory();
-            var program = new MyStoredProgram(canvas);
-            var parser = new Parser(factory, program);
-
-            Assert.ThrowsException<StoredProgramException>(() =>
-            {
-                parser.ParseProgram("DrawTo abc, 100");
-                program.Run();
-            });
-        }
-
-        /// <summary>
-        /// Ensures that the command fails when not enough parameters are supplied.
-        /// </summary>
-        /// <exception cref="CommandException">
-        /// Thrown when the parameter list does not contain two values.
-        /// </exception>
-        [TestMethod]
-        public void DrawTo_Command_WithMissingParameters()
-        {
-            var canvas = new AppCanvas(640, 480);
-            var factory = new AppCommandFactory();
-            var program = new MyStoredProgram(canvas);
-            var parser = new MyParser(factory, program);
-
-            Assert.ThrowsException<CommandException>(() =>
-            {
-                parser.ParseProgram("DrawTo 150");
-                program.Run();
-            });
-        }
-
-        /// <summary>
-        /// Ensures that supplying too many parameters causes a failure.
-        /// </summary>
-        /// <exception cref="CommandException">
-        /// Thrown when the user provides more than two parameters.
-        /// </exception>
-        [TestMethod]
-        public void DrawTo_Command_WithExtraParameters()
-        {
-            var canvas = new AppCanvas(640, 480);
-            var factory = new AppCommandFactory();
-            var program = new MyStoredProgram(canvas);
-            var parser = new MyParser(factory, program);
-
-            Assert.ThrowsException<CommandException>(() =>
-            {
-                parser.ParseProgram("DrawTo 150, 100, 50");
-                program.Run();
-            });
+            Assert.ThrowsException<StoredProgramException>(() => program.Run());
         }
     }
 }

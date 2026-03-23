@@ -10,7 +10,7 @@ namespace BOOSEUnitTests
     /// the correct object.
     /// </summary>
     [TestClass]
-    public class MyCommandFactoryTests
+    public class MyCommandFactoryTests : TestBase
     {
         /// <summary>
         /// Verifies that the factory correctly creates objects

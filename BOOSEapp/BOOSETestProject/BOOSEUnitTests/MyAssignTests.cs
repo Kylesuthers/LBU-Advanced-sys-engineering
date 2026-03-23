@@ -8,7 +8,7 @@ namespace BOOSEUnitTests
     /// Unit tests for <see cref="MyAssign"/>.
     /// </summary>
     [TestClass]
-    public class MyAssignTests
+    public class MyAssignTests : TestBase
     {
         /// <summary>
         /// Clears shared variable state before each test.

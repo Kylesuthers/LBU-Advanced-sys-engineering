@@ -5,10 +5,10 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace BOOSEUnitTests
 {
     /// <summary>
-    /// unit tests for <see cref="MyExpressions"/>.
+    /// Unit tests for <see cref="MyExpressions"/>.
     /// </summary>
     [TestClass]
-    public class MyExpressionsTests
+    public class MyExpressionsTests : TestBase
     {
         /// <summary>
         /// Clears shared variables before each test.
@@ -25,7 +25,7 @@ namespace BOOSEUnitTests
         [TestMethod]
         public void Evaluate_NumberLiteral_ReturnsSameValue()
         {
-            double result = MyExpressions.Evaluate("10");
+            var result = MyExpressions.Evaluate("10");
 
             Assert.AreEqual(10d, result);
         }
@@ -36,7 +36,7 @@ namespace BOOSEUnitTests
         [TestMethod]
         public void Evaluate_BasicArithmetic_ReturnsExpectedValue()
         {
-            double result = MyExpressions.Evaluate("2 + 3 * 4");
+            var result = MyExpressions.Evaluate("2 + 3 * 4");
 
             Assert.AreEqual(14d, result);
         }
@@ -49,7 +49,7 @@ namespace BOOSEUnitTests
         {
             MyVariables.Set("x", 7);
 
-            double result = MyExpressions.Evaluate("x + 3");
+            var result = MyExpressions.Evaluate("x + 3");
 
             Assert.AreEqual(10d, result);
         }

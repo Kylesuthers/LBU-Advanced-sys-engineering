@@ -8,7 +8,7 @@ namespace BOOSEUnitTests
     /// Contains unit tests for checking that the <see cref="AppCanvas"/> behaves as expected.
     /// </summary>
     [TestClass]
-    public class MyAppCanvasTests
+    public class MyAppCanvasTests : TestBase
     {
         /// <summary>
         /// Checks that the canvas is created with the width and height.

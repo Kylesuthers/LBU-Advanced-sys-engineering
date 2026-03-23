@@ -57,6 +57,9 @@ namespace BOOSEAppFinal
             else
                 value = MyExpressions.Evaluate(radiusExpr);
 
+            if (value % 1 != 0)
+                throw new CanvasException("Circle command does not accept decimal values.");
+
             radius = (int)value;
 
             if (radius < 1)

@@ -32,12 +32,12 @@ namespace BOOSEAppFinal
         }
 
         /// <summary>
-        /// Validates the parameters for the call command.
+        /// Validates the parameters for the call command, parameter added on implementation.
         /// </summary>
         /// <param name="parameter">An array of parameters to validate.</param>
         public override void CheckParameters(string[] parameter)
         {
-            // Add parameter validation when implementing call semantics.
+
         }
     }
 }

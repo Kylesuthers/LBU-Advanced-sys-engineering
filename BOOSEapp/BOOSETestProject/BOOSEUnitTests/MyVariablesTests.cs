@@ -4,10 +4,10 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace BOOSEUnitTests
 {
     /// <summary>
-    /// unit tests for <see cref="MyVariables"/>.
+    /// Unit tests for <see cref="MyVariables"/>.
     /// </summary>
     [TestClass]
-    public class MyVariablesTests
+    public class MyVariablesTests : TestBase
     {
         /// <summary>
         /// Clears the global variable store before each test.
