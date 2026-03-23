@@ -92,5 +92,25 @@ namespace BOOSEUnitTests
             Assert.AreEqual(1, program.Commands.Count, "FOR block should be stored as one command.");
             Assert.IsInstanceOfType<MyFor>(program.Commands[0], "The parsed command should be MyFor.");
         }
+
+        /// <summary>
+        /// Verifies that an assignment line is executed and stores the expected value.
+        /// </summary>
+        [TestMethod]
+        public void ParseProgram_AssignmentLine_RunsAndStoresAssignedValue()
+        {
+            MyVariables.Clear();
+
+            var canvas = new AppCanvas(640, 480);
+            var factory = new AppCommandFactory();
+            var program = new MyStoredProgram(canvas);
+            var parser = new MyParser(factory, program);
+
+            parser.ParseProgram("x = 10");
+            program.Run();
+
+            Assert.IsTrue(MyVariables.Exists("x"), "Variable 'x' should exist after program execution.");
+            Assert.AreEqual(10d, MyVariables.Get("x"), "Variable 'x' should be assigned the value 10.");
+        }
     }
 }
