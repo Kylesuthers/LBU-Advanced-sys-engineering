@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>&#127919; BOOSE System Overview | BOOSE API Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="&#127919; BOOSE System Overview | BOOSE API Documentation ">
+      
+      
+      <link rel="icon" href="favicon.ico">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/docs/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="BOOSE API Documentation">
+            BOOSE API Documentation
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="-boose-system-overview">🎯 BOOSE System Overview</h1>
+
+<p>Welcome to the <strong>behind-the-scenes</strong> of the BOOSE interpreter 🚀<br>
+This page gives a clear and structured overview of:</p>
+<ul>
+<li>🧩 Core system components</li>
+<li>🧪 Unit testing coverage</li>
+<li>⚙️ Custom command architecture</li>
+</ul>
+<hr>
+<h2 id="-core-system-components">🧩 Core System Components</h2>
+<p>These are the main building blocks of the BOOSE interpreter.</p>
+<h3 id="-execution--parsing">🧠 Execution &amp; Parsing</h3>
+<ul>
+<li><strong>MyParser</strong> – Reads and interprets BOOSE commands</li>
+<li><strong>MyStoredProgram</strong> – Stores and executes commands</li>
+<li><strong>AppCommandFactory</strong> – Creates command objects dynamically</li>
+</ul>
+<hr>
+<h3 id="-control-flow">🔄 Control Flow</h3>
+<ul>
+<li><strong>MyIf</strong> – Conditional branching</li>
+<li><strong>MyWhile</strong> – Looping based on conditions</li>
+<li><strong>MyFor</strong> – Iterative looping with steps</li>
+<li><strong>MyFlow</strong> – Handles execution flow and skipping</li>
+</ul>
+<hr>
+<h3 id="-variables--expressions">🧮 Variables &amp; Expressions</h3>
+<ul>
+<li><strong>MyVariables</strong> – Stores variable values</li>
+<li><strong>MyVariable</strong> – Base variable structure</li>
+<li><strong>MyInt</strong> – Integer variable type</li>
+<li><strong>MyReal</strong> – Decimal variable type</li>
+<li><strong>MyExpressions</strong> – Evaluates mathematical expressions</li>
+<li><strong>MyAssign</strong> – Assigns values to variables</li>
+</ul>
+<hr>
+<h3 id="-arrays">📦 Arrays</h3>
+<ul>
+<li><strong>MyArray</strong> – Array structure for storing values</li>
+<li><strong>MyPoke</strong> – Writes values into arrays</li>
+<li><strong>MyPeek</strong> – Reads values from arrays</li>
+</ul>
+<hr>
+<h3 id="-drawing-commands">🎨 Drawing Commands</h3>
+<ul>
+<li><strong>AppCanvas</strong> – Rendering surface</li>
+<li><strong>MyMoveTo</strong> – Moves drawing position</li>
+<li><strong>MyDrawTo</strong> – Draws lines</li>
+<li><strong>MyCircle</strong> – Draws circles</li>
+<li><strong>MyRect</strong> – Draws rectangles</li>
+<li><strong>MyTri</strong> – Draws triangles</li>
+<li><strong>MyPenColour</strong> – Sets drawing colour</li>
+</ul>
+<hr>
+<h3 id="-methods--output">⚙️ Methods &amp; Output</h3>
+<ul>
+<li><strong>MyMethod</strong> – Defines reusable commands</li>
+<li><strong>MyCall</strong> – Calls methods</li>
+<li><strong>MyWrite</strong> – Outputs values</li>
+</ul>
+<hr>
+<h2 id="-unit-testing-coverage">🧪 Unit Testing Coverage</h2>
+<p>The project includes a comprehensive suite of unit tests to ensure reliability and correctness.</p>
+<hr>
+<h3 id="-core-system-tests">🎯 Core System Tests</h3>
+<ul>
+<li><strong>MyParserTests</strong></li>
+<li><strong>MyStoredProgramTests</strong></li>
+<li><strong>MyCommandFactoryTests</strong></li>
+</ul>
+<hr>
+<h3 id="-control-flow-tests">🔄 Control Flow Tests</h3>
+<ul>
+<li><strong>MyIfTests</strong></li>
+<li><strong>MyWhileTests</strong></li>
+<li><strong>MyForTests</strong></li>
+</ul>
+<hr>
+<h3 id="-variable--expression-tests">🧮 Variable &amp; Expression Tests</h3>
+<ul>
+<li><strong>MyVariablesTests</strong></li>
+<li><strong>MyExpressionsTests</strong></li>
+<li><strong>MyAssignTests</strong></li>
+<li><strong>MyIntTests</strong></li>
+<li><strong>MyRealTests</strong></li>
+</ul>
+<hr>
+<h3 id="-array-tests">📦 Array Tests</h3>
+<ul>
+<li><strong>MyArrayTests</strong></li>
+<li><strong>MyPokeTests</strong></li>
+<li><strong>MyPeekTests</strong></li>
+</ul>
+<hr>
+<h3 id="-drawing-tests">🎨 Drawing Tests</h3>
+<ul>
+<li><strong>MyAppCanvasTests</strong></li>
+<li><strong>MyMoveToTests</strong></li>
+<li><strong>MyDrawToTests</strong></li>
+<li><strong>MyCircleTests</strong></li>
+<li><strong>MyRectTests</strong></li>
+<li><strong>MyTriTests</strong></li>
+<li><strong>MyPenColourTests</strong></li>
+</ul>
+<hr>
+<h3 id="-advanced-features">⚙️ Advanced Features</h3>
+<ul>
+<li><strong>MyMethodTests</strong></li>
+<li><strong>MyCallTests</strong></li>
+<li><strong>MyWriteTests</strong></li>
+</ul>
+<hr>
+<h2 id="-why-this-matters">🚀 Why This Matters</h2>
+<p>This structure demonstrates:</p>
+<p>✔ Clear separation of concerns<br>
+✔ Modular design<br>
+✔ Test-driven development approach<br>
+✔ Strong validation of core interpreter logic</p>
+<hr>
+<h2 id="-fun-fact">🎉 Fun Fact</h2>
+<p>The BOOSE interpreter acts like a <strong>mini programming language engine</strong>, combining:</p>
+<ul>
+<li>parsing</li>
+<li>execution</li>
+<li>rendering</li>
+<li>and logic</li>
+</ul>
+<p>…all into one system ✨</p>
+<hr>
+<h2 id="-explore-more">🔗 Explore More</h2>
+<p>Use the sidebar to dive deeper into:</p>
+<ul>
+<li>📖 API documentation</li>
+<li>🧪 Test implementations</li>
+<li>🚀 Getting started guide</li>
+</ul>
+<hr>
+<p>💡 <em>Tip: Try editing a command or adding a new one — then rebuild DocFX to see it appear in the API instantly!</em></p>
+<h2 id="-boose-drawing-output-">🖼️ BOOSE Drawing Output 🖼️</h2>
+<p><strong>PLEASE CLICK ON THE IMAGE TO ENLARGE!</strong></p>
+<p>These examples demonstrate how BOOSE commands are rendered on the custom <code>AppCanvas</code>.</p>
+<hr>
+<h3 id="-restricted-drawing-output-">🎯 Restricted Drawing Output 🎯</h3>
+<img src="images/my1restrictedDrawing.png" width="650" alt="Restricted drawing output">
+<hr>
+<h3 id="-unrestricted-drawing-output-">🎯 Unrestricted Drawing Output 🎯</h3>
+<img src="images/My1unrestrictedDrawing.png" width="650" alt="Unrestricted drawing output">
+<hr>
+<h2 id="-additional-resources-">📚 Additional Resources 📚</h2>
+<ul>
+<li><a href="getting-started.html">Getting Started Guide</a></li>
+<li><a href="introduction.html">Introduction</a></li>
+</ul>
+<hr>
+<p><em>Use the sidebar to navigate through guides, tests, and API documentation.</em></p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/docs/index.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

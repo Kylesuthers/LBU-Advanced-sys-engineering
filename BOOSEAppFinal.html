@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace BOOSEAppFinal | BOOSE API Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace BOOSEAppFinal | BOOSE API Documentation ">
+      
+      
+      <link rel="icon" href="favicon.ico">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="BOOSE API Documentation">
+            BOOSE API Documentation
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BOOSEAppFinal">
+
+  <h1 id="BOOSEAppFinal" data-uid="BOOSEAppFinal" class="text-break">Namespace BOOSEAppFinal</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.AppCanvas.html">AppCanvas</a></dt>
+      <dd><p>Provides a drawing canvas implementation for the BOOSE application, supporting basic drawing operations such as lines, shapes, and text.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.AppCommandFactory.html">AppCommandFactory</a></dt>
+      <dd><p>Factory for creating application-specific command objects.
+Extends <span class="xref">BOOSE.CommandFactory</span> to support additional commands
+used within the BOOSE application.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.ArrayStore.html">ArrayStore</a></dt>
+      <dd><p>Stores named arrays for the current program run.
+Singleton so commands all use the same store.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.BooseRunner.html">BooseRunner</a></dt>
+      <dd><p>Main window for running BOOSE programs.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyArray.html">MyArray</a></dt>
+      <dd><p>Single array type that supports integer or real storage.
+Internally stores values as doubles; integer arrays reject fractional writes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyArrayCommand.html">MyArrayCommand</a></dt>
+      <dd><p>Creates an integer array.
+Usage: array name size</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyAssign.html">MyAssign</a></dt>
+      <dd><p>Represents a custom assignment command in the BOOSE language.
+This command allows variables to be assigned values using expressions (e.g., x = 10 or x = y + 5).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyCall.html">MyCall</a></dt>
+      <dd><p>Minimal implementation for a &quot;call&quot; command.
+Kept intentionally small so the factory can instantiate it.
+Extend later to actually locate and invoke named methods.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyCast.html">MyCast</a></dt>
+      <dd><p>Minimal implementation for a &quot;cast&quot; command placeholder.
+Implement actual casting semantics later.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyCircle.html">MyCircle</a></dt>
+      <dd><p>Represents the Circle command, which drawing a circle
+using the provided radius at the current canvas position.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyCommand.html">MyCommand</a></dt>
+      <dd><p>Base class for all custom BOOSE commands.
+Adds flow-control support and exposes the custom
+<a class="xref" href="BOOSEAppFinal.MyStoredProgram.html">MyStoredProgram</a> instance.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyDrawTo.html">MyDrawTo</a></dt>
+      <dd><p>Handles the <code>DrawTo</code> command, which draws a straight line
+from the canvas’s current position to a new set of X and Y coordinates.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyElse.html">MyElse</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyEnd.html">MyEnd</a></dt>
+      <dd><p>Represents the end of a while loop in the BOOSE program.
+Handles control flow for exiting or repeating a loop based on the condition.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyEvalCommand.html">MyEvalCommand</a></dt>
+      <dd><p>Represents a command that evaluates an expression and assigns its value to a variable in the program.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyExpressions.html">MyExpressions</a></dt>
+      <dd><p>Provides methods for evaluating mathematical expressions with variable substitution.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyFlow.html">MyFlow</a></dt>
+      <dd><p>Tracks whether commands should be skipped,
+used by IF and ELSE.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyFor.html">MyFor</a></dt>
+      <dd><p>Represents a FOR-style loop command that supports
+var = start to end [step n] syntax and executes
+collected body lines for each iteration.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyIf.html">MyIf</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyInt.html">MyInt</a></dt>
+      <dd><p>Declares an integer variable, optionally with an initial value.
+Supports: int x   and   int x = 5</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyMethod.html">MyMethod</a></dt>
+      <dd><p>Represents a custom BOOSE method definition.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyMoveTo.html">MyMoveTo</a></dt>
+      <dd><p>MoveTo: moves the canvas cursor to (x,y) without drawing.
+Whole numbers only. Coordinates must be within the canvas bitmap bounds.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyParser.html">MyParser</a></dt>
+      <dd><p>Custom parser.
+Reads program text line-by-line, creates command objects via AppCommandFactory,
+compiles them, and stores them in MyStoredProgram.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyPeek.html">MyPeek</a></dt>
+      <dd><p>Reads a value from an array into a variable.
+Usage: peek varName = arrayName index</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyPenColour.html">MyPenColour</a></dt>
+      <dd><p>Custom pen colour command that supports variables and expressions.
+Replaces the built-in BOOSE PenColour command.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyPoke.html">MyPoke</a></dt>
+      <dd><p>Writes a value into an array.
+Usage: poke arrayName index = value</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyReal.html">MyReal</a></dt>
+      <dd><p>Represents a command to declare or assign a real (double) variable in the BOOSE application.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyRect.html">MyRect</a></dt>
+      <dd><p>Represents the Rect command, which draws a rectangle
+using the provided width and height at the current canvas position.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyStoredProgram.html">MyStoredProgram</a></dt>
+      <dd><p>Represents a stored program containing commands, variables, methods, and output management for execution.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyVariable.html">MyVariable</a></dt>
+      <dd><p>Base class for all variable types in the interpreter.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyVariables.html">MyVariables</a></dt>
+      <dd><p>Provides a static collection of named double variables and methods to manage them.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyWhile.html">MyWhile</a></dt>
+      <dd><p>Custom implementation of a WHILE loop.
+Replaces the BOOSE While command.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyWrite.html">MyWrite</a></dt>
+      <dd><p>Represents a command that writes the result of an expression or variable to the current canvas.</p>
+</dd>
+    </dl>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.IArrayStore.html">IArrayStore</a></dt>
+      <dd><p>Simple store for named integer arrays.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
