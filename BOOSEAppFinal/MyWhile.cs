@@ -2,20 +2,10 @@
 
 namespace BOOSEAppFinal
 {
-    /// <summary>
-    /// Custom implementation of a WHILE loop.
-    /// Replaces the BOOSE While command.
-    /// </summary>
     public class MyWhile : Command
     {
         private string condition = "";
 
-        /// <summary>
-        /// Sets the program and condition parameter for the MyWhile command.
-        /// </summary>
-        /// <param name="program">The stored program to associate with this command.</param>
-        /// <param name="paramList">The condition string to evaluate for the while loop.</param>
-        /// <exception cref="CommandException">Thrown if the condition is missing or invalid.</exception>
         public override void Set(StoredProgram program, string paramList)
         {
             base.Set(program, paramList);
@@ -25,11 +15,6 @@ namespace BOOSEAppFinal
                 throw new CommandException("While requires a condition.");
         }
 
-        /// <summary>
-        /// Executes the while loop command. Evaluates the loop condition and, if false,
-        /// skips to the command after the matching <see cref="MyEnd"/>. Throws an exception
-        /// if no matching end is found or if the program is not a <see cref="MyStoredProgram"/>.
-        /// </summary>
         public override void Execute()
         {
             if (Program is not MyStoredProgram p)
@@ -37,28 +22,29 @@ namespace BOOSEAppFinal
 
             bool result = EvaluateCondition(condition);
 
+            // If TRUE → run loop body normally
+            // MyEnd will jump back here after the body executes
             if (result)
                 return;
 
-            int current = p.PC;
+            // If FALSE → skip to matching END
             int depth = 0;
 
-            for (int i = current + 1; i < p.Commands.Count; i++)
+            for (int i = p.PC + 1; i < p.Commands.Count; i++)
             {
-                string typeName = p.Commands[i].GetType().Name;
+                var cmd = p.Commands[i];
+                string type = cmd.GetType().Name;
 
-                if (typeName == nameof(MyWhile))
-                {
+                if (type == nameof(MyWhile))
                     depth++;
-                }
-                else if (typeName == nameof(MyEnd))
+
+                else if (type == nameof(MyEnd))
                 {
                     if (depth == 0)
                     {
                         p.Jump(i + 1);
                         return;
                     }
-
                     depth--;
                 }
             }
@@ -66,30 +52,30 @@ namespace BOOSEAppFinal
             throw new StoredProgramException("While without matching end while.");
         }
 
-        static private bool EvaluateCondition(string text)
+        private bool EvaluateCondition(string text)
         {
-            string[] operators = { "<=", ">=", "==", "!=", "<", ">" };
+            string[] ops = { "<=", ">=", "==", "!=", "<", ">" };
 
-            foreach (string op in operators)
+            foreach (string op in ops)
             {
-                int index = text.IndexOf(op);
-
-                if (index > -1)
+                int idx = text.IndexOf(op);
+                if (idx > -1)
                 {
-                    string left = text.Substring(0, index).Trim();
-                    string right = text.Substring(index + op.Length).Trim();
+                    string left = text[..idx].Trim();
+                    string right = text[(idx + op.Length)..].Trim();
 
-                    double leftValue = MyExpressions.Evaluate(left);
-                    double rightValue = MyExpressions.Evaluate(right);
+                    double L = MyExpressions.Evaluate(left, Program as MyStoredProgram);
+                    double R = MyExpressions.Evaluate(right, Program as MyStoredProgram);
+
 
                     return op switch
                     {
-                        "<" => leftValue < rightValue,
-                        ">" => leftValue > rightValue,
-                        "<=" => leftValue <= rightValue,
-                        ">=" => leftValue >= rightValue,
-                        "==" => leftValue == rightValue,
-                        "!=" => leftValue != rightValue,
+                        "<" => L < R,
+                        ">" => L > R,
+                        "<=" => L <= R,
+                        ">=" => L >= R,
+                        "==" => L == R,
+                        "!=" => L != R,
                         _ => false
                     };
                 }
@@ -98,23 +84,6 @@ namespace BOOSEAppFinal
             throw new CommandException("Invalid while condition.");
         }
 
-        /// <summary>
-        /// Checks the parameters for the MyWhile command.
-        /// </summary>
-        /// <param name="parameter">The parameters to check.</param>
-        public override void CheckParameters(string[] parameter)
-        {
-        }
-
-        /// <summary>
-        /// Evaluates the current while loop condition using the previously set condition string.
-        /// </summary>
-        /// <returns>
-        /// <c>true</c> if the condition evaluates to true; otherwise, <c>false</c>.
-        /// </returns>
-        public bool EvaluateCondition()
-        {
-            return EvaluateCondition(condition);
-        }
+        public override void CheckParameters(string[] parameter) { }
     }
 }

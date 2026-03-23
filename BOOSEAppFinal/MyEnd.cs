@@ -1,65 +1,47 @@
 ﻿using BOOSE;
+using System.Diagnostics;
 
 namespace BOOSEAppFinal
 {
-    /// <summary>
-    /// Represents the end of a while loop in the BOOSE program.
-    /// Handles control flow for exiting or repeating a loop based on the condition.
-    /// </summary>
     public class MyEnd : Command
     {
-        /// <inheritdoc />
         public override void Set(StoredProgram program, string paramList)
         {
-            base.Set(program, paramList);
+            base.Set(program, "");   // Force NO parameters
         }
 
-        /// <inheritdoc />
         public override void Execute()
         {
             if (Program is not MyStoredProgram p)
-                return;
+                throw new StoredProgramException("MyEnd requires MyStoredProgram.");
 
-            int current = p.PC;
             int depth = 0;
 
-            // Walk backwards to find the matching MyWhile
-            for (int i = current - 1; i >= 0; i--)
+            // Search backwards for matching WHILE
+            for (int i = p.PC - 1; i >= 0; i--)
             {
-                string typeName = p.Commands[i].GetType().Name;
+                string type = p.Commands[i].GetType().Name;
 
-                if (typeName == nameof(MyEnd))
-                {
+                if (type == nameof(MyEnd))
                     depth++;
-                }
-                else if (typeName == nameof(MyWhile))
+
+                else if (type == nameof(MyWhile))
                 {
                     if (depth == 0)
                     {
-                        if (p.Commands[i] is MyWhile w)
-                        {
-                            // If while condition still true, jump back into the loop body
-                            if (w.EvaluateCondition())
-                            {
-                                p.Jump(i + 1);
-                                return;
-                            }
-
-                            // Otherwise, continue after this end
-                            return;
-                        }
-
+                        p.Jump(i);   // Jump back to WHILE
                         return;
                     }
-
                     depth--;
                 }
             }
+
+            // If no matching WHILE found → just continue
         }
 
-        /// <inheritdoc />
         public override void CheckParameters(string[] parameter)
         {
+            // MyEnd never takes parameters — ignore anything passed
         }
     }
 }

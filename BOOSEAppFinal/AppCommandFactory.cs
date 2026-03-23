@@ -33,10 +33,6 @@ namespace BOOSEAppFinal
             if (commandType.Equals("circle"))
                 return new MyCircle();
 
-            // If triangular drawing is implemented later, re-enable these lines
-            // if (commandType.Equals("tri"))
-            // return new MyTri();
-
             if (commandType.Equals("drawto"))
                 return new MyDrawTo();
 
@@ -54,8 +50,15 @@ namespace BOOSEAppFinal
 
             if (commandType.Equals("if"))
                 return new MyIf();
-            if (commandType.Equals("end"))
+            // Handle multi-word commands
+            if (commandType == "end if" || commandType == "endif")
+                return new MyEndIf();
+
+            if (commandType == "end while" || commandType == "end")
                 return new MyEnd();
+
+            if (commandType.Equals("endif"))
+                return new MyEndIf();
             if (commandType.Equals("else"))
                 return new MyElse();
             if (commandType.Equals("while"))
@@ -67,7 +70,7 @@ namespace BOOSEAppFinal
             if (commandType.Equals("real"))
                 return new MyReal();
             if (commandType.Equals("boolean"))
-                return new BOOSE.Boolean();
+                return new MyBoolean();
             if (commandType.Equals("write"))
                 return new MyWrite();
             if (commandType.Equals("array"))
@@ -82,6 +85,7 @@ namespace BOOSEAppFinal
                 return new MyMethod();
             if (commandType.Equals("call"))
                 return new MyCall();
+
 
             // If command type is not recognized, defer to base factory method
             return base.MakeCommand(commandType);

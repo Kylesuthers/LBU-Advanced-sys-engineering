@@ -1,4 +1,6 @@
 ﻿using BOOSE;
+using System.Globalization;
+using System.Diagnostics;
 
 namespace BOOSEAppFinal
 {
@@ -22,14 +24,18 @@ namespace BOOSEAppFinal
         {
             base.Set(program, paramList);
 
+            Debug.WriteLine($"[MyPoke.Set] paramList='{paramList}'");
+
             var p = paramList.Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
 
             if (p.Length != 4 || p[2] != "=")
                 throw new CommandException("Usage: poke arrayName index = value");
 
-            arrayName = p[0];
+            arrayName = NormalizeArrayName(p[0]);
             indexToken = p[1];
             valueToken = p[3];
+
+            Debug.WriteLine($"[MyPoke.Set] arrayName='{arrayName}', indexToken='{indexToken}', valueToken='{valueToken}'");
         }
 
         
@@ -38,29 +44,56 @@ namespace BOOSEAppFinal
         /// </summary>
         public override void Execute()
         {
-            int index = GetValue(indexToken);
-            int value = GetValue(valueToken);
+            int index = GetInt(indexToken);
+            double value = GetValue(valueToken);
 
             var arr = ArrayStore.Instance.Get(arrayName);
+            Debug.WriteLine($"[MyPoke.Execute] arrayName='{arrayName}', index={index}, value={value}, IsReal={arr.IsReal}");
+
             if (arr.IsReal)
             {
                 arr.SetDouble(index, value);
             }
             else
             {
-                arr.SetInt(index, value);
+                if (value % 1 != 0)
+                    throw new CommandException("Integer arrays only accept whole numbers.");
+
+                arr.SetInt(index, (int)value);
             }
         }
 
-        private int GetValue(string token)
+        private double GetValue(string token)
         {
-            if (int.TryParse(token, out int n))
+            if (double.TryParse(token, NumberStyles.Float, CultureInfo.InvariantCulture, out double n))
                 return n;
 
             if (!Program.VariableExists(token))
                 throw new StoredProgramException($"Variable '{token}' does not exist.");
 
-            return System.Convert.ToInt32(Program.GetVariable(token).Value);
+            return Program.GetVariable(token).Value;
+        }
+
+        private int GetInt(string token)
+        {
+            if (int.TryParse(token, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n))
+                return n;
+
+            if (!Program.VariableExists(token))
+                throw new StoredProgramException($"Variable '{token}' does not exist.");
+
+            double value = Program.GetVariable(token).Value;
+            if (value % 1 != 0)
+                throw new CommandException("Index must be a whole number.");
+
+            return (int)value;
+        }
+
+        private static string NormalizeArrayName(string name)
+        {
+            return name.Equals("log", System.StringComparison.OrdinalIgnoreCase)
+                ? "logs"
+                : name;
         }
 
         /// <summary>

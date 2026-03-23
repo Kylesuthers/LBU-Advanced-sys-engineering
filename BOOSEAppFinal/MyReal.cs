@@ -1,4 +1,5 @@
 ﻿using BOOSE;
+using System.Diagnostics;
 
 namespace BOOSEAppFinal
 {
@@ -21,6 +22,7 @@ namespace BOOSEAppFinal
             base.Set(program, paramList);
 
             string text = (paramList ?? "").Trim();
+            Debug.WriteLine($"[MyReal.Set] text='{text}'");
 
             if (!text.Contains("="))
             {
@@ -37,6 +39,8 @@ namespace BOOSEAppFinal
             name = parts[0].Trim();
             expr = parts[1].Trim();
             hasValue = true;
+
+            Debug.WriteLine($"[MyReal.Set] name='{name}', expr='{expr}'");
         }
 
         /// <summary>
@@ -44,9 +48,11 @@ namespace BOOSEAppFinal
         /// </summary>
         public override void Execute()
         {
+            Debug.WriteLine($"[MyReal.Execute] name='{name}', hasValue={hasValue}, expr='{expr}'");
             if (hasValue)
             {
                 double value = MyExpressions.Evaluate(expr);
+                Debug.WriteLine($"[MyReal.Execute] evaluated value={value}");
                 MyVariables.Set(name, value);
             }
             else

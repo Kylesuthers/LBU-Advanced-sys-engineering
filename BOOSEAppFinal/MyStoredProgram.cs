@@ -46,6 +46,7 @@ namespace BOOSEAppFinal
             PC = 0;
             ClearVariables();
             ClearOutput();
+            ArrayStore.Instance.Clear();
         }
 
         /// <summary>

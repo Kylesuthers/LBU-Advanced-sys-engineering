@@ -1,9 +1,10 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Provides a static collection of named double variables and methods to manage them.
+    /// Provides a static collection of named variables and methods to manage them.
     /// </summary>
     public static class MyVariables
     {
@@ -20,6 +21,7 @@ namespace BOOSEAppFinal
         public static void Set(string name, double value)
         {
             name = name.Trim().ToLower();
+            Debug.WriteLine($"[MyVariables.Set] name='{name}', value={value}");
             All[name] = value;
         }
 
@@ -31,6 +33,7 @@ namespace BOOSEAppFinal
         public static bool Exists(string name)
         {
             name = name.Trim().ToLower();
+            Debug.WriteLine($"[MyVariables.Exists] name='{name}' => {All.ContainsKey(name)}");
             return All.ContainsKey(name);
         }
 
@@ -42,6 +45,7 @@ namespace BOOSEAppFinal
         public static double Get(string name)
         {
             name = name.Trim().ToLower();
+            Debug.WriteLine($"[MyVariables.Get] name='{name}', value={All[name]}");
             return All[name];
         }
 

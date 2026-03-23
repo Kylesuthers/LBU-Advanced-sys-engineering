@@ -13,35 +13,22 @@ namespace BOOSEAppFinal
         private readonly AppCommandFactory _factory;
         private readonly MyStoredProgram _program;
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="MyParser"/> class.
-        /// </summary>
-        /// <param name="factory">The command factory to use for creating commands.</param>
-        /// <param name="program">The program storage to load commands into.</param>
         public MyParser(AppCommandFactory factory, MyStoredProgram program)
         {
             _factory = factory;
             _program = program;
         }
 
-
-        /// <summary>
-        /// Parses the provided program text, line by line, creating and compiling command objects,
-        /// and storing them in the associated <see cref="MyStoredProgram"/>.
-        /// </summary>
-        /// <param name="programText">The program text to parse and load into the program.</param>
         public void ParseProgram(string programText)
         {
             if (programText == null) programText = string.Empty;
 
-            // remove BOM if present at start of text
             programText = programText.TrimStart('\uFEFF');
 
             string[] lines = programText
                 .Replace("\r", "")
                 .Split('\n', StringSplitOptions.None);
 
-            // use for loop so we can skip ahead (needed for blocks like "for ... end for")
             for (int i = 0; i < lines.Length; i++)
             {
                 string raw = lines[i];
@@ -50,14 +37,13 @@ namespace BOOSEAppFinal
                 if (string.IsNullOrWhiteSpace(line))
                     continue;
 
-                // remove stray BOM characters inside lines
                 if (line.Length > 0 && line[0] == '\uFEFF')
                     line = line.Substring(1).TrimStart();
 
                 if (line.StartsWith("*"))
                     continue;
 
-                // Handle FOR block (collect lines until "end for")
+                // Handle FOR block
                 if (line.StartsWith("for", StringComparison.OrdinalIgnoreCase))
                 {
                     var loop = new MyFor();
@@ -95,6 +81,7 @@ namespace BOOSEAppFinal
 
         private void ParseAndAddCommand(string line)
         {
+            // Assignment?
             if (IsAssignment(line))
             {
                 var assign = new MyAssign();
@@ -105,21 +92,59 @@ namespace BOOSEAppFinal
             }
 
             string[] tokens = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            string commandWord = tokens[0];
+            string first = tokens[0].ToLower();
 
-            string paramText = line.Length > commandWord.Length
-                ? line.Substring(commandWord.Length).Trim()
+            // -----------------------------
+            // HANDLE MULTI-WORD END COMMANDS
+            // -----------------------------
+            if (first == "end" && tokens.Length > 1)
+            {
+                string second = tokens[1].ToLower();
+
+                if (second == "if")
+                {
+                    ICommand cmd = _factory.MakeCommand("end if");
+                    cmd.Set(_program, "");
+                    cmd.Compile();
+                    _program.Add(cmd);
+                    return;
+                }
+
+                if (second == "while")
+                {
+                    ICommand cmd = _factory.MakeCommand("end while");
+                    cmd.Set(_program, "");
+                    cmd.Compile();
+                    _program.Add(cmd);
+                    return;
+                }
+
+                if (second == "for")
+                {
+                    // FOR handled earlier, but safe fallback
+                    ICommand cmd = _factory.MakeCommand("end for");
+                    cmd.Set(_program, "");
+                    cmd.Compile();
+                    _program.Add(cmd);
+                    return;
+                }
+            }
+
+            // -----------------------------
+            // NORMAL SINGLE-WORD COMMANDS
+            // -----------------------------
+            string paramText = line.Length > first.Length
+                ? line.Substring(first.Length).Trim()
                 : string.Empty;
 
-            ICommand cmd = _factory.MakeCommand(commandWord);
+            ICommand normal = _factory.MakeCommand(first);
 
-            if (cmd == null)
-                throw new Exception($"Unknown command: {commandWord}");
+            if (normal == null)
+                throw new Exception($"Unknown command: {first}");
 
-            cmd.Set(_program, paramText);
-            cmd.Compile();
-
-            _program.Add(cmd);
+            normal.Set(_program, paramText);
+            normal.Compile();
+            _program.Add(normal);
         }
 
         private bool IsAssignment(string line)
@@ -129,32 +154,17 @@ namespace BOOSEAppFinal
 
             line = line.Trim().ToLower();
 
-            if (line.StartsWith("int "))
-                return false;
-
-            if (line.StartsWith("real "))
-                return false;
-
-            if (line.StartsWith("boolean "))
-                return false;
-
-            if (line.StartsWith("array "))
-                return false;
-
-            if (line.StartsWith("if "))
-                return false;
-
-            if (line.StartsWith("while "))
-                return false;
-
-            if (line.StartsWith("for "))
-                return false;
-
-            if (line.StartsWith("method "))
-                return false;
-
-            if (line.StartsWith("call "))
-                return false;
+            if (line.StartsWith("int ")) return false;
+            if (line.StartsWith("real ")) return false;
+            if (line.StartsWith("boolean ")) return false;
+            if (line.StartsWith("array ")) return false;
+            if (line.StartsWith("if ")) return false;
+            if (line.StartsWith("while ")) return false;
+            if (line.StartsWith("for ")) return false;
+            if (line.StartsWith("method ")) return false;
+            if (line.StartsWith("call ")) return false;
+            if (line.StartsWith("peek ")) return false;
+            if (line.StartsWith("poke ")) return false;
 
             return line.Contains("=");
         }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Data;
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -32,16 +33,21 @@ namespace BOOSEAppFinal
             if (string.IsNullOrWhiteSpace(expr))
                 throw new Exception("Empty expression.");
 
+            Debug.WriteLine($"[MyExpressions.Evaluate] input='{expr}'");
             expr = Clean(expr);
+            Debug.WriteLine($"[MyExpressions.Evaluate] cleaned='{expr}'");
             expr = ReplaceVariables(expr, program);
+            Debug.WriteLine($"[MyExpressions.Evaluate] after variable replace='{expr}'");
 
             try
             {
                 var result = new DataTable().Compute(expr, "");
+                Debug.WriteLine($"[MyExpressions.Evaluate] result='{result}'");
                 return Convert.ToDouble(result, CultureInfo.InvariantCulture);
             }
             catch
             {
+                Debug.WriteLine($"[MyExpressions.Evaluate] FAILED for '{expr}'");
                 throw new Exception($"Invalid expression, can't evaluate {expr}");
             }
         }

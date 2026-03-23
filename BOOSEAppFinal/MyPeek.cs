@@ -1,4 +1,5 @@
 ﻿using BOOSE;
+using System.Diagnostics;
 
 namespace BOOSEAppFinal
 {
@@ -22,12 +23,16 @@ namespace BOOSEAppFinal
         {
             base.Set(program, paramList);
 
+            Debug.WriteLine($"[MyPeek.Set] paramList='{paramList}'");
+
             var p = (paramList ?? "").Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
             if (p.Length != 4 || p[1] != "=") throw new CommandException("Usage: peek varName = arrayName index");
 
             targetVar = p[0];
-            arrayName = p[2];
+            arrayName = NormalizeArrayName(p[2]);
             indexToken = p[3];
+
+            Debug.WriteLine($"[MyPeek.Set] targetVar='{targetVar}', arrayName='{arrayName}', indexToken='{indexToken}'");
         }
 
         /// <summary>
@@ -39,20 +44,17 @@ namespace BOOSEAppFinal
             int index = GetInt(indexToken);
             var array = ArrayStore.Instance.Get(arrayName);
 
+            Debug.WriteLine($"[MyPeek.Execute] targetVar='{targetVar}', arrayName='{arrayName}', index={index}, IsReal={array.IsReal}");
+
             // Read numeric value (double) from array (works for int and real arrays)
             double value = array.GetDouble(index);
 
+            Debug.WriteLine($"[MyPeek.Execute] read value={value}");
+
             // If a stored-program variable already exists, update it there.
-            // If it does not exist, write into the global MyVariables table only
-            // so a later declaration (int/real) won't fail with "already exists".
-            if (Program.VariableExists(targetVar))
-            {
-                Program.UpdateVariable(targetVar, value);
-            }
-            else
-            {
-                MyVariables.Set(targetVar, value);
-            }
+            // Store the value in the global variable table so commands such as
+            // `circle x` and `write y` can read it without hitting BOOSE type checks.
+            MyVariables.Set(targetVar, value);
         }
 
         private int GetInt(string token)
@@ -60,6 +62,13 @@ namespace BOOSEAppFinal
             if (int.TryParse(token, out var n)) return n;
             if (!Program.VariableExists(token)) throw new StoredProgramException($"Variable '{token}' does not exist.");
             return System.Convert.ToInt32(Program.GetVariable(token).Value);
+        }
+
+        private static string NormalizeArrayName(string name)
+        {
+            return name.Equals("log", System.StringComparison.OrdinalIgnoreCase)
+                ? "logs"
+                : name;
         }
 
         /// <summary>
