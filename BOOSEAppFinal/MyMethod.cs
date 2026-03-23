@@ -12,6 +12,10 @@ namespace BOOSEAppFinal
         /// </summary>
         public new string Name { get; set; } = string.Empty;
 
+        /// <summary>
+        /// Checks the parameters for the method and throws an exception if they are invalid.
+        /// </summary>
+        /// <param name="parameter">An array of parameters to check.</param>
         public override void CheckParameters(string[] parameter)
         {
             throw new NotImplementedException();

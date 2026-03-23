@@ -2,12 +2,20 @@
 
 namespace BOOSEAppFinal
 {
-    public class MyReal : Command
+    /// <summary>
+    /// Represents a command to declare or assign a real (double) variable in the BOOSE application.
+    /// </summary>
+        public class MyReal : Command
     {
         private string name = "";
         private string expr = "";
         private bool hasValue = false;
 
+        /// <summary>
+        /// Sets the parameters for the real variable command.
+        /// </summary>
+        /// <param name="program">The stored program context.</param>
+        /// <param name="paramList">The parameter list string.</param>
         public override void Set(StoredProgram program, string paramList)
         {
             base.Set(program, paramList);
@@ -31,6 +39,9 @@ namespace BOOSEAppFinal
             hasValue = true;
         }
 
+        /// <summary>
+        /// Executes the real variable command, assigning a value if provided.
+        /// </summary>
         public override void Execute()
         {
             if (hasValue)
@@ -42,10 +53,13 @@ namespace BOOSEAppFinal
             {
                 MyVariables.Set(name, 0.0);
             }
-            System.Windows.Forms.MessageBox.Show($"real set: {name} = {MyVariables.Get(name)}");  //remove when needed
 
         }
 
+        /// <summary>
+        /// Checks the parameters for the real variable command.
+        /// </summary>
+        /// <param name="parameter">The parameters to check.</param>
         public override void CheckParameters(string[] parameter)
         {
 

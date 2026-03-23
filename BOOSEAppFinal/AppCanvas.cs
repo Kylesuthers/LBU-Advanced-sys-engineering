@@ -8,6 +8,12 @@ namespace BOOSEAppFinal
     /// </summary>
     public class AppCanvas : ICanvas
     {
+        /// <summary>
+        /// Gets the current active <see cref="AppCanvas"/> instance, or null if none is set.
+        /// </summary>
+        /// <summary>
+        /// Gets the current active <see cref="AppCanvas"/> instance, or null if none is set.
+        /// </summary>
         public static AppCanvas? Current { get; private set; }
 
         private Bitmap bitmap = null!;

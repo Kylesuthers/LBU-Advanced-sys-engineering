@@ -2,13 +2,19 @@
 
 namespace BOOSEAppFinal
 {
+    /// <summary>
+    /// Represents the end of a while loop in the BOOSE program.
+    /// Handles control flow for exiting or repeating a loop based on the condition.
+    /// </summary>
     public class MyEnd : Command
     {
+        /// <inheritdoc />
         public override void Set(StoredProgram program, string paramList)
         {
             base.Set(program, paramList);
         }
 
+        /// <inheritdoc />
         public override void Execute()
         {
             if (Program is not MyStoredProgram p)
@@ -51,6 +57,7 @@ namespace BOOSEAppFinal
             }
         }
 
+        /// <inheritdoc />
         public override void CheckParameters(string[] parameter)
         {
         }

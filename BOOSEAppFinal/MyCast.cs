@@ -15,18 +15,32 @@ namespace BOOSEAppFinal
     {
         private string paramList = "";
 
+        /// <summary>
+        /// Sets the program and parameter list for the MyCast command.
+        /// </summary>
+        /// <param name="program">The <see cref="StoredProgram"/> instance to associate with this command.</param>
+        /// <param name="paramList">The parameter list as a string.</param>
         public override void Set(StoredProgram program, string paramList)
         {
             base.Set(program, paramList);
             this.paramList = (paramList ?? "").Trim();
         }
 
+
+        /// <summary>
+        /// Executes the MyCast command.
+        /// Currently, this method does not perform any runtime behavior.
+        /// </summary>
         public override void Execute()
         {
-            // No runtime behaviour yet; useful to keep compile-time references valid.
-            System.Diagnostics.Debug.WriteLine($"MyCast.Execute() invoked with: {paramList}");
+
         }
 
+        /// <summary>
+        /// Checks the parameters for the MyCast command.
+        /// Currently, no parameter validation is implemented.
+        /// </summary>
+        /// <param name="parameter">The parameters to check.</param>
         public override void CheckParameters(string[] parameter)
         {
             // No checks yet.
