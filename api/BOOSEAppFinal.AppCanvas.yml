@@ -8,6 +8,7 @@ items:
   - BOOSEAppFinal.AppCanvas.#ctor(System.Int32,System.Int32)
   - BOOSEAppFinal.AppCanvas.Circle(System.Int32,System.Boolean)
   - BOOSEAppFinal.AppCanvas.Clear
+  - BOOSEAppFinal.AppCanvas.Current
   - BOOSEAppFinal.AppCanvas.DrawTo(System.Int32,System.Int32)
   - BOOSEAppFinal.AppCanvas.Height
   - BOOSEAppFinal.AppCanvas.Line(System.Int32,System.Int32,System.Int32,System.Int32)
@@ -59,6 +60,37 @@ items:
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
+- uid: BOOSEAppFinal.AppCanvas.Current
+  commentId: P:BOOSEAppFinal.AppCanvas.Current
+  id: Current
+  parent: BOOSEAppFinal.AppCanvas
+  langs:
+  - csharp
+  - vb
+  name: Current
+  nameWithType: AppCanvas.Current
+  fullName: BOOSEAppFinal.AppCanvas.Current
+  type: Property
+  source:
+    remote:
+      path: BOOSEAppFinal/AppCanvas.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Current
+    path: BOOSEAppFinal/AppCanvas.cs
+    startLine: 16
+  assemblies:
+  - BOOSEAppFinal
+  namespace: BOOSEAppFinal
+  summary: Gets the current active <xref href="BOOSEAppFinal.AppCanvas" data-throw-if-not-resolved="false"></xref> instance, or null if none is set.
+  example: []
+  syntax:
+    content: public static AppCanvas? Current { get; }
+    parameters: []
+    return:
+      type: BOOSEAppFinal.AppCanvas
+    content.vb: Public Shared Property Current As AppCanvas
+  overload: BOOSEAppFinal.AppCanvas.Current*
 - uid: BOOSEAppFinal.AppCanvas.Xpos
   commentId: P:BOOSEAppFinal.AppCanvas.Xpos
   id: Xpos
@@ -77,7 +109,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Xpos
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 16
+    startLine: 28
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -110,7 +142,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Ypos
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 21
+    startLine: 33
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -143,7 +175,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: PenColour
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 26
+    startLine: 38
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -176,7 +208,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Width
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 31
+    startLine: 43
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -207,7 +239,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Height
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 36
+    startLine: 48
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -238,7 +270,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: .ctor
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 43
+    startLine: 55
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -276,7 +308,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Set
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 53
+    startLine: 66
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -316,7 +348,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: SetColour
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 68
+    startLine: 92
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -359,7 +391,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: MoveTo
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 78
+    startLine: 116
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -399,7 +431,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: DrawTo
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 89
+    startLine: 127
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -439,7 +471,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Clear
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 102
+    startLine: 137
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -469,7 +501,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Reset
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 110
+    startLine: 145
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -499,7 +531,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Circle
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 124
+    startLine: 157
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -513,10 +545,8 @@ items:
     parameters:
     - id: radius
       type: System.Int32
-      description: The radius of the circle in pixels.
     - id: filled
       type: System.Boolean
-      description: Whether the circle should be filled (true) or just outlined (false).
     content.vb: Public Sub Circle(radius As Integer, filled As Boolean)
   overload: BOOSEAppFinal.AppCanvas.Circle*
   implements:
@@ -542,7 +572,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Rect
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 140
+    startLine: 171
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -556,13 +586,10 @@ items:
     parameters:
     - id: width
       type: System.Int32
-      description: The width of the rectangle in pixels.
     - id: height
       type: System.Int32
-      description: The height of the rectangle in pixels.
     - id: filled
       type: System.Boolean
-      description: Whether the rectangle should be filled (true) or just outlined (false).
     content.vb: Public Sub Rect(width As Integer, height As Integer, filled As Boolean)
   overload: BOOSEAppFinal.AppCanvas.Rect*
   implements:
@@ -588,26 +615,19 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Tri
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 156
+    startLine: 184
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: >-
-    Draws a triangle at the current cursor position with the specified width and height.
-
-    The triangle's base is drawn from the current position to (Xpos + width, Ypos),
-
-    and its apex is at (Xpos + width / 2, Ypos - height).
+  summary: Draws a triangle at the current cursor position with the specified width and height.
   example: []
   syntax:
     content: public void Tri(int width, int height)
     parameters:
     - id: width
       type: System.Int32
-      description: The width of the triangle's base in pixels.
     - id: height
       type: System.Int32
-      description: The height of the triangle in pixels.
     content.vb: Public Sub Tri(width As Integer, height As Integer)
   overload: BOOSEAppFinal.AppCanvas.Tri*
   implements:
@@ -633,7 +653,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: WriteText
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 170
+    startLine: 199
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -644,7 +664,6 @@ items:
     parameters:
     - id: text
       type: System.String
-      description: The text string to draw on the canvas.
     content.vb: Public Sub WriteText(text As String)
   overload: BOOSEAppFinal.AppCanvas.WriteText*
   implements:
@@ -670,7 +689,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: getBitmap
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 179
+    startLine: 207
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -680,7 +699,6 @@ items:
     content: public object getBitmap()
     return:
       type: System.Object
-      description: The <xref href="System.Drawing.Bitmap" data-throw-if-not-resolved="false"></xref> object containing the canvas drawing.
     content.vb: Public Function getBitmap() As Object
   overload: BOOSEAppFinal.AppCanvas.getBitmap*
   implements:
@@ -703,25 +721,22 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: SetPixel
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 190
+    startLine: 215
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
   summary: Sets the pixel at the given (x, y) coordinates.
   example: []
   syntax:
-    content: public void SetPixel(int v1, int v2, Color red)
+    content: public void SetPixel(int x, int y, Color colour)
     parameters:
-    - id: v1
+    - id: x
       type: System.Int32
-      description: The X coordinate of the pixel.
-    - id: v2
+    - id: y
       type: System.Int32
-      description: The Y coordinate of the pixel.
-    - id: red
+    - id: colour
       type: System.Drawing.Color
-      description: The color to set the pixel to.
-    content.vb: Public Sub SetPixel(v1 As Integer, v2 As Integer, red As Color)
+    content.vb: Public Sub SetPixel(x As Integer, y As Integer, colour As Color)
   overload: BOOSEAppFinal.AppCanvas.SetPixel*
   nameWithType.vb: AppCanvas.SetPixel(Integer, Integer, Color)
   fullName.vb: BOOSEAppFinal.AppCanvas.SetPixel(Integer, Integer, System.Drawing.Color)
@@ -744,10 +759,12 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Line
     path: BOOSEAppFinal/AppCanvas.cs
-    startLine: 195
+    startLine: 224
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: Draws a line from the point (v1, v2) to the point (v3, v4) using the current pen color and width.
+  example: []
   syntax:
     content: public void Line(int v1, int v2, int v3, int v4)
     parameters:
@@ -1021,6 +1038,19 @@ references:
   name: BOOSE
   nameWithType: BOOSE
   fullName: BOOSE
+- uid: BOOSEAppFinal.AppCanvas
+  commentId: T:BOOSEAppFinal.AppCanvas
+  parent: BOOSEAppFinal
+  href: BOOSEAppFinal.AppCanvas.html
+  name: AppCanvas
+  nameWithType: AppCanvas
+  fullName: BOOSEAppFinal.AppCanvas
+- uid: BOOSEAppFinal.AppCanvas.Current*
+  commentId: Overload:BOOSEAppFinal.AppCanvas.Current
+  href: BOOSEAppFinal.AppCanvas.html#BOOSEAppFinal_AppCanvas_Current
+  name: Current
+  nameWithType: AppCanvas.Current
+  fullName: BOOSEAppFinal.AppCanvas.Current
 - uid: BOOSEAppFinal.AppCanvas.Xpos*
   commentId: Overload:BOOSEAppFinal.AppCanvas.Xpos
   href: BOOSEAppFinal.AppCanvas.html#BOOSEAppFinal_AppCanvas_Xpos
@@ -1083,12 +1113,6 @@ references:
   name: Height
   nameWithType: AppCanvas.Height
   fullName: BOOSEAppFinal.AppCanvas.Height
-- uid: BOOSEAppFinal.AppCanvas
-  commentId: T:BOOSEAppFinal.AppCanvas
-  href: BOOSEAppFinal.AppCanvas.html
-  name: AppCanvas
-  nameWithType: AppCanvas
-  fullName: BOOSEAppFinal.AppCanvas
 - uid: BOOSEAppFinal.AppCanvas.#ctor*
   commentId: Overload:BOOSEAppFinal.AppCanvas.#ctor
   href: BOOSEAppFinal.AppCanvas.html#BOOSEAppFinal_AppCanvas__ctor_System_Int32_System_Int32_
@@ -1574,13 +1598,6 @@ references:
   nameWithType.vb: String
   fullName.vb: String
   name.vb: String
-- uid: System.Drawing.Bitmap
-  commentId: T:System.Drawing.Bitmap
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.drawing.bitmap
-  name: Bitmap
-  nameWithType: Bitmap
-  fullName: System.Drawing.Bitmap
 - uid: BOOSEAppFinal.AppCanvas.getBitmap*
   commentId: Overload:BOOSEAppFinal.AppCanvas.getBitmap
   href: BOOSEAppFinal.AppCanvas.html#BOOSEAppFinal_AppCanvas_getBitmap

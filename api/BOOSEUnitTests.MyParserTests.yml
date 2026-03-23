@@ -1,0 +1,826 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSEUnitTests.MyParserTests
+  commentId: T:BOOSEUnitTests.MyParserTests
+  id: MyParserTests
+  parent: BOOSEUnitTests
+  children:
+  - BOOSEUnitTests.MyParserTests.ParseProgram_ArrayLine_CreatesMyArrayCommand
+  - BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_CreatesMyAssignCommand
+  - BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_RunsAndStoresAssignedValue
+  - BOOSEUnitTests.MyParserTests.ParseProgram_ForBlock_CreatesMyForCommand
+  - BOOSEUnitTests.MyParserTests.ParseProgram_IgnoresBlankLinesAndComments
+  - BOOSEUnitTests.MyParserTests.ParseProgram_LeadingBom_IsIgnored
+  - BOOSEUnitTests.MyParserTests.ParseProgram_NullInput_AddsNoCommands
+  - BOOSEUnitTests.MyParserTests.ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException
+  - BOOSEUnitTests.MyParserTests.ParseProgram_PenLine_CreatesMyPenColourCommand
+  - BOOSEUnitTests.MyParserTests.ParseProgram_RealLine_CreatesMyRealCommand
+  langs:
+  - csharp
+  - vb
+  name: MyParserTests
+  nameWithType: MyParserTests
+  fullName: BOOSEUnitTests.MyParserTests
+  type: Class
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: MyParserTests
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+    startLine: 9
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Unit tests for the <xref href="BOOSEAppFinal.MyParser" data-throw-if-not-resolved="false"></xref> class.
+  example: []
+  syntax:
+    content: >-
+      [TestClass]
+
+      public class MyParserTests : TestBase
+    content.vb: >-
+      <TestClass>
+
+      Public Class MyParserTests Inherits TestBase
+  inheritance:
+  - System.Object
+  - BOOSEUnitTests.TestBase
+  inheritedMembers:
+  - BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  - BOOSEUnitTests.TestBase.ResetAfterEachTest
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_NullInput_AddsNoCommands
+  commentId: M:BOOSEUnitTests.MyParserTests.ParseProgram_NullInput_AddsNoCommands
+  id: ParseProgram_NullInput_AddsNoCommands
+  parent: BOOSEUnitTests.MyParserTests
+  langs:
+  - csharp
+  - vb
+  name: ParseProgram_NullInput_AddsNoCommands()
+  nameWithType: MyParserTests.ParseProgram_NullInput_AddsNoCommands()
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_NullInput_AddsNoCommands()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: ParseProgram_NullInput_AddsNoCommands
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+    startLine: 15
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that null input is treated as empty input and produces no commands.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void ParseProgram_NullInput_AddsNoCommands()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub ParseProgram_NullInput_AddsNoCommands()
+  overload: BOOSEUnitTests.MyParserTests.ParseProgram_NullInput_AddsNoCommands*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_IgnoresBlankLinesAndComments
+  commentId: M:BOOSEUnitTests.MyParserTests.ParseProgram_IgnoresBlankLinesAndComments
+  id: ParseProgram_IgnoresBlankLinesAndComments
+  parent: BOOSEUnitTests.MyParserTests
+  langs:
+  - csharp
+  - vb
+  name: ParseProgram_IgnoresBlankLinesAndComments()
+  nameWithType: MyParserTests.ParseProgram_IgnoresBlankLinesAndComments()
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_IgnoresBlankLinesAndComments()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: ParseProgram_IgnoresBlankLinesAndComments
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+    startLine: 31
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that blank lines and comment lines are ignored.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void ParseProgram_IgnoresBlankLinesAndComments()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub ParseProgram_IgnoresBlankLinesAndComments()
+  overload: BOOSEUnitTests.MyParserTests.ParseProgram_IgnoresBlankLinesAndComments*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_CreatesMyAssignCommand
+  commentId: M:BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_CreatesMyAssignCommand
+  id: ParseProgram_AssignmentLine_CreatesMyAssignCommand
+  parent: BOOSEUnitTests.MyParserTests
+  langs:
+  - csharp
+  - vb
+  name: ParseProgram_AssignmentLine_CreatesMyAssignCommand()
+  nameWithType: MyParserTests.ParseProgram_AssignmentLine_CreatesMyAssignCommand()
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_CreatesMyAssignCommand()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: ParseProgram_AssignmentLine_CreatesMyAssignCommand
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+    startLine: 48
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that assignment syntax produces a <xref href="BOOSEAppFinal.MyAssign" data-throw-if-not-resolved="false"></xref> command.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void ParseProgram_AssignmentLine_CreatesMyAssignCommand()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub ParseProgram_AssignmentLine_CreatesMyAssignCommand()
+  overload: BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_CreatesMyAssignCommand*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_LeadingBom_IsIgnored
+  commentId: M:BOOSEUnitTests.MyParserTests.ParseProgram_LeadingBom_IsIgnored
+  id: ParseProgram_LeadingBom_IsIgnored
+  parent: BOOSEUnitTests.MyParserTests
+  langs:
+  - csharp
+  - vb
+  name: ParseProgram_LeadingBom_IsIgnored()
+  nameWithType: MyParserTests.ParseProgram_LeadingBom_IsIgnored()
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_LeadingBom_IsIgnored()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: ParseProgram_LeadingBom_IsIgnored
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+    startLine: 65
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that a leading BOM character is ignored during parsing.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void ParseProgram_LeadingBom_IsIgnored()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub ParseProgram_LeadingBom_IsIgnored()
+  overload: BOOSEUnitTests.MyParserTests.ParseProgram_LeadingBom_IsIgnored*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_ForBlock_CreatesMyForCommand
+  commentId: M:BOOSEUnitTests.MyParserTests.ParseProgram_ForBlock_CreatesMyForCommand
+  id: ParseProgram_ForBlock_CreatesMyForCommand
+  parent: BOOSEUnitTests.MyParserTests
+  langs:
+  - csharp
+  - vb
+  name: ParseProgram_ForBlock_CreatesMyForCommand()
+  nameWithType: MyParserTests.ParseProgram_ForBlock_CreatesMyForCommand()
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_ForBlock_CreatesMyForCommand()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: ParseProgram_ForBlock_CreatesMyForCommand
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+    startLine: 82
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that a FOR block is parsed as a single <xref href="BOOSEAppFinal.MyFor" data-throw-if-not-resolved="false"></xref> command.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void ParseProgram_ForBlock_CreatesMyForCommand()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub ParseProgram_ForBlock_CreatesMyForCommand()
+  overload: BOOSEUnitTests.MyParserTests.ParseProgram_ForBlock_CreatesMyForCommand*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_RunsAndStoresAssignedValue
+  commentId: M:BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_RunsAndStoresAssignedValue
+  id: ParseProgram_AssignmentLine_RunsAndStoresAssignedValue
+  parent: BOOSEUnitTests.MyParserTests
+  langs:
+  - csharp
+  - vb
+  name: ParseProgram_AssignmentLine_RunsAndStoresAssignedValue()
+  nameWithType: MyParserTests.ParseProgram_AssignmentLine_RunsAndStoresAssignedValue()
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_RunsAndStoresAssignedValue()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: ParseProgram_AssignmentLine_RunsAndStoresAssignedValue
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+    startLine: 99
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that an assignment line is executed and stores the expected value.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void ParseProgram_AssignmentLine_RunsAndStoresAssignedValue()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub ParseProgram_AssignmentLine_RunsAndStoresAssignedValue()
+  overload: BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_RunsAndStoresAssignedValue*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_RealLine_CreatesMyRealCommand
+  commentId: M:BOOSEUnitTests.MyParserTests.ParseProgram_RealLine_CreatesMyRealCommand
+  id: ParseProgram_RealLine_CreatesMyRealCommand
+  parent: BOOSEUnitTests.MyParserTests
+  langs:
+  - csharp
+  - vb
+  name: ParseProgram_RealLine_CreatesMyRealCommand()
+  nameWithType: MyParserTests.ParseProgram_RealLine_CreatesMyRealCommand()
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_RealLine_CreatesMyRealCommand()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: ParseProgram_RealLine_CreatesMyRealCommand
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+    startLine: 119
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that REAL declaration syntax creates a <xref href="BOOSEAppFinal.MyReal" data-throw-if-not-resolved="false"></xref> command.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void ParseProgram_RealLine_CreatesMyRealCommand()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub ParseProgram_RealLine_CreatesMyRealCommand()
+  overload: BOOSEUnitTests.MyParserTests.ParseProgram_RealLine_CreatesMyRealCommand*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_ArrayLine_CreatesMyArrayCommand
+  commentId: M:BOOSEUnitTests.MyParserTests.ParseProgram_ArrayLine_CreatesMyArrayCommand
+  id: ParseProgram_ArrayLine_CreatesMyArrayCommand
+  parent: BOOSEUnitTests.MyParserTests
+  langs:
+  - csharp
+  - vb
+  name: ParseProgram_ArrayLine_CreatesMyArrayCommand()
+  nameWithType: MyParserTests.ParseProgram_ArrayLine_CreatesMyArrayCommand()
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_ArrayLine_CreatesMyArrayCommand()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: ParseProgram_ArrayLine_CreatesMyArrayCommand
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+    startLine: 136
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that ARRAY declaration syntax creates a <xref href="BOOSEAppFinal.MyArrayCommand" data-throw-if-not-resolved="false"></xref> command.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void ParseProgram_ArrayLine_CreatesMyArrayCommand()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub ParseProgram_ArrayLine_CreatesMyArrayCommand()
+  overload: BOOSEUnitTests.MyParserTests.ParseProgram_ArrayLine_CreatesMyArrayCommand*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_PenLine_CreatesMyPenColourCommand
+  commentId: M:BOOSEUnitTests.MyParserTests.ParseProgram_PenLine_CreatesMyPenColourCommand
+  id: ParseProgram_PenLine_CreatesMyPenColourCommand
+  parent: BOOSEUnitTests.MyParserTests
+  langs:
+  - csharp
+  - vb
+  name: ParseProgram_PenLine_CreatesMyPenColourCommand()
+  nameWithType: MyParserTests.ParseProgram_PenLine_CreatesMyPenColourCommand()
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_PenLine_CreatesMyPenColourCommand()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: ParseProgram_PenLine_CreatesMyPenColourCommand
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+    startLine: 153
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that PEN command syntax creates a <xref href="BOOSEAppFinal.MyPenColour" data-throw-if-not-resolved="false"></xref> command.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void ParseProgram_PenLine_CreatesMyPenColourCommand()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub ParseProgram_PenLine_CreatesMyPenColourCommand()
+  overload: BOOSEUnitTests.MyParserTests.ParseProgram_PenLine_CreatesMyPenColourCommand*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException
+  commentId: M:BOOSEUnitTests.MyParserTests.ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException
+  id: ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException
+  parent: BOOSEUnitTests.MyParserTests
+  langs:
+  - csharp
+  - vb
+  name: ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException()
+  nameWithType: MyParserTests.ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException()
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyParserTests.cs
+    startLine: 167
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException()
+  overload: BOOSEUnitTests.MyParserTests.ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+references:
+- uid: BOOSEAppFinal.MyParser
+  commentId: T:BOOSEAppFinal.MyParser
+  href: BOOSEAppFinal.MyParser.html
+  name: MyParser
+  nameWithType: MyParser
+  fullName: BOOSEAppFinal.MyParser
+- uid: BOOSEUnitTests
+  commentId: N:BOOSEUnitTests
+  href: BOOSEUnitTests.html
+  name: BOOSEUnitTests
+  nameWithType: BOOSEUnitTests
+  fullName: BOOSEUnitTests
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: BOOSEUnitTests.TestBase
+  commentId: T:BOOSEUnitTests.TestBase
+  parent: BOOSEUnitTests
+  href: BOOSEUnitTests.TestBase.html
+  name: TestBase
+  nameWithType: TestBase
+  fullName: BOOSEUnitTests.TestBase
+- uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  name: ResetBeforeEachTest()
+  nameWithType: TestBase.ResetBeforeEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetBeforeEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+- uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetAfterEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  name: ResetAfterEachTest()
+  nameWithType: TestBase.ResetAfterEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetAfterEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_NullInput_AddsNoCommands*
+  commentId: Overload:BOOSEUnitTests.MyParserTests.ParseProgram_NullInput_AddsNoCommands
+  href: BOOSEUnitTests.MyParserTests.html#BOOSEUnitTests_MyParserTests_ParseProgram_NullInput_AddsNoCommands
+  name: ParseProgram_NullInput_AddsNoCommands
+  nameWithType: MyParserTests.ParseProgram_NullInput_AddsNoCommands
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_NullInput_AddsNoCommands
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_IgnoresBlankLinesAndComments*
+  commentId: Overload:BOOSEUnitTests.MyParserTests.ParseProgram_IgnoresBlankLinesAndComments
+  href: BOOSEUnitTests.MyParserTests.html#BOOSEUnitTests_MyParserTests_ParseProgram_IgnoresBlankLinesAndComments
+  name: ParseProgram_IgnoresBlankLinesAndComments
+  nameWithType: MyParserTests.ParseProgram_IgnoresBlankLinesAndComments
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_IgnoresBlankLinesAndComments
+- uid: BOOSEAppFinal.MyAssign
+  commentId: T:BOOSEAppFinal.MyAssign
+  href: BOOSEAppFinal.MyAssign.html
+  name: MyAssign
+  nameWithType: MyAssign
+  fullName: BOOSEAppFinal.MyAssign
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_CreatesMyAssignCommand*
+  commentId: Overload:BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_CreatesMyAssignCommand
+  href: BOOSEUnitTests.MyParserTests.html#BOOSEUnitTests_MyParserTests_ParseProgram_AssignmentLine_CreatesMyAssignCommand
+  name: ParseProgram_AssignmentLine_CreatesMyAssignCommand
+  nameWithType: MyParserTests.ParseProgram_AssignmentLine_CreatesMyAssignCommand
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_CreatesMyAssignCommand
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_LeadingBom_IsIgnored*
+  commentId: Overload:BOOSEUnitTests.MyParserTests.ParseProgram_LeadingBom_IsIgnored
+  href: BOOSEUnitTests.MyParserTests.html#BOOSEUnitTests_MyParserTests_ParseProgram_LeadingBom_IsIgnored
+  name: ParseProgram_LeadingBom_IsIgnored
+  nameWithType: MyParserTests.ParseProgram_LeadingBom_IsIgnored
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_LeadingBom_IsIgnored
+- uid: BOOSEAppFinal.MyFor
+  commentId: T:BOOSEAppFinal.MyFor
+  href: BOOSEAppFinal.MyFor.html
+  name: MyFor
+  nameWithType: MyFor
+  fullName: BOOSEAppFinal.MyFor
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_ForBlock_CreatesMyForCommand*
+  commentId: Overload:BOOSEUnitTests.MyParserTests.ParseProgram_ForBlock_CreatesMyForCommand
+  href: BOOSEUnitTests.MyParserTests.html#BOOSEUnitTests_MyParserTests_ParseProgram_ForBlock_CreatesMyForCommand
+  name: ParseProgram_ForBlock_CreatesMyForCommand
+  nameWithType: MyParserTests.ParseProgram_ForBlock_CreatesMyForCommand
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_ForBlock_CreatesMyForCommand
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_RunsAndStoresAssignedValue*
+  commentId: Overload:BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_RunsAndStoresAssignedValue
+  href: BOOSEUnitTests.MyParserTests.html#BOOSEUnitTests_MyParserTests_ParseProgram_AssignmentLine_RunsAndStoresAssignedValue
+  name: ParseProgram_AssignmentLine_RunsAndStoresAssignedValue
+  nameWithType: MyParserTests.ParseProgram_AssignmentLine_RunsAndStoresAssignedValue
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_AssignmentLine_RunsAndStoresAssignedValue
+- uid: BOOSEAppFinal.MyReal
+  commentId: T:BOOSEAppFinal.MyReal
+  href: BOOSEAppFinal.MyReal.html
+  name: MyReal
+  nameWithType: MyReal
+  fullName: BOOSEAppFinal.MyReal
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_RealLine_CreatesMyRealCommand*
+  commentId: Overload:BOOSEUnitTests.MyParserTests.ParseProgram_RealLine_CreatesMyRealCommand
+  href: BOOSEUnitTests.MyParserTests.html#BOOSEUnitTests_MyParserTests_ParseProgram_RealLine_CreatesMyRealCommand
+  name: ParseProgram_RealLine_CreatesMyRealCommand
+  nameWithType: MyParserTests.ParseProgram_RealLine_CreatesMyRealCommand
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_RealLine_CreatesMyRealCommand
+- uid: BOOSEAppFinal.MyArrayCommand
+  commentId: T:BOOSEAppFinal.MyArrayCommand
+  href: BOOSEAppFinal.MyArrayCommand.html
+  name: MyArrayCommand
+  nameWithType: MyArrayCommand
+  fullName: BOOSEAppFinal.MyArrayCommand
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_ArrayLine_CreatesMyArrayCommand*
+  commentId: Overload:BOOSEUnitTests.MyParserTests.ParseProgram_ArrayLine_CreatesMyArrayCommand
+  href: BOOSEUnitTests.MyParserTests.html#BOOSEUnitTests_MyParserTests_ParseProgram_ArrayLine_CreatesMyArrayCommand
+  name: ParseProgram_ArrayLine_CreatesMyArrayCommand
+  nameWithType: MyParserTests.ParseProgram_ArrayLine_CreatesMyArrayCommand
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_ArrayLine_CreatesMyArrayCommand
+- uid: BOOSEAppFinal.MyPenColour
+  commentId: T:BOOSEAppFinal.MyPenColour
+  href: BOOSEAppFinal.MyPenColour.html
+  name: MyPenColour
+  nameWithType: MyPenColour
+  fullName: BOOSEAppFinal.MyPenColour
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_PenLine_CreatesMyPenColourCommand*
+  commentId: Overload:BOOSEUnitTests.MyParserTests.ParseProgram_PenLine_CreatesMyPenColourCommand
+  href: BOOSEUnitTests.MyParserTests.html#BOOSEUnitTests_MyParserTests_ParseProgram_PenLine_CreatesMyPenColourCommand
+  name: ParseProgram_PenLine_CreatesMyPenColourCommand
+  nameWithType: MyParserTests.ParseProgram_PenLine_CreatesMyPenColourCommand
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_PenLine_CreatesMyPenColourCommand
+- uid: BOOSEUnitTests.MyParserTests.ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException*
+  commentId: Overload:BOOSEUnitTests.MyParserTests.ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException
+  href: BOOSEUnitTests.MyParserTests.html#BOOSEUnitTests_MyParserTests_ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException
+  name: ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException
+  nameWithType: MyParserTests.ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException
+  fullName: BOOSEUnitTests.MyParserTests.ParseProgram_PenLineWithInvalidParameterCount_ThrowsCommandException

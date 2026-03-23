@@ -25,6 +25,8 @@ items:
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: Main window for running BOOSE programs.
+  example: []
   syntax:
     content: 'public class BooseRunner : Form, IDropTarget, ISynchronizeInvoke, IWin32Window, IBindableComponent, IComponent, IDisposable, IContainerControl'
     content.vb: Public Class BooseRunner Inherits Form Implements IDropTarget, ISynchronizeInvoke, IWin32Window, IBindableComponent, IComponent, IDisposable, IContainerControl
@@ -578,11 +580,11 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: .ctor
     path: BOOSEAppFinal/BooseRunner.cs
-    startLine: 18
+    startLine: 21
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: Initializes a new instance of the <xref href="BOOSEAppFinal.BooseRunner" data-throw-if-not-resolved="false"></xref> class.
+  summary: Constructor creates ALL BOOSE objects.
   example: []
   syntax:
     content: public BooseRunner()
@@ -11460,12 +11462,6 @@ references:
   - name: T
   - name: )
   - name: )
-- uid: BOOSEAppFinal.BooseRunner
-  commentId: T:BOOSEAppFinal.BooseRunner
-  href: BOOSEAppFinal.BooseRunner.html
-  name: BooseRunner
-  nameWithType: BooseRunner
-  fullName: BOOSEAppFinal.BooseRunner
 - uid: BOOSEAppFinal.BooseRunner.#ctor*
   commentId: Overload:BOOSEAppFinal.BooseRunner.#ctor
   href: BOOSEAppFinal.BooseRunner.html#BOOSEAppFinal_BooseRunner__ctor

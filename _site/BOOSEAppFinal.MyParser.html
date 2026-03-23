@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class MyParser | BOOSE API Documentation ">
       
-      <meta name="description" content="Provides parsing functionality for BOOSE programs, allowing commands to be parsed and added to a stored program without enforcing BOOSE-specific limits.">
+      <meta name="description" content="Custom parser. Reads program text line-by-line, creates command objects via AppCommandFactory, compiles them, and stores them in MyStoredProgram.">
       <link rel="icon" href="favicon.ico">
       <link rel="stylesheet" href="public/docfx.min.css">
       <link rel="stylesheet" href="public/main.css">
@@ -75,7 +75,7 @@
 
 
   <h1 id="BOOSEAppFinal_MyParser" data-uid="BOOSEAppFinal.MyParser" class="text-break">
-Class MyParser  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyParser.cs/#L9"><i class="bi bi-code-slash"></i></a>
+Class MyParser  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyParser.cs/#L11"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -83,13 +83,14 @@ Class MyParser  <a class="header-action link-secondary" title="View source" href
   <dl><dt>Assembly</dt><dd>BOOSEAppFinal.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Provides parsing functionality for BOOSE programs, allowing commands to be parsed
-and added to a stored program without enforcing BOOSE-specific limits.</p>
+  <div class="markdown summary"><p>Custom parser.
+Reads program text line-by-line, creates command objects via AppCommandFactory,
+compiles them, and stores them in MyStoredProgram.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class MyParser : Parser, IParser</code></pre>
+    <pre><code class="lang-csharp hljs">public class MyParser</code></pre>
   </div>
 
 
@@ -99,25 +100,15 @@ and added to a stored program without enforcing BOOSE-specific limits.</p>
     <dt>Inheritance</dt>
     <dd>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-      <div><span class="xref">Parser</span></div>
       <div><span class="xref">MyParser</span></div>
     </dd>
   </dl>
 
-  <dl class="typelist implements">
-    <dt>Implements</dt>
-    <dd>
-      <div><span class="xref">IParser</span></div>
-    </dd>
-  </dl>
 
 
   <dl class="typelist inheritedMembers">
     <dt>Inherited Members</dt>
     <dd>
-    <div>
-      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Parser.ParseCommand(string)</a>
-    </div>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
     </div>
@@ -152,27 +143,26 @@ and added to a stored program without enforcing BOOSE-specific limits.</p>
 
   <a id="BOOSEAppFinal_MyParser__ctor_" data-uid="BOOSEAppFinal.MyParser.#ctor*"></a>
 
-  <h3 id="BOOSEAppFinal_MyParser__ctor_BOOSE_CommandFactory_BOOSE_StoredProgram_" data-uid="BOOSEAppFinal.MyParser.#ctor(BOOSE.CommandFactory,BOOSE.StoredProgram)">
-  MyParser(CommandFactory, StoredProgram)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyParser.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  <h3 id="BOOSEAppFinal_MyParser__ctor_BOOSEAppFinal_AppCommandFactory_BOOSEAppFinal_MyStoredProgram_" data-uid="BOOSEAppFinal.MyParser.#ctor(BOOSEAppFinal.AppCommandFactory,BOOSEAppFinal.MyStoredProgram)">
+  MyParser(AppCommandFactory, MyStoredProgram)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyParser.cs/#L21"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Initialises a new instance of the <a class="xref" href="BOOSEAppFinal.MyParser.html">MyParser</a> class,
-linking it to the chosen command factory and stored program.</p>
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="BOOSEAppFinal.MyParser.html">MyParser</a> class.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public MyParser(CommandFactory factory, StoredProgram program)</code></pre>
+    <pre><code class="lang-csharp hljs">public MyParser(AppCommandFactory factory, MyStoredProgram program)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>factory</code> <span class="xref">CommandFactory</span></dt>
-    <dd><p>The factory responsible for creating command objects.</p>
+    <dt><code>factory</code> <a class="xref" href="BOOSEAppFinal.AppCommandFactory.html">AppCommandFactory</a></dt>
+    <dd><p>The command factory to use for creating commands.</p>
 </dd>
-    <dt><code>program</code> <span class="xref">StoredProgram</span></dt>
-    <dd><p>The stored program where each parsed command is added.</p>
+    <dt><code>program</code> <a class="xref" href="BOOSEAppFinal.MyStoredProgram.html">MyStoredProgram</a></dt>
+    <dd><p>The program storage to load commands into.</p>
 </dd>
   </dl>
 
@@ -195,22 +185,23 @@ linking it to the chosen command factory and stored program.</p>
 
   <h3 id="BOOSEAppFinal_MyParser_ParseProgram_System_String_" data-uid="BOOSEAppFinal.MyParser.ParseProgram(System.String)">
   ParseProgram(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyParser.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyParser.cs/#L33"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Parses a BOOSE program without applying the BOOSE
-limits on things like line count and variable usage (eg. number of used integers).</p>
+  <div class="markdown level1 summary"><p>Parses the provided program text, line by line, creating and compiling command objects,
+and storing them in the associated <a class="xref" href="BOOSEAppFinal.MyStoredProgram.html">MyStoredProgram</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override void ParseProgram(string program)</code></pre>
+    <pre><code class="lang-csharp hljs">public void ParseProgram(string programText)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>program</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dt><code>programText</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The program text to parse and load into the program.</p>
+</dd>
   </dl>
 
 
@@ -228,7 +219,7 @@ limits on things like line count and variable usage (eg. number of used integers
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyParser.cs/#L9" class="edit-link">Edit this page</a>
+          <a href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyParser.cs/#L11" class="edit-link">Edit this page</a>
         </div>
 
 

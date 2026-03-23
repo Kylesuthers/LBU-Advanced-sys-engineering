@@ -89,7 +89,7 @@ Class MyCircleTests  <a class="header-action link-secondary" title="View source"
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[TestClass]
-public class MyCircleTests</code></pre>
+public class MyCircleTests : TestBase</code></pre>
   </div>
 
 
@@ -99,6 +99,7 @@ public class MyCircleTests</code></pre>
     <dt>Inheritance</dt>
     <dd>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="BOOSEUnitTests.TestBase.html">TestBase</a></div>
       <div><span class="xref">MyCircleTests</span></div>
     </dd>
   </dl>
@@ -108,6 +109,12 @@ public class MyCircleTests</code></pre>
   <dl class="typelist inheritedMembers">
     <dt>Inherited Members</dt>
     <dd>
+    <div>
+      <a class="xref" href="BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest">TestBase.ResetBeforeEachTest()</a>
+    </div>
+    <div>
+      <a class="xref" href="BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest">TestBase.ResetAfterEachTest()</a>
+    </div>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
     </div>
@@ -195,7 +202,7 @@ public void Circle_Command_WithDoubleRadius()</code></pre>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
-    <dt><span class="xref">StoredProgramException</span></dt>
+    <dt><span class="xref">CanvasException</span></dt>
     <dd><p>Thrown when a double parameter is supplied.</p>
 </dd>
   </dl>
@@ -263,7 +270,7 @@ public void Circle_Command_WithNegativeRadius()</code></pre>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
-    <dt><span class="xref">StoredProgramException</span></dt>
+    <dt><span class="xref">CanvasException</span></dt>
     <dd><p>Thrown when the radius is below zero.</p>
 </dd>
   </dl>
@@ -297,7 +304,7 @@ public void Circle_Command_WithZeroRadius()</code></pre>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
-    <dt><span class="xref">StoredProgramException</span></dt>
+    <dt><span class="xref">CanvasException</span></dt>
     <dd><p>Thrown when the radius value is not valid during execution.</p>
 </dd>
   </dl>

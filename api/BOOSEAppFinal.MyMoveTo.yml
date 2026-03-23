@@ -5,7 +5,6 @@ items:
   id: MyMoveTo
   parent: BOOSEAppFinal
   children:
-  - BOOSEAppFinal.MyMoveTo.#ctor
   - BOOSEAppFinal.MyMoveTo.Execute
   langs:
   - csharp
@@ -21,14 +20,14 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: MyMoveTo
     path: BOOSEAppFinal/MyMoveTo.cs
-    startLine: 10
+    startLine: 9
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
   summary: >-
-    Represents the MoveTo command, which simply moves the canvas cursor
+    MoveTo: moves the canvas cursor to (x,y) without drawing.
 
-    to a chosen X and Y position without drawing anything.
+    Whole numbers only. Coordinates must be within the canvas bitmap bounds.
   example: []
   syntax:
     content: 'public class MyMoveTo : CommandTwoParameters, ICommand'
@@ -71,40 +70,6 @@ items:
   - System.Object.GetType
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
-- uid: BOOSEAppFinal.MyMoveTo.#ctor
-  commentId: M:BOOSEAppFinal.MyMoveTo.#ctor
-  id: '#ctor'
-  parent: BOOSEAppFinal.MyMoveTo
-  langs:
-  - csharp
-  - vb
-  name: MyMoveTo()
-  nameWithType: MyMoveTo.MyMoveTo()
-  fullName: BOOSEAppFinal.MyMoveTo.MyMoveTo()
-  type: Constructor
-  source:
-    remote:
-      path: BOOSEAppFinal/MyMoveTo.cs
-      branch: main
-      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
-    id: .ctor
-    path: BOOSEAppFinal/MyMoveTo.cs
-    startLine: 18
-  assemblies:
-  - BOOSEAppFinal
-  namespace: BOOSEAppFinal
-  summary: >-
-    Initialises a new instance of the <xref href="BOOSEAppFinal.MyMoveTo" data-throw-if-not-resolved="false"></xref> class.
-
-    This constructor is required so the command factory can create the command.
-  example: []
-  syntax:
-    content: public MyMoveTo()
-    content.vb: Public Sub New()
-  overload: BOOSEAppFinal.MyMoveTo.#ctor*
-  nameWithType.vb: MyMoveTo.New()
-  fullName.vb: BOOSEAppFinal.MyMoveTo.New()
-  name.vb: New()
 - uid: BOOSEAppFinal.MyMoveTo.Execute
   commentId: M:BOOSEAppFinal.MyMoveTo.Execute
   id: Execute
@@ -123,30 +88,22 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Execute
     path: BOOSEAppFinal/MyMoveTo.cs
-    startLine: 37
+    startLine: 16
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
   summary: >-
-    Carries out the MoveTo command by checking the parameters,
+    Executes the MoveTo command, moving the canvas cursor to the specified (x, y) coordinates
 
-    making sure they are suitable, and then updating the canvas cursor.
+    without drawing. Validates that coordinates are whole numbers, non-negative, and within
+
+    the canvas bitmap bounds.
   example: []
   syntax:
     content: public override void Execute()
     content.vb: Public Overrides Sub Execute()
   overridden: BOOSE.Command.Execute
   overload: BOOSEAppFinal.MyMoveTo.Execute*
-  exceptions:
-  - type: BOOSE.CommandException
-    commentId: T:BOOSE.CommandException
-    description: Thrown if double values are used or the coordinates are invalid.
-  - type: BOOSE.CanvasException
-    commentId: T:BOOSE.CanvasException
-    description: Thrown if the canvas bitmap cannot be accessed.
-  - type: BOOSE.StoredProgramException
-    commentId: T:BOOSE.StoredProgramException
-    description: Thrown if the coordinates fall outside the canvas area.
 references:
 - uid: BOOSEAppFinal
   commentId: N:BOOSEAppFinal
@@ -679,39 +636,6 @@ references:
   name: BOOSE
   nameWithType: BOOSE
   fullName: BOOSE
-- uid: BOOSEAppFinal.MyMoveTo
-  commentId: T:BOOSEAppFinal.MyMoveTo
-  href: BOOSEAppFinal.MyMoveTo.html
-  name: MyMoveTo
-  nameWithType: MyMoveTo
-  fullName: BOOSEAppFinal.MyMoveTo
-- uid: BOOSEAppFinal.MyMoveTo.#ctor*
-  commentId: Overload:BOOSEAppFinal.MyMoveTo.#ctor
-  href: BOOSEAppFinal.MyMoveTo.html#BOOSEAppFinal_MyMoveTo__ctor
-  name: MyMoveTo
-  nameWithType: MyMoveTo.MyMoveTo
-  fullName: BOOSEAppFinal.MyMoveTo.MyMoveTo
-  nameWithType.vb: MyMoveTo.New
-  fullName.vb: BOOSEAppFinal.MyMoveTo.New
-  name.vb: New
-- uid: BOOSE.CommandException
-  commentId: T:BOOSE.CommandException
-  isExternal: true
-  name: CommandException
-  nameWithType: CommandException
-  fullName: BOOSE.CommandException
-- uid: BOOSE.CanvasException
-  commentId: T:BOOSE.CanvasException
-  isExternal: true
-  name: CanvasException
-  nameWithType: CanvasException
-  fullName: BOOSE.CanvasException
-- uid: BOOSE.StoredProgramException
-  commentId: T:BOOSE.StoredProgramException
-  isExternal: true
-  name: StoredProgramException
-  nameWithType: StoredProgramException
-  fullName: BOOSE.StoredProgramException
 - uid: BOOSE.Command.Execute
   commentId: M:BOOSE.Command.Execute
   parent: BOOSE.Command

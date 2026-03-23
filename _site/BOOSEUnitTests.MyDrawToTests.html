@@ -90,7 +90,7 @@ and coordinate validation behave as expected.</p>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[TestClass]
-public class MyDrawToTests</code></pre>
+public class MyDrawToTests : TestBase</code></pre>
   </div>
 
 
@@ -100,6 +100,7 @@ public class MyDrawToTests</code></pre>
     <dt>Inheritance</dt>
     <dd>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="BOOSEUnitTests.TestBase.html">TestBase</a></div>
       <div><span class="xref">MyDrawToTests</span></div>
     </dd>
   </dl>
@@ -109,6 +110,12 @@ public class MyDrawToTests</code></pre>
   <dl class="typelist inheritedMembers">
     <dt>Inherited Members</dt>
     <dd>
+    <div>
+      <a class="xref" href="BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest">TestBase.ResetBeforeEachTest()</a>
+    </div>
+    <div>
+      <a class="xref" href="BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest">TestBase.ResetAfterEachTest()</a>
+    </div>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
     </div>
@@ -145,7 +152,7 @@ public class MyDrawToTests</code></pre>
 
   <h3 id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_Draws_Correctly" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_Draws_Correctly">
   DrawTo_Command_Draws_Correctly()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Ensures that a valid DrawTo command runs without errors
@@ -199,79 +206,11 @@ public void DrawTo_Command_SetsPenToCorrectPosition()</code></pre>
 
 
 
-  <a id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithExtraParameters_" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithExtraParameters*"></a>
+  <a id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithNegativeY_ThrowsCanvasException_" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException*"></a>
 
-  <h3 id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithExtraParameters" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithExtraParameters">
-  DrawTo_Command_WithExtraParameters()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs/#L142"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>Ensures that supplying too many parameters causes a failure.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[TestMethod]
-public void DrawTo_Command_WithExtraParameters()</code></pre>
-  </div>
-
-
-
-
-
-
-
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><span class="xref">CommandException</span></dt>
-    <dd><p>Thrown when the user provides more than two parameters.</p>
-</dd>
-  </dl>
-
-
-
-  <a id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithMissingParameters_" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithMissingParameters*"></a>
-
-  <h3 id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithMissingParameters" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithMissingParameters">
-  DrawTo_Command_WithMissingParameters()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs/#L121"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>Ensures that the command fails when not enough parameters are supplied.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[TestMethod]
-public void DrawTo_Command_WithMissingParameters()</code></pre>
-  </div>
-
-
-
-
-
-
-
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><span class="xref">CommandException</span></dt>
-    <dd><p>Thrown when the parameter list does not contain two values.</p>
-</dd>
-  </dl>
-
-
-
-  <a id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithNegativeY_" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY*"></a>
-
-  <h3 id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithNegativeY" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY">
-  DrawTo_Command_WithNegativeY()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  <h3 id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithNegativeY_ThrowsCanvasException" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException">
+  DrawTo_Command_WithNegativeY_ThrowsCanvasException()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs/#L55"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Ensures that negative Y coordinates cause the command to fail.</p>
@@ -280,7 +219,7 @@ public void DrawTo_Command_WithMissingParameters()</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[TestMethod]
-public void DrawTo_Command_WithNegativeY()</code></pre>
+public void DrawTo_Command_WithNegativeY_ThrowsCanvasException()</code></pre>
   </div>
 
 
@@ -301,45 +240,11 @@ public void DrawTo_Command_WithNegativeY()</code></pre>
 
 
 
-  <a id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithNonNumericInput_" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNonNumericInput*"></a>
+  <a id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException_" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException*"></a>
 
-  <h3 id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithNonNumericInput" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNonNumericInput">
-  DrawTo_Command_WithNonNumericInput()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs/#L100"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>Ensures that non-numeric input fails as expected.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[TestMethod]
-public void DrawTo_Command_WithNonNumericInput()</code></pre>
-  </div>
-
-
-
-
-
-
-
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><span class="xref">StoredProgramException</span></dt>
-    <dd><p>Thrown when the command contains invalid text instead of numbers.</p>
-</dd>
-  </dl>
-
-
-
-  <a id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithOutOfBoundsX_" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX*"></a>
-
-  <h3 id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithOutOfBoundsX" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX">
-  DrawTo_Command_WithOutOfBoundsX()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  <h3 id="BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException" data-uid="BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException">
+  DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs/#L74"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Ensures that coordinates outside the drawable area
@@ -349,7 +254,7 @@ correctly trigger an out-of-bounds exception.</p>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[TestMethod]
-public void DrawTo_Command_WithOutOfBoundsX()</code></pre>
+public void DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException()</code></pre>
   </div>
 
 

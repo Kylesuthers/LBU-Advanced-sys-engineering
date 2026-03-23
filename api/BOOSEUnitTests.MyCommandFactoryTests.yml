@@ -35,14 +35,17 @@ items:
     content: >-
       [TestClass]
 
-      public class MyCommandFactoryTests
+      public class MyCommandFactoryTests : TestBase
     content.vb: >-
       <TestClass>
 
-      Public Class MyCommandFactoryTests
+      Public Class MyCommandFactoryTests Inherits TestBase
   inheritance:
   - System.Object
+  - BOOSEUnitTests.TestBase
   inheritedMembers:
+  - BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  - BOOSEUnitTests.TestBase.ResetAfterEachTest
   - System.Object.Equals(System.Object)
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.GetHashCode
@@ -102,6 +105,7 @@ items:
 references:
 - uid: BOOSEAppFinal.AppCommandFactory
   commentId: T:BOOSEAppFinal.AppCommandFactory
+  parent: BOOSEAppFinal
   href: BOOSEAppFinal.AppCommandFactory.html
   name: AppCommandFactory
   nameWithType: AppCommandFactory
@@ -123,6 +127,51 @@ references:
   nameWithType.vb: Object
   fullName.vb: Object
   name.vb: Object
+- uid: BOOSEUnitTests.TestBase
+  commentId: T:BOOSEUnitTests.TestBase
+  parent: BOOSEUnitTests
+  href: BOOSEUnitTests.TestBase.html
+  name: TestBase
+  nameWithType: TestBase
+  fullName: BOOSEUnitTests.TestBase
+- uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  name: ResetBeforeEachTest()
+  nameWithType: TestBase.ResetBeforeEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetBeforeEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+- uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetAfterEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  name: ResetAfterEachTest()
+  nameWithType: TestBase.ResetAfterEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetAfterEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
 - uid: System.Object.Equals(System.Object)
   commentId: M:System.Object.Equals(System.Object)
   parent: System.Object
@@ -342,6 +391,12 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.object.tostring
   - name: (
   - name: )
+- uid: BOOSEAppFinal
+  commentId: N:BOOSEAppFinal
+  href: BOOSEAppFinal.html
+  name: BOOSEAppFinal
+  nameWithType: BOOSEAppFinal
+  fullName: BOOSEAppFinal
 - uid: System
   commentId: N:System
   isExternal: true

@@ -7,11 +7,8 @@ items:
   children:
   - BOOSEUnitTests.MyDrawToTests.DrawTo_Command_Draws_Correctly
   - BOOSEUnitTests.MyDrawToTests.DrawTo_Command_SetsPenToCorrectPosition
-  - BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithExtraParameters
-  - BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithMissingParameters
-  - BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY
-  - BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNonNumericInput
-  - BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX
+  - BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException
+  - BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException
   langs:
   - csharp
   - vb
@@ -39,14 +36,17 @@ items:
     content: >-
       [TestClass]
 
-      public class MyDrawToTests
+      public class MyDrawToTests : TestBase
     content.vb: >-
       <TestClass>
 
-      Public Class MyDrawToTests
+      Public Class MyDrawToTests Inherits TestBase
   inheritance:
   - System.Object
+  - BOOSEUnitTests.TestBase
   inheritedMembers:
+  - BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  - BOOSEUnitTests.TestBase.ResetAfterEachTest
   - System.Object.Equals(System.Object)
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.GetHashCode
@@ -117,7 +117,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: DrawTo_Command_Draws_Correctly
     path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs
-    startLine: 36
+    startLine: 35
   assemblies:
   - BOOSETestProject
   namespace: BOOSEUnitTests
@@ -140,25 +140,25 @@ items:
   - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
     ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
     arguments: []
-- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY
-  commentId: M:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY
-  id: DrawTo_Command_WithNegativeY
+- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException
+  commentId: M:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException
+  id: DrawTo_Command_WithNegativeY_ThrowsCanvasException
   parent: BOOSEUnitTests.MyDrawToTests
   langs:
   - csharp
   - vb
-  name: DrawTo_Command_WithNegativeY()
-  nameWithType: MyDrawToTests.DrawTo_Command_WithNegativeY()
-  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY()
+  name: DrawTo_Command_WithNegativeY_ThrowsCanvasException()
+  nameWithType: MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException()
+  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException()
   type: Method
   source:
     remote:
       path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs
       branch: main
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
-    id: DrawTo_Command_WithNegativeY
+    id: DrawTo_Command_WithNegativeY_ThrowsCanvasException
     path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs
-    startLine: 56
+    startLine: 54
   assemblies:
   - BOOSETestProject
   namespace: BOOSEUnitTests
@@ -168,12 +168,12 @@ items:
     content: >-
       [TestMethod]
 
-      public void DrawTo_Command_WithNegativeY()
+      public void DrawTo_Command_WithNegativeY_ThrowsCanvasException()
     content.vb: >-
       <TestMethod>
 
-      Public Sub DrawTo_Command_WithNegativeY()
-  overload: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY*
+      Public Sub DrawTo_Command_WithNegativeY_ThrowsCanvasException()
+  overload: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException*
   exceptions:
   - type: BOOSE.StoredProgramException
     commentId: T:BOOSE.StoredProgramException
@@ -182,25 +182,25 @@ items:
   - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
     ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
     arguments: []
-- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX
-  commentId: M:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX
-  id: DrawTo_Command_WithOutOfBoundsX
+- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException
+  commentId: M:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException
+  id: DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException
   parent: BOOSEUnitTests.MyDrawToTests
   langs:
   - csharp
   - vb
-  name: DrawTo_Command_WithOutOfBoundsX()
-  nameWithType: MyDrawToTests.DrawTo_Command_WithOutOfBoundsX()
-  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX()
+  name: DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException()
+  nameWithType: MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException()
+  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException()
   type: Method
   source:
     remote:
       path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs
       branch: main
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
-    id: DrawTo_Command_WithOutOfBoundsX
+    id: DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException
     path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs
-    startLine: 78
+    startLine: 73
   assemblies:
   - BOOSETestProject
   namespace: BOOSEUnitTests
@@ -213,142 +213,16 @@ items:
     content: >-
       [TestMethod]
 
-      public void DrawTo_Command_WithOutOfBoundsX()
+      public void DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException()
     content.vb: >-
       <TestMethod>
 
-      Public Sub DrawTo_Command_WithOutOfBoundsX()
-  overload: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX*
+      Public Sub DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException()
+  overload: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException*
   exceptions:
   - type: BOOSE.StoredProgramException
     commentId: T:BOOSE.StoredProgramException
     description: Thrown when the X coordinate exceeds the canvas width.
-  attributes:
-  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
-    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
-    arguments: []
-- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNonNumericInput
-  commentId: M:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNonNumericInput
-  id: DrawTo_Command_WithNonNumericInput
-  parent: BOOSEUnitTests.MyDrawToTests
-  langs:
-  - csharp
-  - vb
-  name: DrawTo_Command_WithNonNumericInput()
-  nameWithType: MyDrawToTests.DrawTo_Command_WithNonNumericInput()
-  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNonNumericInput()
-  type: Method
-  source:
-    remote:
-      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs
-      branch: main
-      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
-    id: DrawTo_Command_WithNonNumericInput
-    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs
-    startLine: 99
-  assemblies:
-  - BOOSETestProject
-  namespace: BOOSEUnitTests
-  summary: Ensures that non-numeric input fails as expected.
-  example: []
-  syntax:
-    content: >-
-      [TestMethod]
-
-      public void DrawTo_Command_WithNonNumericInput()
-    content.vb: >-
-      <TestMethod>
-
-      Public Sub DrawTo_Command_WithNonNumericInput()
-  overload: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNonNumericInput*
-  exceptions:
-  - type: BOOSE.StoredProgramException
-    commentId: T:BOOSE.StoredProgramException
-    description: Thrown when the command contains invalid text instead of numbers.
-  attributes:
-  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
-    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
-    arguments: []
-- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithMissingParameters
-  commentId: M:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithMissingParameters
-  id: DrawTo_Command_WithMissingParameters
-  parent: BOOSEUnitTests.MyDrawToTests
-  langs:
-  - csharp
-  - vb
-  name: DrawTo_Command_WithMissingParameters()
-  nameWithType: MyDrawToTests.DrawTo_Command_WithMissingParameters()
-  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithMissingParameters()
-  type: Method
-  source:
-    remote:
-      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs
-      branch: main
-      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
-    id: DrawTo_Command_WithMissingParameters
-    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs
-    startLine: 120
-  assemblies:
-  - BOOSETestProject
-  namespace: BOOSEUnitTests
-  summary: Ensures that the command fails when not enough parameters are supplied.
-  example: []
-  syntax:
-    content: >-
-      [TestMethod]
-
-      public void DrawTo_Command_WithMissingParameters()
-    content.vb: >-
-      <TestMethod>
-
-      Public Sub DrawTo_Command_WithMissingParameters()
-  overload: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithMissingParameters*
-  exceptions:
-  - type: BOOSE.CommandException
-    commentId: T:BOOSE.CommandException
-    description: Thrown when the parameter list does not contain two values.
-  attributes:
-  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
-    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
-    arguments: []
-- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithExtraParameters
-  commentId: M:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithExtraParameters
-  id: DrawTo_Command_WithExtraParameters
-  parent: BOOSEUnitTests.MyDrawToTests
-  langs:
-  - csharp
-  - vb
-  name: DrawTo_Command_WithExtraParameters()
-  nameWithType: MyDrawToTests.DrawTo_Command_WithExtraParameters()
-  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithExtraParameters()
-  type: Method
-  source:
-    remote:
-      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs
-      branch: main
-      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
-    id: DrawTo_Command_WithExtraParameters
-    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyDrawToTests.cs
-    startLine: 141
-  assemblies:
-  - BOOSETestProject
-  namespace: BOOSEUnitTests
-  summary: Ensures that supplying too many parameters causes a failure.
-  example: []
-  syntax:
-    content: >-
-      [TestMethod]
-
-      public void DrawTo_Command_WithExtraParameters()
-    content.vb: >-
-      <TestMethod>
-
-      Public Sub DrawTo_Command_WithExtraParameters()
-  overload: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithExtraParameters*
-  exceptions:
-  - type: BOOSE.CommandException
-    commentId: T:BOOSE.CommandException
-    description: Thrown when the user provides more than two parameters.
   attributes:
   - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
     ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
@@ -377,6 +251,51 @@ references:
   nameWithType.vb: Object
   fullName.vb: Object
   name.vb: Object
+- uid: BOOSEUnitTests.TestBase
+  commentId: T:BOOSEUnitTests.TestBase
+  parent: BOOSEUnitTests
+  href: BOOSEUnitTests.TestBase.html
+  name: TestBase
+  nameWithType: TestBase
+  fullName: BOOSEUnitTests.TestBase
+- uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  name: ResetBeforeEachTest()
+  nameWithType: TestBase.ResetBeforeEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetBeforeEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+- uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetAfterEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  name: ResetAfterEachTest()
+  nameWithType: TestBase.ResetAfterEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetAfterEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
 - uid: System.Object.Equals(System.Object)
   commentId: M:System.Object.Equals(System.Object)
   parent: System.Object
@@ -621,39 +540,15 @@ references:
   name: StoredProgramException
   nameWithType: StoredProgramException
   fullName: BOOSE.StoredProgramException
-- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY*
-  commentId: Overload:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY
-  href: BOOSEUnitTests.MyDrawToTests.html#BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithNegativeY
-  name: DrawTo_Command_WithNegativeY
-  nameWithType: MyDrawToTests.DrawTo_Command_WithNegativeY
-  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY
-- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX*
-  commentId: Overload:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX
-  href: BOOSEUnitTests.MyDrawToTests.html#BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithOutOfBoundsX
-  name: DrawTo_Command_WithOutOfBoundsX
-  nameWithType: MyDrawToTests.DrawTo_Command_WithOutOfBoundsX
-  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX
-- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNonNumericInput*
-  commentId: Overload:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNonNumericInput
-  href: BOOSEUnitTests.MyDrawToTests.html#BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithNonNumericInput
-  name: DrawTo_Command_WithNonNumericInput
-  nameWithType: MyDrawToTests.DrawTo_Command_WithNonNumericInput
-  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNonNumericInput
-- uid: BOOSE.CommandException
-  commentId: T:BOOSE.CommandException
-  isExternal: true
-  name: CommandException
-  nameWithType: CommandException
-  fullName: BOOSE.CommandException
-- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithMissingParameters*
-  commentId: Overload:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithMissingParameters
-  href: BOOSEUnitTests.MyDrawToTests.html#BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithMissingParameters
-  name: DrawTo_Command_WithMissingParameters
-  nameWithType: MyDrawToTests.DrawTo_Command_WithMissingParameters
-  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithMissingParameters
-- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithExtraParameters*
-  commentId: Overload:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithExtraParameters
-  href: BOOSEUnitTests.MyDrawToTests.html#BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithExtraParameters
-  name: DrawTo_Command_WithExtraParameters
-  nameWithType: MyDrawToTests.DrawTo_Command_WithExtraParameters
-  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithExtraParameters
+- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException*
+  commentId: Overload:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException
+  href: BOOSEUnitTests.MyDrawToTests.html#BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithNegativeY_ThrowsCanvasException
+  name: DrawTo_Command_WithNegativeY_ThrowsCanvasException
+  nameWithType: MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException
+  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithNegativeY_ThrowsCanvasException
+- uid: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException*
+  commentId: Overload:BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException
+  href: BOOSEUnitTests.MyDrawToTests.html#BOOSEUnitTests_MyDrawToTests_DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException
+  name: DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException
+  nameWithType: MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException
+  fullName: BOOSEUnitTests.MyDrawToTests.DrawTo_Command_WithOutOfBoundsX_ThrowsStoredProgramException

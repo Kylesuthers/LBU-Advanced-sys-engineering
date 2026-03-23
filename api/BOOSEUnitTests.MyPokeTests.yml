@@ -1,0 +1,579 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSEUnitTests.MyPokeTests
+  commentId: T:BOOSEUnitTests.MyPokeTests
+  id: MyPokeTests
+  parent: BOOSEUnitTests
+  children:
+  - BOOSEUnitTests.MyPokeTests.Execute_ThrowsException_WhenVariableTokenDoesNotExist
+  - BOOSEUnitTests.MyPokeTests.Execute_WritesValueIntoArray_WhenInputIsValid
+  - BOOSEUnitTests.MyPokeTests.Set_ThrowsException_WhenSyntaxIsInvalid
+  - BOOSEUnitTests.MyPokeTests.TestCleanup
+  - BOOSEUnitTests.MyPokeTests.TestInitialize
+  langs:
+  - csharp
+  - vb
+  name: MyPokeTests
+  nameWithType: MyPokeTests
+  fullName: BOOSEUnitTests.MyPokeTests
+  type: Class
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: MyPokeTests
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+    startLine: 9
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Unit tests for <xref href="BOOSEAppFinal.MyPoke" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: >-
+      [TestClass]
+
+      public class MyPokeTests : TestBase
+    content.vb: >-
+      <TestClass>
+
+      Public Class MyPokeTests Inherits TestBase
+  inheritance:
+  - System.Object
+  - BOOSEUnitTests.TestBase
+  inheritedMembers:
+  - BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  - BOOSEUnitTests.TestBase.ResetAfterEachTest
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyPokeTests.TestInitialize
+  commentId: M:BOOSEUnitTests.MyPokeTests.TestInitialize
+  id: TestInitialize
+  parent: BOOSEUnitTests.MyPokeTests
+  langs:
+  - csharp
+  - vb
+  name: TestInitialize()
+  nameWithType: MyPokeTests.TestInitialize()
+  fullName: BOOSEUnitTests.MyPokeTests.TestInitialize()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: TestInitialize
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+    startLine: 15
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Clears shared array and variable state before each test.
+  example: []
+  syntax:
+    content: >-
+      [TestInitialize]
+
+      public void TestInitialize()
+    content.vb: >-
+      <TestInitialize>
+
+      Public Sub TestInitialize()
+  overload: BOOSEUnitTests.MyPokeTests.TestInitialize*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestInitializeAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestInitializeAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyPokeTests.TestCleanup
+  commentId: M:BOOSEUnitTests.MyPokeTests.TestCleanup
+  id: TestCleanup
+  parent: BOOSEUnitTests.MyPokeTests
+  langs:
+  - csharp
+  - vb
+  name: TestCleanup()
+  nameWithType: MyPokeTests.TestCleanup()
+  fullName: BOOSEUnitTests.MyPokeTests.TestCleanup()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: TestCleanup
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+    startLine: 25
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Clears shared array and variable state after each test.
+  example: []
+  syntax:
+    content: >-
+      [TestCleanup]
+
+      public void TestCleanup()
+    content.vb: >-
+      <TestCleanup>
+
+      Public Sub TestCleanup()
+  overload: BOOSEUnitTests.MyPokeTests.TestCleanup*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestCleanupAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestCleanupAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyPokeTests.Execute_WritesValueIntoArray_WhenInputIsValid
+  commentId: M:BOOSEUnitTests.MyPokeTests.Execute_WritesValueIntoArray_WhenInputIsValid
+  id: Execute_WritesValueIntoArray_WhenInputIsValid
+  parent: BOOSEUnitTests.MyPokeTests
+  langs:
+  - csharp
+  - vb
+  name: Execute_WritesValueIntoArray_WhenInputIsValid()
+  nameWithType: MyPokeTests.Execute_WritesValueIntoArray_WhenInputIsValid()
+  fullName: BOOSEUnitTests.MyPokeTests.Execute_WritesValueIntoArray_WhenInputIsValid()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Execute_WritesValueIntoArray_WhenInputIsValid
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+    startLine: 35
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that a valid poke command writes the expected value into an array index.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Execute_WritesValueIntoArray_WhenInputIsValid()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Execute_WritesValueIntoArray_WhenInputIsValid()
+  overload: BOOSEUnitTests.MyPokeTests.Execute_WritesValueIntoArray_WhenInputIsValid*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyPokeTests.Set_ThrowsException_WhenSyntaxIsInvalid
+  commentId: M:BOOSEUnitTests.MyPokeTests.Set_ThrowsException_WhenSyntaxIsInvalid
+  id: Set_ThrowsException_WhenSyntaxIsInvalid
+  parent: BOOSEUnitTests.MyPokeTests
+  langs:
+  - csharp
+  - vb
+  name: Set_ThrowsException_WhenSyntaxIsInvalid()
+  nameWithType: MyPokeTests.Set_ThrowsException_WhenSyntaxIsInvalid()
+  fullName: BOOSEUnitTests.MyPokeTests.Set_ThrowsException_WhenSyntaxIsInvalid()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Set_ThrowsException_WhenSyntaxIsInvalid
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+    startLine: 52
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that invalid poke syntax throws a <xref href="BOOSE.CommandException" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Set_ThrowsException_WhenSyntaxIsInvalid()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Set_ThrowsException_WhenSyntaxIsInvalid()
+  overload: BOOSEUnitTests.MyPokeTests.Set_ThrowsException_WhenSyntaxIsInvalid*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyPokeTests.Execute_ThrowsException_WhenVariableTokenDoesNotExist
+  commentId: M:BOOSEUnitTests.MyPokeTests.Execute_ThrowsException_WhenVariableTokenDoesNotExist
+  id: Execute_ThrowsException_WhenVariableTokenDoesNotExist
+  parent: BOOSEUnitTests.MyPokeTests
+  langs:
+  - csharp
+  - vb
+  name: Execute_ThrowsException_WhenVariableTokenDoesNotExist()
+  nameWithType: MyPokeTests.Execute_ThrowsException_WhenVariableTokenDoesNotExist()
+  fullName: BOOSEUnitTests.MyPokeTests.Execute_ThrowsException_WhenVariableTokenDoesNotExist()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Execute_ThrowsException_WhenVariableTokenDoesNotExist
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPokeTests.cs
+    startLine: 68
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that execution fails when the index token references a missing variable.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Execute_ThrowsException_WhenVariableTokenDoesNotExist()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Execute_ThrowsException_WhenVariableTokenDoesNotExist()
+  overload: BOOSEUnitTests.MyPokeTests.Execute_ThrowsException_WhenVariableTokenDoesNotExist*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+references:
+- uid: BOOSEAppFinal.MyPoke
+  commentId: T:BOOSEAppFinal.MyPoke
+  href: BOOSEAppFinal.MyPoke.html
+  name: MyPoke
+  nameWithType: MyPoke
+  fullName: BOOSEAppFinal.MyPoke
+- uid: BOOSEUnitTests
+  commentId: N:BOOSEUnitTests
+  href: BOOSEUnitTests.html
+  name: BOOSEUnitTests
+  nameWithType: BOOSEUnitTests
+  fullName: BOOSEUnitTests
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: BOOSEUnitTests.TestBase
+  commentId: T:BOOSEUnitTests.TestBase
+  parent: BOOSEUnitTests
+  href: BOOSEUnitTests.TestBase.html
+  name: TestBase
+  nameWithType: TestBase
+  fullName: BOOSEUnitTests.TestBase
+- uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  name: ResetBeforeEachTest()
+  nameWithType: TestBase.ResetBeforeEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetBeforeEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+- uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetAfterEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  name: ResetAfterEachTest()
+  nameWithType: TestBase.ResetAfterEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetAfterEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: BOOSEUnitTests.MyPokeTests.TestInitialize*
+  commentId: Overload:BOOSEUnitTests.MyPokeTests.TestInitialize
+  href: BOOSEUnitTests.MyPokeTests.html#BOOSEUnitTests_MyPokeTests_TestInitialize
+  name: TestInitialize
+  nameWithType: MyPokeTests.TestInitialize
+  fullName: BOOSEUnitTests.MyPokeTests.TestInitialize
+- uid: BOOSEUnitTests.MyPokeTests.TestCleanup*
+  commentId: Overload:BOOSEUnitTests.MyPokeTests.TestCleanup
+  href: BOOSEUnitTests.MyPokeTests.html#BOOSEUnitTests_MyPokeTests_TestCleanup
+  name: TestCleanup
+  nameWithType: MyPokeTests.TestCleanup
+  fullName: BOOSEUnitTests.MyPokeTests.TestCleanup
+- uid: BOOSEUnitTests.MyPokeTests.Execute_WritesValueIntoArray_WhenInputIsValid*
+  commentId: Overload:BOOSEUnitTests.MyPokeTests.Execute_WritesValueIntoArray_WhenInputIsValid
+  href: BOOSEUnitTests.MyPokeTests.html#BOOSEUnitTests_MyPokeTests_Execute_WritesValueIntoArray_WhenInputIsValid
+  name: Execute_WritesValueIntoArray_WhenInputIsValid
+  nameWithType: MyPokeTests.Execute_WritesValueIntoArray_WhenInputIsValid
+  fullName: BOOSEUnitTests.MyPokeTests.Execute_WritesValueIntoArray_WhenInputIsValid
+- uid: BOOSE.CommandException
+  commentId: T:BOOSE.CommandException
+  isExternal: true
+  name: CommandException
+  nameWithType: CommandException
+  fullName: BOOSE.CommandException
+- uid: BOOSEUnitTests.MyPokeTests.Set_ThrowsException_WhenSyntaxIsInvalid*
+  commentId: Overload:BOOSEUnitTests.MyPokeTests.Set_ThrowsException_WhenSyntaxIsInvalid
+  href: BOOSEUnitTests.MyPokeTests.html#BOOSEUnitTests_MyPokeTests_Set_ThrowsException_WhenSyntaxIsInvalid
+  name: Set_ThrowsException_WhenSyntaxIsInvalid
+  nameWithType: MyPokeTests.Set_ThrowsException_WhenSyntaxIsInvalid
+  fullName: BOOSEUnitTests.MyPokeTests.Set_ThrowsException_WhenSyntaxIsInvalid
+- uid: BOOSEUnitTests.MyPokeTests.Execute_ThrowsException_WhenVariableTokenDoesNotExist*
+  commentId: Overload:BOOSEUnitTests.MyPokeTests.Execute_ThrowsException_WhenVariableTokenDoesNotExist
+  href: BOOSEUnitTests.MyPokeTests.html#BOOSEUnitTests_MyPokeTests_Execute_ThrowsException_WhenVariableTokenDoesNotExist
+  name: Execute_ThrowsException_WhenVariableTokenDoesNotExist
+  nameWithType: MyPokeTests.Execute_ThrowsException_WhenVariableTokenDoesNotExist
+  fullName: BOOSEUnitTests.MyPokeTests.Execute_ThrowsException_WhenVariableTokenDoesNotExist

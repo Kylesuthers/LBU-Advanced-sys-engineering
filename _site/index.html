@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>BOOSE Project Documentation | BOOSE API Documentation </title>
+      <title>&#127919; BOOSE System Overview | BOOSE API Documentation </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="BOOSE Project Documentation | BOOSE API Documentation ">
+      <meta name="title" content="&#127919; BOOSE System Overview | BOOSE API Documentation ">
       
       
       <link rel="icon" href="favicon.ico">
@@ -71,49 +71,145 @@
         </div>
 
         <article data-uid="">
-<h1 id="boose-project-documentation">BOOSE Project Documentation</h1>
+<h1 id="-boose-system-overview">🎯 BOOSE System Overview</h1>
 
-<p>Welcome to the official documentation for the <strong>BOOSE assignment</strong>.<br>
-This site provides guides, test references, and a full API overview.</p>
-<hr>
-<h2 id="-getting-started-">🚀 Getting Started 🚀</h2>
+<p>Welcome to the <strong>behind-the-scenes</strong> of the BOOSE interpreter 🚀<br>
+This page gives a clear and structured overview of:</p>
 <ul>
-<li>Learn how to set up the project</li>
-<li>Explore the main features</li>
-<li>Run your first build with DocFX</li>
+<li>🧩 Core system components</li>
+<li>🧪 Unit testing coverage</li>
+<li>⚙️ Custom command architecture</li>
 </ul>
 <hr>
-<h2 id="-tests-">🧪 Tests 🧪</h2>
-<p>The project includes a suite of unit tests to ensure clarity, maintainability, and correctness.</p>
+<h2 id="-core-system-components">🧩 Core System Components</h2>
+<p>These are the main building blocks of the BOOSE interpreter.</p>
+<h3 id="-execution--parsing">🧠 Execution &amp; Parsing</h3>
 <ul>
-<li><p><strong>MyAppCanvasTests</strong><br>
-Validates canvas initialization, rendering consistency, and state management.</p>
-</li>
-<li><p><strong>MyCommandFactoryTests</strong><br>
-Ensures command creation, parsing, and factory logic behave as expected.</p>
-</li>
-<li><p><strong>MyCircleTests</strong><br>
-Verifies circle rendering, including boundary conditions and drawing accuracy.</p>
-</li>
-<li><p><strong>MyRectTests</strong><br>
-Tests rectangle drawing logic, focusing on validation and error handling.</p>
-</li>
-<li><p><strong>MyMoveToTests</strong><br>
-Confirms movement logic, ensuring coordinates update correctly and invalid moves are handled.</p>
-</li>
-<li><p><strong>MyDrawToTests</strong><br>
-Covers custom drawing behaviour, validating path creation and rendering consistency.</p>
-</li>
+<li><strong>MyParser</strong> – Reads and interprets BOOSE commands</li>
+<li><strong>MyStoredProgram</strong> – Stores and executes commands</li>
+<li><strong>AppCommandFactory</strong> – Creates command objects dynamically</li>
 </ul>
 <hr>
-<h2 id="-api-reference-">📖 API Reference 📖</h2>
-<p>Dive into the technical details of classes and namespaces:</p>
+<h3 id="-control-flow">🔄 Control Flow</h3>
 <ul>
-<li><code>AppCanvas</code> – rendering surface</li>
-<li><code>BooseRunner</code> – execution engine</li>
-<li><code>MyCircle</code>, <code>MyRect</code>, <code>MyMoveTo</code>, <code>MyDrawTo</code> – custom drawing commands</li>
+<li><strong>MyIf</strong> – Conditional branching</li>
+<li><strong>MyWhile</strong> – Looping based on conditions</li>
+<li><strong>MyFor</strong> – Iterative looping with steps</li>
+<li><strong>MyFlow</strong> – Handles execution flow and skipping</li>
 </ul>
 <hr>
+<h3 id="-variables--expressions">🧮 Variables &amp; Expressions</h3>
+<ul>
+<li><strong>MyVariables</strong> – Stores variable values</li>
+<li><strong>MyVariable</strong> – Base variable structure</li>
+<li><strong>MyInt</strong> – Integer variable type</li>
+<li><strong>MyReal</strong> – Decimal variable type</li>
+<li><strong>MyExpressions</strong> – Evaluates mathematical expressions</li>
+<li><strong>MyAssign</strong> – Assigns values to variables</li>
+</ul>
+<hr>
+<h3 id="-arrays">📦 Arrays</h3>
+<ul>
+<li><strong>MyArray</strong> – Array structure for storing values</li>
+<li><strong>MyPoke</strong> – Writes values into arrays</li>
+<li><strong>MyPeek</strong> – Reads values from arrays</li>
+</ul>
+<hr>
+<h3 id="-drawing-commands">🎨 Drawing Commands</h3>
+<ul>
+<li><strong>AppCanvas</strong> – Rendering surface</li>
+<li><strong>MyMoveTo</strong> – Moves drawing position</li>
+<li><strong>MyDrawTo</strong> – Draws lines</li>
+<li><strong>MyCircle</strong> – Draws circles</li>
+<li><strong>MyRect</strong> – Draws rectangles</li>
+<li><strong>MyTri</strong> – Draws triangles</li>
+<li><strong>MyPenColour</strong> – Sets drawing colour</li>
+</ul>
+<hr>
+<h3 id="-methods--output">⚙️ Methods &amp; Output</h3>
+<ul>
+<li><strong>MyMethod</strong> – Defines reusable commands</li>
+<li><strong>MyCall</strong> – Calls methods</li>
+<li><strong>MyWrite</strong> – Outputs values</li>
+</ul>
+<hr>
+<h2 id="-unit-testing-coverage">🧪 Unit Testing Coverage</h2>
+<p>The project includes a comprehensive suite of unit tests to ensure reliability and correctness.</p>
+<hr>
+<h3 id="-core-system-tests">🎯 Core System Tests</h3>
+<ul>
+<li><strong>MyParserTests</strong></li>
+<li><strong>MyStoredProgramTests</strong></li>
+<li><strong>MyCommandFactoryTests</strong></li>
+</ul>
+<hr>
+<h3 id="-control-flow-tests">🔄 Control Flow Tests</h3>
+<ul>
+<li><strong>MyIfTests</strong></li>
+<li><strong>MyWhileTests</strong></li>
+<li><strong>MyForTests</strong></li>
+</ul>
+<hr>
+<h3 id="-variable--expression-tests">🧮 Variable &amp; Expression Tests</h3>
+<ul>
+<li><strong>MyVariablesTests</strong></li>
+<li><strong>MyExpressionsTests</strong></li>
+<li><strong>MyAssignTests</strong></li>
+<li><strong>MyIntTests</strong></li>
+<li><strong>MyRealTests</strong></li>
+</ul>
+<hr>
+<h3 id="-array-tests">📦 Array Tests</h3>
+<ul>
+<li><strong>MyArrayTests</strong></li>
+<li><strong>MyPokeTests</strong></li>
+<li><strong>MyPeekTests</strong></li>
+</ul>
+<hr>
+<h3 id="-drawing-tests">🎨 Drawing Tests</h3>
+<ul>
+<li><strong>MyAppCanvasTests</strong></li>
+<li><strong>MyMoveToTests</strong></li>
+<li><strong>MyDrawToTests</strong></li>
+<li><strong>MyCircleTests</strong></li>
+<li><strong>MyRectTests</strong></li>
+<li><strong>MyTriTests</strong></li>
+<li><strong>MyPenColourTests</strong></li>
+</ul>
+<hr>
+<h3 id="-advanced-features">⚙️ Advanced Features</h3>
+<ul>
+<li><strong>MyMethodTests</strong></li>
+<li><strong>MyCallTests</strong></li>
+<li><strong>MyWriteTests</strong></li>
+</ul>
+<hr>
+<h2 id="-why-this-matters">🚀 Why This Matters</h2>
+<p>This structure demonstrates:</p>
+<p>✔ Clear separation of concerns<br>
+✔ Modular design<br>
+✔ Test-driven development approach<br>
+✔ Strong validation of core interpreter logic</p>
+<hr>
+<h2 id="-fun-fact">🎉 Fun Fact</h2>
+<p>The BOOSE interpreter acts like a <strong>mini programming language engine</strong>, combining:</p>
+<ul>
+<li>parsing</li>
+<li>execution</li>
+<li>rendering</li>
+<li>and logic</li>
+</ul>
+<p>…all into one system ✨</p>
+<hr>
+<h2 id="-explore-more">🔗 Explore More</h2>
+<p>Use the sidebar to dive deeper into:</p>
+<ul>
+<li>📖 API documentation</li>
+<li>🧪 Test implementations</li>
+<li>🚀 Getting started guide</li>
+</ul>
+<hr>
+<p>💡 <em>Tip: Try editing a command or adding a new one — then rebuild DocFX to see it appear in the API instantly!</em></p>
 <h2 id="-boose-drawing-output-">🖼️ BOOSE Drawing Output 🖼️</h2>
 <p><strong>PLEASE CLICK ON THE IMAGE TO ENLARGE!</strong></p>
 <p>These examples demonstrate how BOOSE commands are rendered on the custom <code>AppCanvas</code>.</p>

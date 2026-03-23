@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class MyMoveTo | BOOSE API Documentation ">
       
-      <meta name="description" content="Represents the MoveTo command, which simply moves the canvas cursor to a chosen X and Y position without drawing anything.">
+      <meta name="description" content="MoveTo: moves the canvas cursor to (x,y) without drawing. Whole numbers only. Coordinates must be within the canvas bitmap bounds.">
       <link rel="icon" href="favicon.ico">
       <link rel="stylesheet" href="public/docfx.min.css">
       <link rel="stylesheet" href="public/main.css">
@@ -75,7 +75,7 @@
 
 
   <h1 id="BOOSEAppFinal_MyMoveTo" data-uid="BOOSEAppFinal.MyMoveTo" class="text-break">
-Class MyMoveTo  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyMoveTo.cs/#L11"><i class="bi bi-code-slash"></i></a>
+Class MyMoveTo  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyMoveTo.cs/#L10"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -83,8 +83,8 @@ Class MyMoveTo  <a class="header-action link-secondary" title="View source" href
   <dl><dt>Assembly</dt><dd>BOOSEAppFinal.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Represents the MoveTo command, which simply moves the canvas cursor
-to a chosen X and Y position without drawing anything.</p>
+  <div class="markdown summary"><p>MoveTo: moves the canvas cursor to (x,y) without drawing.
+Whole numbers only. Coordinates must be within the canvas bitmap bounds.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -212,38 +212,6 @@ to a chosen X and Y position without drawing anything.</p>
 
 
 
-  <h2 class="section" id="constructors">Constructors
-</h2>
-
-
-  <a id="BOOSEAppFinal_MyMoveTo__ctor_" data-uid="BOOSEAppFinal.MyMoveTo.#ctor*"></a>
-
-  <h3 id="BOOSEAppFinal_MyMoveTo__ctor" data-uid="BOOSEAppFinal.MyMoveTo.#ctor">
-  MyMoveTo()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyMoveTo.cs/#L19"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>Initialises a new instance of the <a class="xref" href="BOOSEAppFinal.MyMoveTo.html">MyMoveTo</a> class.
-This constructor is required so the command factory can create the command.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public MyMoveTo()</code></pre>
-  </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
   <h2 class="section" id="methods">Methods
 </h2>
 
@@ -252,11 +220,12 @@ This constructor is required so the command factory can create the command.</p>
 
   <h3 id="BOOSEAppFinal_MyMoveTo_Execute" data-uid="BOOSEAppFinal.MyMoveTo.Execute">
   Execute()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyMoveTo.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyMoveTo.cs/#L17"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Carries out the MoveTo command by checking the parameters,
-making sure they are suitable, and then updating the canvas cursor.</p>
+  <div class="markdown level1 summary"><p>Executes the MoveTo command, moving the canvas cursor to the specified (x, y) coordinates
+without drawing. Validates that coordinates are whole numbers, non-negative, and within
+the canvas bitmap bounds.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -273,18 +242,6 @@ making sure they are suitable, and then updating the canvas cursor.</p>
 
 
 
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><span class="xref">CommandException</span></dt>
-    <dd><p>Thrown if double values are used or the coordinates are invalid.</p>
-</dd>
-    <dt><span class="xref">CanvasException</span></dt>
-    <dd><p>Thrown if the canvas bitmap cannot be accessed.</p>
-</dd>
-    <dt><span class="xref">StoredProgramException</span></dt>
-    <dd><p>Thrown if the coordinates fall outside the canvas area.</p>
-</dd>
-  </dl>
 
 
 
@@ -292,7 +249,7 @@ making sure they are suitable, and then updating the canvas cursor.</p>
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyMoveTo.cs/#L11" class="edit-link">Edit this page</a>
+          <a href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyMoveTo.cs/#L10" class="edit-link">Edit this page</a>
         </div>
 
 

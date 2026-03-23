@@ -86,7 +86,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: .ctor
     path: BOOSEAppFinal/MyCircle.cs
-    startLine: 18
+    startLine: 21
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -99,47 +99,6 @@ items:
   nameWithType.vb: MyCircle.New()
   fullName.vb: BOOSEAppFinal.MyCircle.New()
   name.vb: New()
-- uid: BOOSEAppFinal.MyCircle.Execute
-  commentId: M:BOOSEAppFinal.MyCircle.Execute
-  id: Execute
-  parent: BOOSEAppFinal.MyCircle
-  langs:
-  - csharp
-  - vb
-  name: Execute()
-  nameWithType: MyCircle.Execute()
-  fullName: BOOSEAppFinal.MyCircle.Execute()
-  type: Method
-  source:
-    remote:
-      path: BOOSEAppFinal/MyCircle.cs
-      branch: main
-      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
-    id: Execute
-    path: BOOSEAppFinal/MyCircle.cs
-    startLine: 32
-  assemblies:
-  - BOOSEAppFinal
-  namespace: BOOSEAppFinal
-  summary: >-
-    Runs the Circle command.  
-
-    Checks the parameter is valid, then draws a circle
-
-    at the pens current position.
-  example: []
-  syntax:
-    content: public override void Execute()
-    content.vb: Public Overrides Sub Execute()
-  overridden: BOOSE.Command.Execute
-  overload: BOOSEAppFinal.MyCircle.Execute*
-  exceptions:
-  - type: BOOSE.CanvasException
-    commentId: T:BOOSE.CanvasException
-    description: >-
-      Thrown if the user tries to use a double value, or 
-
-      if the radius is not a positive whole number.
 - uid: BOOSEAppFinal.MyCircle.CheckParameters(System.String[])
   commentId: M:BOOSEAppFinal.MyCircle.CheckParameters(System.String[])
   id: CheckParameters(System.String[])
@@ -158,28 +117,69 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: CheckParameters
     path: BOOSEAppFinal/MyCircle.cs
-    startLine: 54
+    startLine: 33
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: Checks that only one parameter was provided for radius.
+  summary: >-
+    Checks and captures the radius expression.
+
+    Supports spaced expressions such as <code>count * 10</code>.
   example: []
   syntax:
     content: public override void CheckParameters(string[] parameterList)
     parameters:
     - id: parameterList
       type: System.String[]
-      description: The parameter(s) the user entered.
+      description: The parameter tokens the user entered.
     content.vb: Public Overrides Sub CheckParameters(parameterList As String())
   overridden: BOOSE.CommandOneParameter.CheckParameters(System.String[])
   overload: BOOSEAppFinal.MyCircle.CheckParameters*
   exceptions:
   - type: BOOSE.CommandException
     commentId: T:BOOSE.CommandException
-    description: Thrown if the user provides anything other than one parameter.
+    description: Thrown if no radius expression is provided.
   nameWithType.vb: MyCircle.CheckParameters(String())
   fullName.vb: BOOSEAppFinal.MyCircle.CheckParameters(String())
   name.vb: CheckParameters(String())
+- uid: BOOSEAppFinal.MyCircle.Execute
+  commentId: M:BOOSEAppFinal.MyCircle.Execute
+  id: Execute
+  parent: BOOSEAppFinal.MyCircle
+  langs:
+  - csharp
+  - vb
+  name: Execute()
+  nameWithType: MyCircle.Execute()
+  fullName: BOOSEAppFinal.MyCircle.Execute()
+  type: Method
+  source:
+    remote:
+      path: BOOSEAppFinal/MyCircle.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Execute
+    path: BOOSEAppFinal/MyCircle.cs
+    startLine: 50
+  assemblies:
+  - BOOSEAppFinal
+  namespace: BOOSEAppFinal
+  summary: >-
+    Runs the Circle command.
+
+    Checks the parameter is valid, then draws a circle
+
+    at the pens current position.
+  example: []
+  syntax:
+    content: public override void Execute()
+    content.vb: Public Overrides Sub Execute()
+  overridden: BOOSE.Command.Execute
+  overload: BOOSEAppFinal.MyCircle.Execute*
+  exceptions:
+  - type: BOOSE.CanvasException
+    commentId: T:BOOSE.CanvasException
+    description: Thrown if the radius is not a positive whole number.
 references:
 - uid: BOOSEAppFinal
   commentId: N:BOOSEAppFinal
@@ -671,37 +671,6 @@ references:
   nameWithType.vb: MyCircle.New
   fullName.vb: BOOSEAppFinal.MyCircle.New
   name.vb: New
-- uid: BOOSE.CanvasException
-  commentId: T:BOOSE.CanvasException
-  isExternal: true
-  name: CanvasException
-  nameWithType: CanvasException
-  fullName: BOOSE.CanvasException
-- uid: BOOSE.Command.Execute
-  commentId: M:BOOSE.Command.Execute
-  parent: BOOSE.Command
-  isExternal: true
-  name: Execute()
-  nameWithType: Command.Execute()
-  fullName: BOOSE.Command.Execute()
-  spec.csharp:
-  - uid: BOOSE.Command.Execute
-    name: Execute
-    isExternal: true
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: BOOSE.Command.Execute
-    name: Execute
-    isExternal: true
-  - name: (
-  - name: )
-- uid: BOOSEAppFinal.MyCircle.Execute*
-  commentId: Overload:BOOSEAppFinal.MyCircle.Execute
-  href: BOOSEAppFinal.MyCircle.html#BOOSEAppFinal_MyCircle_Execute
-  name: Execute
-  nameWithType: MyCircle.Execute
-  fullName: BOOSEAppFinal.MyCircle.Execute
 - uid: BOOSE.CommandException
   commentId: T:BOOSE.CommandException
   isExternal: true
@@ -772,3 +741,34 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.string
   - name: (
   - name: )
+- uid: BOOSE.CanvasException
+  commentId: T:BOOSE.CanvasException
+  isExternal: true
+  name: CanvasException
+  nameWithType: CanvasException
+  fullName: BOOSE.CanvasException
+- uid: BOOSE.Command.Execute
+  commentId: M:BOOSE.Command.Execute
+  parent: BOOSE.Command
+  isExternal: true
+  name: Execute()
+  nameWithType: Command.Execute()
+  fullName: BOOSE.Command.Execute()
+  spec.csharp:
+  - uid: BOOSE.Command.Execute
+    name: Execute
+    isExternal: true
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSE.Command.Execute
+    name: Execute
+    isExternal: true
+  - name: (
+  - name: )
+- uid: BOOSEAppFinal.MyCircle.Execute*
+  commentId: Overload:BOOSEAppFinal.MyCircle.Execute
+  href: BOOSEAppFinal.MyCircle.html#BOOSEAppFinal_MyCircle_Execute
+  name: Execute
+  nameWithType: MyCircle.Execute
+  fullName: BOOSEAppFinal.MyCircle.Execute

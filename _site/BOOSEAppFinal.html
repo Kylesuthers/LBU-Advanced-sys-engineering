@@ -93,13 +93,58 @@ used within the BOOSE application.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.ArrayStore.html">ArrayStore</a></dt>
+      <dd><p>Stores named arrays for the current program run.
+Singleton so commands all use the same store.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.BooseRunner.html">BooseRunner</a></dt>
-      <dd></dd>
+      <dd><p>Main window for running BOOSE programs.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyArray.html">MyArray</a></dt>
+      <dd><p>Single array type that supports integer or real storage.
+Internally stores values as doubles; integer arrays reject fractional writes.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyArrayCommand.html">MyArrayCommand</a></dt>
+      <dd><p>Creates an integer array.
+Usage: array name size</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyAssign.html">MyAssign</a></dt>
+      <dd><p>Represents a custom assignment command in the BOOSE language.
+This command allows variables to be assigned values using expressions (e.g., x = 10 or x = y + 5).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyCall.html">MyCall</a></dt>
+      <dd><p>Minimal implementation for a &quot;call&quot; command.
+Kept intentionally small so the factory can instantiate it.
+Extend later to actually locate and invoke named methods.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyCast.html">MyCast</a></dt>
+      <dd><p>Minimal implementation for a &quot;cast&quot; command placeholder.
+Implement actual casting semantics later.</p>
+</dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyCircle.html">MyCircle</a></dt>
       <dd><p>Represents the Circle command, which drawing a circle
 using the provided radius at the current canvas position.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyCommand.html">MyCommand</a></dt>
+      <dd><p>Base class for all custom BOOSE commands.
+Adds flow-control support and exposes the custom
+<a class="xref" href="BOOSEAppFinal.MyStoredProgram.html">MyStoredProgram</a> instance.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -109,21 +154,127 @@ from the canvas’s current position to a new set of X and Y coordinates.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyElse.html">MyElse</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyEnd.html">MyEnd</a></dt>
+      <dd><p>Represents the end of a while loop in the BOOSE program.
+Handles control flow for exiting or repeating a loop based on the condition.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyEvalCommand.html">MyEvalCommand</a></dt>
+      <dd><p>Represents a command that evaluates an expression and assigns its value to a variable in the program.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyExpressions.html">MyExpressions</a></dt>
+      <dd><p>Provides methods for evaluating mathematical expressions with variable substitution.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyFlow.html">MyFlow</a></dt>
+      <dd><p>Tracks whether commands should be skipped,
+used by IF and ELSE.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyFor.html">MyFor</a></dt>
+      <dd><p>Represents a FOR-style loop command that supports
+var = start to end [step n] syntax and executes
+collected body lines for each iteration.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyIf.html">MyIf</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyInt.html">MyInt</a></dt>
+      <dd><p>Declares an integer variable, optionally with an initial value.
+Supports: int x   and   int x = 5</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyMethod.html">MyMethod</a></dt>
+      <dd><p>Represents a custom BOOSE method definition.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyMoveTo.html">MyMoveTo</a></dt>
-      <dd><p>Represents the MoveTo command, which simply moves the canvas cursor
-to a chosen X and Y position without drawing anything.</p>
+      <dd><p>MoveTo: moves the canvas cursor to (x,y) without drawing.
+Whole numbers only. Coordinates must be within the canvas bitmap bounds.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyParser.html">MyParser</a></dt>
-      <dd><p>Provides parsing functionality for BOOSE programs, allowing commands to be parsed
-and added to a stored program without enforcing BOOSE-specific limits.</p>
+      <dd><p>Custom parser.
+Reads program text line-by-line, creates command objects via AppCommandFactory,
+compiles them, and stores them in MyStoredProgram.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyPeek.html">MyPeek</a></dt>
+      <dd><p>Reads a value from an array into a variable.
+Usage: peek varName = arrayName index</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyPenColour.html">MyPenColour</a></dt>
+      <dd><p>Custom pen colour command that supports variables and expressions.
+Replaces the built-in BOOSE PenColour command.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyPoke.html">MyPoke</a></dt>
+      <dd><p>Writes a value into an array.
+Usage: poke arrayName index = value</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyReal.html">MyReal</a></dt>
+      <dd><p>Represents a command to declare or assign a real (double) variable in the BOOSE application.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyRect.html">MyRect</a></dt>
       <dd><p>Represents the Rect command, which draws a rectangle
 using the provided width and height at the current canvas position.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyStoredProgram.html">MyStoredProgram</a></dt>
+      <dd><p>Represents a stored program containing commands, variables, methods, and output management for execution.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyVariable.html">MyVariable</a></dt>
+      <dd><p>Base class for all variable types in the interpreter.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyVariables.html">MyVariables</a></dt>
+      <dd><p>Provides a static collection of named double variables and methods to manage them.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyWhile.html">MyWhile</a></dt>
+      <dd><p>Custom implementation of a WHILE loop.
+Replaces the BOOSE While command.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyWrite.html">MyWrite</a></dt>
+      <dd><p>Represents a command that writes the result of an expression or variable to the current canvas.</p>
+</dd>
+    </dl>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.IArrayStore.html">IArrayStore</a></dt>
+      <dd><p>Simple store for named integer arrays.</p>
 </dd>
     </dl>
 

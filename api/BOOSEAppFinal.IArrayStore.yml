@@ -1,0 +1,254 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSEAppFinal.IArrayStore
+  commentId: T:BOOSEAppFinal.IArrayStore
+  id: IArrayStore
+  parent: BOOSEAppFinal
+  children:
+  - BOOSEAppFinal.IArrayStore.Clear
+  - BOOSEAppFinal.IArrayStore.Create(System.String,System.Int32)
+  - BOOSEAppFinal.IArrayStore.Exists(System.String)
+  - BOOSEAppFinal.IArrayStore.Get(System.String)
+  langs:
+  - csharp
+  - vb
+  name: IArrayStore
+  nameWithType: IArrayStore
+  fullName: BOOSEAppFinal.IArrayStore
+  type: Interface
+  source:
+    remote:
+      path: BOOSEAppFinal/IArrayStore.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: IArrayStore
+    path: BOOSEAppFinal/IArrayStore.cs
+    startLine: 5
+  assemblies:
+  - BOOSEAppFinal
+  namespace: BOOSEAppFinal
+  summary: Simple store for named integer arrays.
+  example: []
+  syntax:
+    content: public interface IArrayStore
+    content.vb: Public Interface IArrayStore
+- uid: BOOSEAppFinal.IArrayStore.Exists(System.String)
+  commentId: M:BOOSEAppFinal.IArrayStore.Exists(System.String)
+  id: Exists(System.String)
+  parent: BOOSEAppFinal.IArrayStore
+  langs:
+  - csharp
+  - vb
+  name: Exists(string)
+  nameWithType: IArrayStore.Exists(string)
+  fullName: BOOSEAppFinal.IArrayStore.Exists(string)
+  type: Method
+  source:
+    remote:
+      path: BOOSEAppFinal/IArrayStore.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Exists
+    path: BOOSEAppFinal/IArrayStore.cs
+    startLine: 12
+  assemblies:
+  - BOOSEAppFinal
+  namespace: BOOSEAppFinal
+  summary: Determines whether an array with the specified name exists in the store.
+  example: []
+  syntax:
+    content: bool Exists(string name)
+    parameters:
+    - id: name
+      type: System.String
+      description: The name of the array to check for existence.
+    return:
+      type: System.Boolean
+      description: <code>true</code> if the array exists; otherwise, <code>false</code>.
+    content.vb: Function Exists(name As String) As Boolean
+  overload: BOOSEAppFinal.IArrayStore.Exists*
+  nameWithType.vb: IArrayStore.Exists(String)
+  fullName.vb: BOOSEAppFinal.IArrayStore.Exists(String)
+  name.vb: Exists(String)
+- uid: BOOSEAppFinal.IArrayStore.Create(System.String,System.Int32)
+  commentId: M:BOOSEAppFinal.IArrayStore.Create(System.String,System.Int32)
+  id: Create(System.String,System.Int32)
+  parent: BOOSEAppFinal.IArrayStore
+  langs:
+  - csharp
+  - vb
+  name: Create(string, int)
+  nameWithType: IArrayStore.Create(string, int)
+  fullName: BOOSEAppFinal.IArrayStore.Create(string, int)
+  type: Method
+  source:
+    remote:
+      path: BOOSEAppFinal/IArrayStore.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Create
+    path: BOOSEAppFinal/IArrayStore.cs
+    startLine: 19
+  assemblies:
+  - BOOSEAppFinal
+  namespace: BOOSEAppFinal
+  summary: Creates a new integer array with the specified name and size.
+  example: []
+  syntax:
+    content: void Create(string name, int size)
+    parameters:
+    - id: name
+      type: System.String
+      description: The name to assign to the new array.
+    - id: size
+      type: System.Int32
+      description: The size of the array to create.
+    content.vb: Sub Create(name As String, size As Integer)
+  overload: BOOSEAppFinal.IArrayStore.Create*
+  nameWithType.vb: IArrayStore.Create(String, Integer)
+  fullName.vb: BOOSEAppFinal.IArrayStore.Create(String, Integer)
+  name.vb: Create(String, Integer)
+- uid: BOOSEAppFinal.IArrayStore.Get(System.String)
+  commentId: M:BOOSEAppFinal.IArrayStore.Get(System.String)
+  id: Get(System.String)
+  parent: BOOSEAppFinal.IArrayStore
+  langs:
+  - csharp
+  - vb
+  name: Get(string)
+  nameWithType: IArrayStore.Get(string)
+  fullName: BOOSEAppFinal.IArrayStore.Get(string)
+  type: Method
+  source:
+    remote:
+      path: BOOSEAppFinal/IArrayStore.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Get
+    path: BOOSEAppFinal/IArrayStore.cs
+    startLine: 25
+  assemblies:
+  - BOOSEAppFinal
+  namespace: BOOSEAppFinal
+  summary: Retrieves the integer array associated with the specified name.
+  example: []
+  syntax:
+    content: MyArray Get(string name)
+    parameters:
+    - id: name
+      type: System.String
+      description: The name of the array to retrieve.
+    return:
+      type: BOOSEAppFinal.MyArray
+      description: The <xref href="BOOSEAppFinal.MyArray" data-throw-if-not-resolved="false"></xref> instance associated with the specified name.
+    content.vb: Function [Get](name As String) As MyArray
+  overload: BOOSEAppFinal.IArrayStore.Get*
+  nameWithType.vb: IArrayStore.Get(String)
+  fullName.vb: BOOSEAppFinal.IArrayStore.Get(String)
+  name.vb: Get(String)
+- uid: BOOSEAppFinal.IArrayStore.Clear
+  commentId: M:BOOSEAppFinal.IArrayStore.Clear
+  id: Clear
+  parent: BOOSEAppFinal.IArrayStore
+  langs:
+  - csharp
+  - vb
+  name: Clear()
+  nameWithType: IArrayStore.Clear()
+  fullName: BOOSEAppFinal.IArrayStore.Clear()
+  type: Method
+  source:
+    remote:
+      path: BOOSEAppFinal/IArrayStore.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Clear
+    path: BOOSEAppFinal/IArrayStore.cs
+    startLine: 29
+  assemblies:
+  - BOOSEAppFinal
+  namespace: BOOSEAppFinal
+  summary: Removes all arrays from the store.
+  example: []
+  syntax:
+    content: void Clear()
+    content.vb: Sub Clear()
+  overload: BOOSEAppFinal.IArrayStore.Clear*
+references:
+- uid: BOOSEAppFinal
+  commentId: N:BOOSEAppFinal
+  href: BOOSEAppFinal.html
+  name: BOOSEAppFinal
+  nameWithType: BOOSEAppFinal
+  fullName: BOOSEAppFinal
+- uid: BOOSEAppFinal.IArrayStore.Exists*
+  commentId: Overload:BOOSEAppFinal.IArrayStore.Exists
+  href: BOOSEAppFinal.IArrayStore.html#BOOSEAppFinal_IArrayStore_Exists_System_String_
+  name: Exists
+  nameWithType: IArrayStore.Exists
+  fullName: BOOSEAppFinal.IArrayStore.Exists
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: BOOSEAppFinal.IArrayStore.Create*
+  commentId: Overload:BOOSEAppFinal.IArrayStore.Create
+  href: BOOSEAppFinal.IArrayStore.html#BOOSEAppFinal_IArrayStore_Create_System_String_System_Int32_
+  name: Create
+  nameWithType: IArrayStore.Create
+  fullName: BOOSEAppFinal.IArrayStore.Create
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: BOOSEAppFinal.MyArray
+  commentId: T:BOOSEAppFinal.MyArray
+  parent: BOOSEAppFinal
+  href: BOOSEAppFinal.MyArray.html
+  name: MyArray
+  nameWithType: MyArray
+  fullName: BOOSEAppFinal.MyArray
+- uid: BOOSEAppFinal.IArrayStore.Get*
+  commentId: Overload:BOOSEAppFinal.IArrayStore.Get
+  href: BOOSEAppFinal.IArrayStore.html#BOOSEAppFinal_IArrayStore_Get_System_String_
+  name: Get
+  nameWithType: IArrayStore.Get
+  fullName: BOOSEAppFinal.IArrayStore.Get
+- uid: BOOSEAppFinal.IArrayStore.Clear*
+  commentId: Overload:BOOSEAppFinal.IArrayStore.Clear
+  href: BOOSEAppFinal.IArrayStore.html#BOOSEAppFinal_IArrayStore_Clear
+  name: Clear
+  nameWithType: IArrayStore.Clear
+  fullName: BOOSEAppFinal.IArrayStore.Clear

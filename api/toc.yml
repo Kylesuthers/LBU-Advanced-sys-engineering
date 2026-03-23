@@ -10,14 +10,65 @@ items:
   - uid: BOOSEAppFinal.AppCommandFactory
     name: AppCommandFactory
     type: Class
+  - uid: BOOSEAppFinal.ArrayStore
+    name: ArrayStore
+    type: Class
   - uid: BOOSEAppFinal.BooseRunner
     name: BooseRunner
+    type: Class
+  - uid: BOOSEAppFinal.IArrayStore
+    name: IArrayStore
+    type: Interface
+  - uid: BOOSEAppFinal.MyArray
+    name: MyArray
+    type: Class
+  - uid: BOOSEAppFinal.MyArrayCommand
+    name: MyArrayCommand
+    type: Class
+  - uid: BOOSEAppFinal.MyAssign
+    name: MyAssign
+    type: Class
+  - uid: BOOSEAppFinal.MyCall
+    name: MyCall
+    type: Class
+  - uid: BOOSEAppFinal.MyCast
+    name: MyCast
     type: Class
   - uid: BOOSEAppFinal.MyCircle
     name: MyCircle
     type: Class
+  - uid: BOOSEAppFinal.MyCommand
+    name: MyCommand
+    type: Class
   - uid: BOOSEAppFinal.MyDrawTo
     name: MyDrawTo
+    type: Class
+  - uid: BOOSEAppFinal.MyElse
+    name: MyElse
+    type: Class
+  - uid: BOOSEAppFinal.MyEnd
+    name: MyEnd
+    type: Class
+  - uid: BOOSEAppFinal.MyEvalCommand
+    name: MyEvalCommand
+    type: Class
+  - uid: BOOSEAppFinal.MyExpressions
+    name: MyExpressions
+    type: Class
+  - uid: BOOSEAppFinal.MyFlow
+    name: MyFlow
+    type: Class
+  - uid: BOOSEAppFinal.MyFor
+    name: MyFor
+    type: Class
+  - uid: BOOSEAppFinal.MyIf
+    name: MyIf
+    type: Class
+  - uid: BOOSEAppFinal.MyInt
+    name: MyInt
+    type: Class
+  - uid: BOOSEAppFinal.MyMethod
+    name: MyMethod
     type: Class
   - uid: BOOSEAppFinal.MyMoveTo
     name: MyMoveTo
@@ -25,8 +76,35 @@ items:
   - uid: BOOSEAppFinal.MyParser
     name: MyParser
     type: Class
+  - uid: BOOSEAppFinal.MyPeek
+    name: MyPeek
+    type: Class
+  - uid: BOOSEAppFinal.MyPenColour
+    name: MyPenColour
+    type: Class
+  - uid: BOOSEAppFinal.MyPoke
+    name: MyPoke
+    type: Class
+  - uid: BOOSEAppFinal.MyReal
+    name: MyReal
+    type: Class
   - uid: BOOSEAppFinal.MyRect
     name: MyRect
+    type: Class
+  - uid: BOOSEAppFinal.MyStoredProgram
+    name: MyStoredProgram
+    type: Class
+  - uid: BOOSEAppFinal.MyVariable
+    name: MyVariable
+    type: Class
+  - uid: BOOSEAppFinal.MyVariables
+    name: MyVariables
+    type: Class
+  - uid: BOOSEAppFinal.MyWhile
+    name: MyWhile
+    type: Class
+  - uid: BOOSEAppFinal.MyWrite
+    name: MyWrite
     type: Class
 - uid: BOOSEUnitTests
   name: BOOSEUnitTests
@@ -34,6 +112,15 @@ items:
   items:
   - uid: BOOSEUnitTests.MyAppCanvasTests
     name: MyAppCanvasTests
+    type: Class
+  - uid: BOOSEUnitTests.MyArrayTests
+    name: MyArrayTests
+    type: Class
+  - uid: BOOSEUnitTests.MyAssignTests
+    name: MyAssignTests
+    type: Class
+  - uid: BOOSEUnitTests.MyCallTests
+    name: MyCallTests
     type: Class
   - uid: BOOSEUnitTests.MyCircleTests
     name: MyCircleTests
@@ -44,10 +131,55 @@ items:
   - uid: BOOSEUnitTests.MyDrawToTests
     name: MyDrawToTests
     type: Class
+  - uid: BOOSEUnitTests.MyExpressionsTests
+    name: MyExpressionsTests
+    type: Class
+  - uid: BOOSEUnitTests.MyForTests
+    name: MyForTests
+    type: Class
+  - uid: BOOSEUnitTests.MyIfTests
+    name: MyIfTests
+    type: Class
+  - uid: BOOSEUnitTests.MyIntTests
+    name: MyIntTests
+    type: Class
+  - uid: BOOSEUnitTests.MyMethodTests
+    name: MyMethodTests
+    type: Class
   - uid: BOOSEUnitTests.MyMoveToTests
     name: MyMoveToTests
     type: Class
+  - uid: BOOSEUnitTests.MyParserTests
+    name: MyParserTests
+    type: Class
+  - uid: BOOSEUnitTests.MyPeekTests
+    name: MyPeekTests
+    type: Class
+  - uid: BOOSEUnitTests.MyPenColourTests
+    name: MyPenColourTests
+    type: Class
+  - uid: BOOSEUnitTests.MyPokeTests
+    name: MyPokeTests
+    type: Class
+  - uid: BOOSEUnitTests.MyRealTests
+    name: MyRealTests
+    type: Class
   - uid: BOOSEUnitTests.MyRectTests
     name: MyRectTests
+    type: Class
+  - uid: BOOSEUnitTests.MyStoredProgramTests
+    name: MyStoredProgramTests
+    type: Class
+  - uid: BOOSEUnitTests.MyVariablesTests
+    name: MyVariablesTests
+    type: Class
+  - uid: BOOSEUnitTests.MyWhileTests
+    name: MyWhileTests
+    type: Class
+  - uid: BOOSEUnitTests.MyWriteTests
+    name: MyWriteTests
+    type: Class
+  - uid: BOOSEUnitTests.TestBase
+    name: TestBase
     type: Class
 memberLayout: SamePage

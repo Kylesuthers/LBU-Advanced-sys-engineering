@@ -89,7 +89,7 @@ Class MyMoveToTests  <a class="header-action link-secondary" title="View source"
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[TestClass]
-public class MyMoveToTests</code></pre>
+public class MyMoveToTests : TestBase</code></pre>
   </div>
 
 
@@ -99,6 +99,7 @@ public class MyMoveToTests</code></pre>
     <dt>Inheritance</dt>
     <dd>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="BOOSEUnitTests.TestBase.html">TestBase</a></div>
       <div><span class="xref">MyMoveToTests</span></div>
     </dd>
   </dl>
@@ -108,6 +109,12 @@ public class MyMoveToTests</code></pre>
   <dl class="typelist inheritedMembers">
     <dt>Inherited Members</dt>
     <dd>
+    <div>
+      <a class="xref" href="BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest">TestBase.ResetBeforeEachTest()</a>
+    </div>
+    <div>
+      <a class="xref" href="BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest">TestBase.ResetAfterEachTest()</a>
+    </div>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
     </div>
@@ -140,11 +147,11 @@ public class MyMoveToTests</code></pre>
 </h2>
 
 
-  <a id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_ExceedingCanvasBoundaries_" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_ExceedingCanvasBoundaries*"></a>
+  <a id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_OutOfBounds_ThrowsCommandException_" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_OutOfBounds_ThrowsCommandException*"></a>
 
-  <h3 id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_ExceedingCanvasBoundaries" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_ExceedingCanvasBoundaries">
-  MoveTo_Command_ExceedingCanvasBoundaries()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMoveToTests.cs/#L123"><i class="bi bi-code-slash"></i></a>
+  <h3 id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_OutOfBounds_ThrowsCommandException" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_OutOfBounds_ThrowsCommandException">
+  MoveTo_Command_OutOfBounds_ThrowsCommandException()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMoveToTests.cs/#L75"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Verifies that coordinates outside the canvas boundaries
@@ -154,7 +161,7 @@ cause an exception.</p>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[TestMethod]
-public void MoveTo_Command_ExceedingCanvasBoundaries()</code></pre>
+public void MoveTo_Command_OutOfBounds_ThrowsCommandException()</code></pre>
   </div>
 
 
@@ -168,42 +175,8 @@ public void MoveTo_Command_ExceedingCanvasBoundaries()</code></pre>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
-    <dt><span class="xref">StoredProgramException</span></dt>
+    <dt><span class="xref">CommandException</span></dt>
     <dd><p>Thrown when the coordinates exceed the bitmap width or height.</p>
-</dd>
-  </dl>
-
-
-
-  <a id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_NonNumericalCoordinates_" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_NonNumericalCoordinates*"></a>
-
-  <h3 id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_NonNumericalCoordinates" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_NonNumericalCoordinates">
-  MoveTo_Command_NonNumericalCoordinates()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMoveToTests.cs/#L37"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>Verifies that non-numerical coordinates cause an exception.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[TestMethod]
-public void MoveTo_Command_NonNumericalCoordinates()</code></pre>
-  </div>
-
-
-
-
-
-
-
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><span class="xref">StoredProgramException</span></dt>
-    <dd><p>Thrown when parameters cannot be parsed into integers.</p>
 </dd>
   </dl>
 
@@ -238,11 +211,11 @@ public void MoveTo_Command_SetsPenToCorrectPosition()</code></pre>
 
 
 
-  <a id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_WithDoubleCoordinates_" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_WithDoubleCoordinates*"></a>
+  <a id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_WithDoubleCoordinates_ThrowsCommandException_" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_WithDoubleCoordinates_ThrowsCommandException*"></a>
 
-  <h3 id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_WithDoubleCoordinates" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_WithDoubleCoordinates">
-  MoveTo_Command_WithDoubleCoordinates()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMoveToTests.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  <h3 id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_WithDoubleCoordinates_ThrowsCommandException" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_WithDoubleCoordinates_ThrowsCommandException">
+  MoveTo_Command_WithDoubleCoordinates_ThrowsCommandException()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMoveToTests.cs/#L56"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Verifies that double (decimal) values cause an exception.</p>
@@ -251,7 +224,7 @@ public void MoveTo_Command_SetsPenToCorrectPosition()</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[TestMethod]
-public void MoveTo_Command_WithDoubleCoordinates()</code></pre>
+public void MoveTo_Command_WithDoubleCoordinates_ThrowsCommandException()</code></pre>
   </div>
 
 
@@ -265,18 +238,18 @@ public void MoveTo_Command_WithDoubleCoordinates()</code></pre>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
-    <dt><span class="xref">StoredProgramException</span></dt>
+    <dt><span class="xref">CommandException</span></dt>
     <dd><p>Thrown when a double (decimal) parameter is supplied.</p>
 </dd>
   </dl>
 
 
 
-  <a id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_WithNegativeCoordinates_" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_WithNegativeCoordinates*"></a>
+  <a id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_WithNegativeCoordinates_ThrowsCommandException_" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_WithNegativeCoordinates_ThrowsCommandException*"></a>
 
-  <h3 id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_WithNegativeCoordinates" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_WithNegativeCoordinates">
-  MoveTo_Command_WithNegativeCoordinates()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMoveToTests.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  <h3 id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_WithNegativeCoordinates_ThrowsCommandException" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_WithNegativeCoordinates_ThrowsCommandException">
+  MoveTo_Command_WithNegativeCoordinates_ThrowsCommandException()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMoveToTests.cs/#L38"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Verifies that negative coordinates cause an exception.</p>
@@ -285,7 +258,7 @@ public void MoveTo_Command_WithDoubleCoordinates()</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[TestMethod]
-public void MoveTo_Command_WithNegativeCoordinates()</code></pre>
+public void MoveTo_Command_WithNegativeCoordinates_ThrowsCommandException()</code></pre>
   </div>
 
 
@@ -299,43 +272,8 @@ public void MoveTo_Command_WithNegativeCoordinates()</code></pre>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
-    <dt><span class="xref">StoredProgramException</span></dt>
+    <dt><span class="xref">CommandException</span></dt>
     <dd><p>Thrown when either coordinate is below zero.</p>
-</dd>
-  </dl>
-
-
-
-  <a id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_WithZeroCoordinates_" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_WithZeroCoordinates*"></a>
-
-  <h3 id="BOOSEUnitTests_MyMoveToTests_MoveTo_Command_WithZeroCoordinates" data-uid="BOOSEUnitTests.MyMoveToTests.MoveTo_Command_WithZeroCoordinates">
-  MoveTo_Command_WithZeroCoordinates()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMoveToTests.cs/#L80"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>Verifies that zero coordinates cause an exception,
-as MoveTo requires positive integers.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[TestMethod]
-public void MoveTo_Command_WithZeroCoordinates()</code></pre>
-  </div>
-
-
-
-
-
-
-
-
-
-
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><span class="xref">StoredProgramException</span></dt>
-    <dd><p>Thrown when x and y equals zero.</p>
 </dd>
   </dl>
 

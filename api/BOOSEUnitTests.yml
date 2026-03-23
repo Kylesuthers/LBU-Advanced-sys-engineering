@@ -5,11 +5,29 @@ items:
   id: BOOSEUnitTests
   children:
   - BOOSEUnitTests.MyAppCanvasTests
+  - BOOSEUnitTests.MyArrayTests
+  - BOOSEUnitTests.MyAssignTests
+  - BOOSEUnitTests.MyCallTests
   - BOOSEUnitTests.MyCircleTests
   - BOOSEUnitTests.MyCommandFactoryTests
   - BOOSEUnitTests.MyDrawToTests
+  - BOOSEUnitTests.MyExpressionsTests
+  - BOOSEUnitTests.MyForTests
+  - BOOSEUnitTests.MyIfTests
+  - BOOSEUnitTests.MyIntTests
+  - BOOSEUnitTests.MyMethodTests
   - BOOSEUnitTests.MyMoveToTests
+  - BOOSEUnitTests.MyParserTests
+  - BOOSEUnitTests.MyPeekTests
+  - BOOSEUnitTests.MyPenColourTests
+  - BOOSEUnitTests.MyPokeTests
+  - BOOSEUnitTests.MyRealTests
   - BOOSEUnitTests.MyRectTests
+  - BOOSEUnitTests.MyStoredProgramTests
+  - BOOSEUnitTests.MyVariablesTests
+  - BOOSEUnitTests.MyWhileTests
+  - BOOSEUnitTests.MyWriteTests
+  - BOOSEUnitTests.TestBase
   langs:
   - csharp
   - vb
@@ -26,6 +44,24 @@ references:
   name: MyAppCanvasTests
   nameWithType: MyAppCanvasTests
   fullName: BOOSEUnitTests.MyAppCanvasTests
+- uid: BOOSEUnitTests.MyArrayTests
+  commentId: T:BOOSEUnitTests.MyArrayTests
+  href: BOOSEUnitTests.MyArrayTests.html
+  name: MyArrayTests
+  nameWithType: MyArrayTests
+  fullName: BOOSEUnitTests.MyArrayTests
+- uid: BOOSEUnitTests.MyAssignTests
+  commentId: T:BOOSEUnitTests.MyAssignTests
+  href: BOOSEUnitTests.MyAssignTests.html
+  name: MyAssignTests
+  nameWithType: MyAssignTests
+  fullName: BOOSEUnitTests.MyAssignTests
+- uid: BOOSEUnitTests.MyCallTests
+  commentId: T:BOOSEUnitTests.MyCallTests
+  href: BOOSEUnitTests.MyCallTests.html
+  name: MyCallTests
+  nameWithType: MyCallTests
+  fullName: BOOSEUnitTests.MyCallTests
 - uid: BOOSEUnitTests.MyCircleTests
   commentId: T:BOOSEUnitTests.MyCircleTests
   href: BOOSEUnitTests.MyCircleTests.html
@@ -44,15 +80,112 @@ references:
   name: MyDrawToTests
   nameWithType: MyDrawToTests
   fullName: BOOSEUnitTests.MyDrawToTests
+- uid: BOOSEUnitTests.MyExpressionsTests
+  commentId: T:BOOSEUnitTests.MyExpressionsTests
+  href: BOOSEUnitTests.MyExpressionsTests.html
+  name: MyExpressionsTests
+  nameWithType: MyExpressionsTests
+  fullName: BOOSEUnitTests.MyExpressionsTests
+- uid: BOOSEUnitTests.MyForTests
+  commentId: T:BOOSEUnitTests.MyForTests
+  href: BOOSEUnitTests.MyForTests.html
+  name: MyForTests
+  nameWithType: MyForTests
+  fullName: BOOSEUnitTests.MyForTests
+- uid: BOOSEUnitTests.MyIfTests
+  commentId: T:BOOSEUnitTests.MyIfTests
+  href: BOOSEUnitTests.MyIfTests.html
+  name: MyIfTests
+  nameWithType: MyIfTests
+  fullName: BOOSEUnitTests.MyIfTests
+- uid: BOOSEUnitTests.MyIntTests
+  commentId: T:BOOSEUnitTests.MyIntTests
+  href: BOOSEUnitTests.MyIntTests.html
+  name: MyIntTests
+  nameWithType: MyIntTests
+  fullName: BOOSEUnitTests.MyIntTests
+- uid: BOOSEUnitTests.MyMethodTests
+  commentId: T:BOOSEUnitTests.MyMethodTests
+  href: BOOSEUnitTests.MyMethodTests.html
+  name: MyMethodTests
+  nameWithType: MyMethodTests
+  fullName: BOOSEUnitTests.MyMethodTests
 - uid: BOOSEUnitTests.MyMoveToTests
   commentId: T:BOOSEUnitTests.MyMoveToTests
   href: BOOSEUnitTests.MyMoveToTests.html
   name: MyMoveToTests
   nameWithType: MyMoveToTests
   fullName: BOOSEUnitTests.MyMoveToTests
+- uid: BOOSEUnitTests.MyParserTests
+  commentId: T:BOOSEUnitTests.MyParserTests
+  href: BOOSEUnitTests.MyParserTests.html
+  name: MyParserTests
+  nameWithType: MyParserTests
+  fullName: BOOSEUnitTests.MyParserTests
+- uid: BOOSEUnitTests.MyPeekTests
+  commentId: T:BOOSEUnitTests.MyPeekTests
+  href: BOOSEUnitTests.MyPeekTests.html
+  name: MyPeekTests
+  nameWithType: MyPeekTests
+  fullName: BOOSEUnitTests.MyPeekTests
+- uid: BOOSEUnitTests.MyPenColourTests
+  commentId: T:BOOSEUnitTests.MyPenColourTests
+  href: BOOSEUnitTests.MyPenColourTests.html
+  name: MyPenColourTests
+  nameWithType: MyPenColourTests
+  fullName: BOOSEUnitTests.MyPenColourTests
+- uid: BOOSEUnitTests.MyPokeTests
+  commentId: T:BOOSEUnitTests.MyPokeTests
+  href: BOOSEUnitTests.MyPokeTests.html
+  name: MyPokeTests
+  nameWithType: MyPokeTests
+  fullName: BOOSEUnitTests.MyPokeTests
+- uid: BOOSEUnitTests.MyRealTests
+  commentId: T:BOOSEUnitTests.MyRealTests
+  href: BOOSEUnitTests.MyRealTests.html
+  name: MyRealTests
+  nameWithType: MyRealTests
+  fullName: BOOSEUnitTests.MyRealTests
 - uid: BOOSEUnitTests.MyRectTests
   commentId: T:BOOSEUnitTests.MyRectTests
   href: BOOSEUnitTests.MyRectTests.html
   name: MyRectTests
   nameWithType: MyRectTests
   fullName: BOOSEUnitTests.MyRectTests
+- uid: BOOSEUnitTests.MyStoredProgramTests
+  commentId: T:BOOSEUnitTests.MyStoredProgramTests
+  href: BOOSEUnitTests.MyStoredProgramTests.html
+  name: MyStoredProgramTests
+  nameWithType: MyStoredProgramTests
+  fullName: BOOSEUnitTests.MyStoredProgramTests
+- uid: BOOSEUnitTests.MyVariablesTests
+  commentId: T:BOOSEUnitTests.MyVariablesTests
+  href: BOOSEUnitTests.MyVariablesTests.html
+  name: MyVariablesTests
+  nameWithType: MyVariablesTests
+  fullName: BOOSEUnitTests.MyVariablesTests
+- uid: BOOSEUnitTests.MyWhileTests
+  commentId: T:BOOSEUnitTests.MyWhileTests
+  href: BOOSEUnitTests.MyWhileTests.html
+  name: MyWhileTests
+  nameWithType: MyWhileTests
+  fullName: BOOSEUnitTests.MyWhileTests
+- uid: BOOSEUnitTests.MyWriteTests
+  commentId: T:BOOSEUnitTests.MyWriteTests
+  href: BOOSEUnitTests.MyWriteTests.html
+  name: MyWriteTests
+  nameWithType: MyWriteTests
+  fullName: BOOSEUnitTests.MyWriteTests
+- uid: BOOSEUnitTests.TestBase
+  commentId: T:BOOSEUnitTests.TestBase
+  parent: BOOSEUnitTests
+  href: BOOSEUnitTests.TestBase.html
+  name: TestBase
+  nameWithType: TestBase
+  fullName: BOOSEUnitTests.TestBase
+- uid: BOOSEUnitTests
+  commentId: N:BOOSEUnitTests
+  href: BOOSEUnitTests.html
+  name: BOOSEUnitTests
+  nameWithType: BOOSEUnitTests
+  fullName: BOOSEUnitTests

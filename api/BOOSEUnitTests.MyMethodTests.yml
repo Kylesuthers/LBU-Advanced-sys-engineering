@@ -1,0 +1,490 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSEUnitTests.MyMethodTests
+  commentId: T:BOOSEUnitTests.MyMethodTests
+  id: MyMethodTests
+  parent: BOOSEUnitTests
+  children:
+  - BOOSEUnitTests.MyMethodTests.CheckParameters_ThrowsNotImplementedException
+  - BOOSEUnitTests.MyMethodTests.Constructor_CreatesInstance_Successfully
+  - BOOSEUnitTests.MyMethodTests.Execute_StoresMethodInProgramDictionary_WhenNameIsSet
+  langs:
+  - csharp
+  - vb
+  name: MyMethodTests
+  nameWithType: MyMethodTests
+  fullName: BOOSEUnitTests.MyMethodTests
+  type: Class
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMethodTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: MyMethodTests
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMethodTests.cs
+    startLine: 9
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Unit tests for <xref href="BOOSEAppFinal.MyMethod" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: >-
+      [TestClass]
+
+      public class MyMethodTests : TestBase
+    content.vb: >-
+      <TestClass>
+
+      Public Class MyMethodTests Inherits TestBase
+  inheritance:
+  - System.Object
+  - BOOSEUnitTests.TestBase
+  inheritedMembers:
+  - BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  - BOOSEUnitTests.TestBase.ResetAfterEachTest
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyMethodTests.Constructor_CreatesInstance_Successfully
+  commentId: M:BOOSEUnitTests.MyMethodTests.Constructor_CreatesInstance_Successfully
+  id: Constructor_CreatesInstance_Successfully
+  parent: BOOSEUnitTests.MyMethodTests
+  langs:
+  - csharp
+  - vb
+  name: Constructor_CreatesInstance_Successfully()
+  nameWithType: MyMethodTests.Constructor_CreatesInstance_Successfully()
+  fullName: BOOSEUnitTests.MyMethodTests.Constructor_CreatesInstance_Successfully()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMethodTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Constructor_CreatesInstance_Successfully
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMethodTests.cs
+    startLine: 15
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that the command can be instantiated.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Constructor_CreatesInstance_Successfully()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Constructor_CreatesInstance_Successfully()
+  overload: BOOSEUnitTests.MyMethodTests.Constructor_CreatesInstance_Successfully*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyMethodTests.Execute_StoresMethodInProgramDictionary_WhenNameIsSet
+  commentId: M:BOOSEUnitTests.MyMethodTests.Execute_StoresMethodInProgramDictionary_WhenNameIsSet
+  id: Execute_StoresMethodInProgramDictionary_WhenNameIsSet
+  parent: BOOSEUnitTests.MyMethodTests
+  langs:
+  - csharp
+  - vb
+  name: Execute_StoresMethodInProgramDictionary_WhenNameIsSet()
+  nameWithType: MyMethodTests.Execute_StoresMethodInProgramDictionary_WhenNameIsSet()
+  fullName: BOOSEUnitTests.MyMethodTests.Execute_StoresMethodInProgramDictionary_WhenNameIsSet()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMethodTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Execute_StoresMethodInProgramDictionary_WhenNameIsSet
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMethodTests.cs
+    startLine: 26
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that executing a method command stores it in the program method dictionary.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Execute_StoresMethodInProgramDictionary_WhenNameIsSet()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Execute_StoresMethodInProgramDictionary_WhenNameIsSet()
+  overload: BOOSEUnitTests.MyMethodTests.Execute_StoresMethodInProgramDictionary_WhenNameIsSet*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyMethodTests.CheckParameters_ThrowsNotImplementedException
+  commentId: M:BOOSEUnitTests.MyMethodTests.CheckParameters_ThrowsNotImplementedException
+  id: CheckParameters_ThrowsNotImplementedException
+  parent: BOOSEUnitTests.MyMethodTests
+  langs:
+  - csharp
+  - vb
+  name: CheckParameters_ThrowsNotImplementedException()
+  nameWithType: MyMethodTests.CheckParameters_ThrowsNotImplementedException()
+  fullName: BOOSEUnitTests.MyMethodTests.CheckParameters_ThrowsNotImplementedException()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMethodTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: CheckParameters_ThrowsNotImplementedException
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyMethodTests.cs
+    startLine: 44
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that parameter checking throws <xref href="System.NotImplementedException" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void CheckParameters_ThrowsNotImplementedException()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub CheckParameters_ThrowsNotImplementedException()
+  overload: BOOSEUnitTests.MyMethodTests.CheckParameters_ThrowsNotImplementedException*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+references:
+- uid: BOOSEAppFinal.MyMethod
+  commentId: T:BOOSEAppFinal.MyMethod
+  href: BOOSEAppFinal.MyMethod.html
+  name: MyMethod
+  nameWithType: MyMethod
+  fullName: BOOSEAppFinal.MyMethod
+- uid: BOOSEUnitTests
+  commentId: N:BOOSEUnitTests
+  href: BOOSEUnitTests.html
+  name: BOOSEUnitTests
+  nameWithType: BOOSEUnitTests
+  fullName: BOOSEUnitTests
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: BOOSEUnitTests.TestBase
+  commentId: T:BOOSEUnitTests.TestBase
+  parent: BOOSEUnitTests
+  href: BOOSEUnitTests.TestBase.html
+  name: TestBase
+  nameWithType: TestBase
+  fullName: BOOSEUnitTests.TestBase
+- uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  name: ResetBeforeEachTest()
+  nameWithType: TestBase.ResetBeforeEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetBeforeEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+- uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetAfterEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  name: ResetAfterEachTest()
+  nameWithType: TestBase.ResetAfterEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetAfterEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: BOOSEUnitTests.MyMethodTests.Constructor_CreatesInstance_Successfully*
+  commentId: Overload:BOOSEUnitTests.MyMethodTests.Constructor_CreatesInstance_Successfully
+  href: BOOSEUnitTests.MyMethodTests.html#BOOSEUnitTests_MyMethodTests_Constructor_CreatesInstance_Successfully
+  name: Constructor_CreatesInstance_Successfully
+  nameWithType: MyMethodTests.Constructor_CreatesInstance_Successfully
+  fullName: BOOSEUnitTests.MyMethodTests.Constructor_CreatesInstance_Successfully
+- uid: BOOSEUnitTests.MyMethodTests.Execute_StoresMethodInProgramDictionary_WhenNameIsSet*
+  commentId: Overload:BOOSEUnitTests.MyMethodTests.Execute_StoresMethodInProgramDictionary_WhenNameIsSet
+  href: BOOSEUnitTests.MyMethodTests.html#BOOSEUnitTests_MyMethodTests_Execute_StoresMethodInProgramDictionary_WhenNameIsSet
+  name: Execute_StoresMethodInProgramDictionary_WhenNameIsSet
+  nameWithType: MyMethodTests.Execute_StoresMethodInProgramDictionary_WhenNameIsSet
+  fullName: BOOSEUnitTests.MyMethodTests.Execute_StoresMethodInProgramDictionary_WhenNameIsSet
+- uid: System.NotImplementedException
+  commentId: T:System.NotImplementedException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.notimplementedexception
+  name: NotImplementedException
+  nameWithType: NotImplementedException
+  fullName: System.NotImplementedException
+- uid: BOOSEUnitTests.MyMethodTests.CheckParameters_ThrowsNotImplementedException*
+  commentId: Overload:BOOSEUnitTests.MyMethodTests.CheckParameters_ThrowsNotImplementedException
+  href: BOOSEUnitTests.MyMethodTests.html#BOOSEUnitTests_MyMethodTests_CheckParameters_ThrowsNotImplementedException
+  name: CheckParameters_ThrowsNotImplementedException
+  nameWithType: MyMethodTests.CheckParameters_ThrowsNotImplementedException
+  fullName: BOOSEUnitTests.MyMethodTests.CheckParameters_ThrowsNotImplementedException

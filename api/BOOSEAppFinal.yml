@@ -6,12 +6,38 @@ items:
   children:
   - BOOSEAppFinal.AppCanvas
   - BOOSEAppFinal.AppCommandFactory
+  - BOOSEAppFinal.ArrayStore
   - BOOSEAppFinal.BooseRunner
+  - BOOSEAppFinal.IArrayStore
+  - BOOSEAppFinal.MyArray
+  - BOOSEAppFinal.MyArrayCommand
+  - BOOSEAppFinal.MyAssign
+  - BOOSEAppFinal.MyCall
+  - BOOSEAppFinal.MyCast
   - BOOSEAppFinal.MyCircle
+  - BOOSEAppFinal.MyCommand
   - BOOSEAppFinal.MyDrawTo
+  - BOOSEAppFinal.MyElse
+  - BOOSEAppFinal.MyEnd
+  - BOOSEAppFinal.MyEvalCommand
+  - BOOSEAppFinal.MyExpressions
+  - BOOSEAppFinal.MyFlow
+  - BOOSEAppFinal.MyFor
+  - BOOSEAppFinal.MyIf
+  - BOOSEAppFinal.MyInt
+  - BOOSEAppFinal.MyMethod
   - BOOSEAppFinal.MyMoveTo
   - BOOSEAppFinal.MyParser
+  - BOOSEAppFinal.MyPeek
+  - BOOSEAppFinal.MyPenColour
+  - BOOSEAppFinal.MyPoke
+  - BOOSEAppFinal.MyReal
   - BOOSEAppFinal.MyRect
+  - BOOSEAppFinal.MyStoredProgram
+  - BOOSEAppFinal.MyVariable
+  - BOOSEAppFinal.MyVariables
+  - BOOSEAppFinal.MyWhile
+  - BOOSEAppFinal.MyWrite
   langs:
   - csharp
   - vb
@@ -24,34 +50,140 @@ items:
 references:
 - uid: BOOSEAppFinal.AppCanvas
   commentId: T:BOOSEAppFinal.AppCanvas
+  parent: BOOSEAppFinal
   href: BOOSEAppFinal.AppCanvas.html
   name: AppCanvas
   nameWithType: AppCanvas
   fullName: BOOSEAppFinal.AppCanvas
 - uid: BOOSEAppFinal.AppCommandFactory
   commentId: T:BOOSEAppFinal.AppCommandFactory
+  parent: BOOSEAppFinal
   href: BOOSEAppFinal.AppCommandFactory.html
   name: AppCommandFactory
   nameWithType: AppCommandFactory
   fullName: BOOSEAppFinal.AppCommandFactory
+- uid: BOOSEAppFinal.ArrayStore
+  commentId: T:BOOSEAppFinal.ArrayStore
+  parent: BOOSEAppFinal
+  href: BOOSEAppFinal.ArrayStore.html
+  name: ArrayStore
+  nameWithType: ArrayStore
+  fullName: BOOSEAppFinal.ArrayStore
 - uid: BOOSEAppFinal.BooseRunner
   commentId: T:BOOSEAppFinal.BooseRunner
   href: BOOSEAppFinal.BooseRunner.html
   name: BooseRunner
   nameWithType: BooseRunner
   fullName: BOOSEAppFinal.BooseRunner
+- uid: BOOSEAppFinal.IArrayStore
+  commentId: T:BOOSEAppFinal.IArrayStore
+  href: BOOSEAppFinal.IArrayStore.html
+  name: IArrayStore
+  nameWithType: IArrayStore
+  fullName: BOOSEAppFinal.IArrayStore
+- uid: BOOSEAppFinal.MyArray
+  commentId: T:BOOSEAppFinal.MyArray
+  parent: BOOSEAppFinal
+  href: BOOSEAppFinal.MyArray.html
+  name: MyArray
+  nameWithType: MyArray
+  fullName: BOOSEAppFinal.MyArray
+- uid: BOOSEAppFinal.MyArrayCommand
+  commentId: T:BOOSEAppFinal.MyArrayCommand
+  href: BOOSEAppFinal.MyArrayCommand.html
+  name: MyArrayCommand
+  nameWithType: MyArrayCommand
+  fullName: BOOSEAppFinal.MyArrayCommand
+- uid: BOOSEAppFinal.MyAssign
+  commentId: T:BOOSEAppFinal.MyAssign
+  href: BOOSEAppFinal.MyAssign.html
+  name: MyAssign
+  nameWithType: MyAssign
+  fullName: BOOSEAppFinal.MyAssign
+- uid: BOOSEAppFinal.MyCall
+  commentId: T:BOOSEAppFinal.MyCall
+  href: BOOSEAppFinal.MyCall.html
+  name: MyCall
+  nameWithType: MyCall
+  fullName: BOOSEAppFinal.MyCall
+- uid: BOOSEAppFinal.MyCast
+  commentId: T:BOOSEAppFinal.MyCast
+  href: BOOSEAppFinal.MyCast.html
+  name: MyCast
+  nameWithType: MyCast
+  fullName: BOOSEAppFinal.MyCast
 - uid: BOOSEAppFinal.MyCircle
   commentId: T:BOOSEAppFinal.MyCircle
   href: BOOSEAppFinal.MyCircle.html
   name: MyCircle
   nameWithType: MyCircle
   fullName: BOOSEAppFinal.MyCircle
+- uid: BOOSEAppFinal.MyCommand
+  commentId: T:BOOSEAppFinal.MyCommand
+  href: BOOSEAppFinal.MyCommand.html
+  name: MyCommand
+  nameWithType: MyCommand
+  fullName: BOOSEAppFinal.MyCommand
 - uid: BOOSEAppFinal.MyDrawTo
   commentId: T:BOOSEAppFinal.MyDrawTo
   href: BOOSEAppFinal.MyDrawTo.html
   name: MyDrawTo
   nameWithType: MyDrawTo
   fullName: BOOSEAppFinal.MyDrawTo
+- uid: BOOSEAppFinal.MyElse
+  commentId: T:BOOSEAppFinal.MyElse
+  href: BOOSEAppFinal.MyElse.html
+  name: MyElse
+  nameWithType: MyElse
+  fullName: BOOSEAppFinal.MyElse
+- uid: BOOSEAppFinal.MyEnd
+  commentId: T:BOOSEAppFinal.MyEnd
+  href: BOOSEAppFinal.MyEnd.html
+  name: MyEnd
+  nameWithType: MyEnd
+  fullName: BOOSEAppFinal.MyEnd
+- uid: BOOSEAppFinal.MyEvalCommand
+  commentId: T:BOOSEAppFinal.MyEvalCommand
+  href: BOOSEAppFinal.MyEvalCommand.html
+  name: MyEvalCommand
+  nameWithType: MyEvalCommand
+  fullName: BOOSEAppFinal.MyEvalCommand
+- uid: BOOSEAppFinal.MyExpressions
+  commentId: T:BOOSEAppFinal.MyExpressions
+  href: BOOSEAppFinal.MyExpressions.html
+  name: MyExpressions
+  nameWithType: MyExpressions
+  fullName: BOOSEAppFinal.MyExpressions
+- uid: BOOSEAppFinal.MyFlow
+  commentId: T:BOOSEAppFinal.MyFlow
+  href: BOOSEAppFinal.MyFlow.html
+  name: MyFlow
+  nameWithType: MyFlow
+  fullName: BOOSEAppFinal.MyFlow
+- uid: BOOSEAppFinal.MyFor
+  commentId: T:BOOSEAppFinal.MyFor
+  href: BOOSEAppFinal.MyFor.html
+  name: MyFor
+  nameWithType: MyFor
+  fullName: BOOSEAppFinal.MyFor
+- uid: BOOSEAppFinal.MyIf
+  commentId: T:BOOSEAppFinal.MyIf
+  href: BOOSEAppFinal.MyIf.html
+  name: MyIf
+  nameWithType: MyIf
+  fullName: BOOSEAppFinal.MyIf
+- uid: BOOSEAppFinal.MyInt
+  commentId: T:BOOSEAppFinal.MyInt
+  href: BOOSEAppFinal.MyInt.html
+  name: MyInt
+  nameWithType: MyInt
+  fullName: BOOSEAppFinal.MyInt
+- uid: BOOSEAppFinal.MyMethod
+  commentId: T:BOOSEAppFinal.MyMethod
+  href: BOOSEAppFinal.MyMethod.html
+  name: MyMethod
+  nameWithType: MyMethod
+  fullName: BOOSEAppFinal.MyMethod
 - uid: BOOSEAppFinal.MyMoveTo
   commentId: T:BOOSEAppFinal.MyMoveTo
   href: BOOSEAppFinal.MyMoveTo.html
@@ -64,9 +196,71 @@ references:
   name: MyParser
   nameWithType: MyParser
   fullName: BOOSEAppFinal.MyParser
+- uid: BOOSEAppFinal.MyPeek
+  commentId: T:BOOSEAppFinal.MyPeek
+  href: BOOSEAppFinal.MyPeek.html
+  name: MyPeek
+  nameWithType: MyPeek
+  fullName: BOOSEAppFinal.MyPeek
+- uid: BOOSEAppFinal.MyPenColour
+  commentId: T:BOOSEAppFinal.MyPenColour
+  href: BOOSEAppFinal.MyPenColour.html
+  name: MyPenColour
+  nameWithType: MyPenColour
+  fullName: BOOSEAppFinal.MyPenColour
+- uid: BOOSEAppFinal.MyPoke
+  commentId: T:BOOSEAppFinal.MyPoke
+  href: BOOSEAppFinal.MyPoke.html
+  name: MyPoke
+  nameWithType: MyPoke
+  fullName: BOOSEAppFinal.MyPoke
+- uid: BOOSEAppFinal.MyReal
+  commentId: T:BOOSEAppFinal.MyReal
+  href: BOOSEAppFinal.MyReal.html
+  name: MyReal
+  nameWithType: MyReal
+  fullName: BOOSEAppFinal.MyReal
 - uid: BOOSEAppFinal.MyRect
   commentId: T:BOOSEAppFinal.MyRect
   href: BOOSEAppFinal.MyRect.html
   name: MyRect
   nameWithType: MyRect
   fullName: BOOSEAppFinal.MyRect
+- uid: BOOSEAppFinal.MyStoredProgram
+  commentId: T:BOOSEAppFinal.MyStoredProgram
+  parent: BOOSEAppFinal
+  href: BOOSEAppFinal.MyStoredProgram.html
+  name: MyStoredProgram
+  nameWithType: MyStoredProgram
+  fullName: BOOSEAppFinal.MyStoredProgram
+- uid: BOOSEAppFinal.MyVariable
+  commentId: T:BOOSEAppFinal.MyVariable
+  parent: BOOSEAppFinal
+  href: BOOSEAppFinal.MyVariable.html
+  name: MyVariable
+  nameWithType: MyVariable
+  fullName: BOOSEAppFinal.MyVariable
+- uid: BOOSEAppFinal.MyVariables
+  commentId: T:BOOSEAppFinal.MyVariables
+  href: BOOSEAppFinal.MyVariables.html
+  name: MyVariables
+  nameWithType: MyVariables
+  fullName: BOOSEAppFinal.MyVariables
+- uid: BOOSEAppFinal.MyWhile
+  commentId: T:BOOSEAppFinal.MyWhile
+  href: BOOSEAppFinal.MyWhile.html
+  name: MyWhile
+  nameWithType: MyWhile
+  fullName: BOOSEAppFinal.MyWhile
+- uid: BOOSEAppFinal.MyWrite
+  commentId: T:BOOSEAppFinal.MyWrite
+  href: BOOSEAppFinal.MyWrite.html
+  name: MyWrite
+  nameWithType: MyWrite
+  fullName: BOOSEAppFinal.MyWrite
+- uid: BOOSEAppFinal
+  commentId: N:BOOSEAppFinal
+  href: BOOSEAppFinal.html
+  name: BOOSEAppFinal
+  nameWithType: BOOSEAppFinal
+  fullName: BOOSEAppFinal

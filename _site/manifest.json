@@ -40,6 +40,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.ArrayStore.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.ArrayStore.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.ArrayStore",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.ArrayStore.yml\" sourcestartlinenumber=\"1\">Stores named arrays for the current program run.\nSingleton so commands all use the same store.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSEAppFinal.BooseRunner.yml",
       "output": {
         ".html": {
@@ -50,7 +64,91 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEAppFinal.BooseRunner",
-      "Summary": null
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.BooseRunner.yml\" sourcestartlinenumber=\"1\">Main window for running BOOSE programs.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.IArrayStore.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.IArrayStore.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.IArrayStore",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.IArrayStore.yml\" sourcestartlinenumber=\"1\">Simple store for named integer arrays.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyArray.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyArray.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyArray",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyArray.yml\" sourcestartlinenumber=\"1\">Single array type that supports integer or real storage.\nInternally stores values as doubles; integer arrays reject fractional writes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyArrayCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyArrayCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyArrayCommand",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyArrayCommand.yml\" sourcestartlinenumber=\"1\">Creates an integer array.\nUsage: array name size</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyAssign.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyAssign.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyAssign",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyAssign.yml\" sourcestartlinenumber=\"1\">Represents a custom assignment command in the BOOSE language.\nThis command allows variables to be assigned values using expressions (e.g., x = 10 or x = y + 5).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyCall.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyCall.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyCall",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyCall.yml\" sourcestartlinenumber=\"1\">Minimal implementation for a &quot;call&quot; command.\nKept intentionally small so the factory can instantiate it.\nExtend later to actually locate and invoke named methods.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyCast.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyCast.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyCast",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyCast.yml\" sourcestartlinenumber=\"1\">Minimal implementation for a &quot;cast&quot; command placeholder.\nImplement actual casting semantics later.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -68,6 +166,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyCommand",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyCommand.yml\" sourcestartlinenumber=\"1\">Base class for all custom BOOSE commands.\nAdds flow-control support and exposes the custom\n<xref href=\"BOOSEAppFinal.MyStoredProgram\" data-throw-if-not-resolved=\"false\"></xref> instance.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSEAppFinal.MyDrawTo.yml",
       "output": {
         ".html": {
@@ -82,6 +194,132 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyElse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyElse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyElse",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyEnd.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyEnd.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyEnd",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyEnd.yml\" sourcestartlinenumber=\"1\">Represents the end of a while loop in the BOOSE program.\nHandles control flow for exiting or repeating a loop based on the condition.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyEvalCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyEvalCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyEvalCommand",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyEvalCommand.yml\" sourcestartlinenumber=\"1\">Represents a command that evaluates an expression and assigns its value to a variable in the program.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyExpressions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyExpressions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyExpressions",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyExpressions.yml\" sourcestartlinenumber=\"1\">Provides methods for evaluating mathematical expressions with variable substitution.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyFlow.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyFlow.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyFlow",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyFlow.yml\" sourcestartlinenumber=\"1\">Tracks whether commands should be skipped,\nused by IF and ELSE.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyFor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyFor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyFor",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyFor.yml\" sourcestartlinenumber=\"1\">Represents a FOR-style loop command that supports\nvar = start to end [step n] syntax and executes\ncollected body lines for each iteration.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyIf.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyIf.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyIf",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyInt.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyInt.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyInt",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyInt.yml\" sourcestartlinenumber=\"1\">Declares an integer variable, optionally with an initial value.\nSupports: int x   and   int x = 5</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyMethod.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyMethod.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyMethod",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyMethod.yml\" sourcestartlinenumber=\"1\">Represents a custom BOOSE method definition.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSEAppFinal.MyMoveTo.yml",
       "output": {
         ".html": {
@@ -92,7 +330,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEAppFinal.MyMoveTo",
-      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyMoveTo.yml\" sourcestartlinenumber=\"1\">Represents the MoveTo command, which simply moves the canvas cursor\nto a chosen X and Y position without drawing anything.</p>\n"
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyMoveTo.yml\" sourcestartlinenumber=\"1\">MoveTo: moves the canvas cursor to (x,y) without drawing.\nWhole numbers only. Coordinates must be within the canvas bitmap bounds.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -106,7 +344,63 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEAppFinal.MyParser",
-      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyParser.yml\" sourcestartlinenumber=\"1\">Provides parsing functionality for BOOSE programs, allowing commands to be parsed\nand added to a stored program without enforcing BOOSE-specific limits.</p>\n"
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyParser.yml\" sourcestartlinenumber=\"1\">Custom parser.\nReads program text line-by-line, creates command objects via AppCommandFactory,\ncompiles them, and stores them in MyStoredProgram.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyPeek.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyPeek.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyPeek",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyPeek.yml\" sourcestartlinenumber=\"1\">Reads a value from an array into a variable.\nUsage: peek varName = arrayName index</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyPenColour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyPenColour.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyPenColour",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyPenColour.yml\" sourcestartlinenumber=\"1\">Custom pen colour command that supports variables and expressions.\nReplaces the built-in BOOSE PenColour command.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyPoke.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyPoke.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyPoke",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyPoke.yml\" sourcestartlinenumber=\"1\">Writes a value into an array.\nUsage: poke arrayName index = value</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyReal.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyReal.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyReal",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyReal.yml\" sourcestartlinenumber=\"1\">Represents a command to declare or assign a real (double) variable in the BOOSE application.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -121,6 +415,76 @@
       "IsMRef": true,
       "Title": "BOOSEAppFinal.MyRect",
       "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyRect.yml\" sourcestartlinenumber=\"1\">Represents the Rect command, which draws a rectangle\nusing the provided width and height at the current canvas position.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyStoredProgram.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyStoredProgram.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyStoredProgram",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyStoredProgram.yml\" sourcestartlinenumber=\"1\">Represents a stored program containing commands, variables, methods, and output management for execution.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyVariable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyVariable.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyVariable",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyVariable.yml\" sourcestartlinenumber=\"1\">Base class for all variable types in the interpreter.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyVariables.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyVariables.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyVariables",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyVariables.yml\" sourcestartlinenumber=\"1\">Provides a static collection of named double variables and methods to manage them.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyWhile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyWhile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyWhile",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyWhile.yml\" sourcestartlinenumber=\"1\">Custom implementation of a WHILE loop.\nReplaces the BOOSE While command.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyWrite.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyWrite.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyWrite",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyWrite.yml\" sourcestartlinenumber=\"1\">Represents a command that writes the result of an expression or variable to the current canvas.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -149,6 +513,48 @@
       "IsMRef": true,
       "Title": "BOOSEUnitTests.MyAppCanvasTests",
       "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyAppCanvasTests.yml\" sourcestartlinenumber=\"1\">Contains unit tests for checking that the <xref href=\"BOOSEAppFinal.AppCanvas\" data-throw-if-not-resolved=\"false\"></xref> behaves as expected.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyArrayTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyArrayTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyArrayTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyArrayTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyArray\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyAssignTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyAssignTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyAssignTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyAssignTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyAssign\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyCallTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyCallTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyCallTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyCallTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyCall\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -194,6 +600,76 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyExpressionsTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyExpressionsTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyExpressionsTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyExpressionsTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyExpressions\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyForTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyForTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyForTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyForTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyFor\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyIfTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyIfTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyIfTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyIfTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyIf\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyIntTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyIntTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyIntTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyIntTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyInt\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyMethodTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyMethodTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyMethodTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyMethodTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyMethod\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSEUnitTests.MyMoveToTests.yml",
       "output": {
         ".html": {
@@ -208,6 +684,76 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyParserTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyParserTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyParserTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyParserTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the <xref href=\"BOOSEAppFinal.MyParser\" data-throw-if-not-resolved=\"false\"></xref> class.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyPeekTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyPeekTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyPeekTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyPeekTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyPeek\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyPenColourTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyPenColourTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyPenColourTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyPenColourTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyPenColour\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyPokeTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyPokeTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyPokeTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyPokeTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyPoke\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyRealTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyRealTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyRealTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyRealTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyReal\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSEUnitTests.MyRectTests.yml",
       "output": {
         ".html": {
@@ -218,7 +764,77 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEUnitTests.MyRectTests",
-      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyRectTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the <xref href=\"BOOSEAppFinal.MyRect\" data-throw-if-not-resolved=\"false\"></xref> command.\nThese tests check that rectangles are drawn correctly\nand that invalid input produces the expected exceptions.</p>\n"
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyRectTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the <xref href=\"BOOSEAppFinal.MyRect\" data-throw-if-not-resolved=\"false\"></xref> command.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyStoredProgramTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyStoredProgramTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyStoredProgramTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyStoredProgramTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyStoredProgram\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyVariablesTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyVariablesTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyVariablesTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyVariablesTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyVariables\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyWhileTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyWhileTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyWhileTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyWhileTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyWhile\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.MyWriteTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.MyWriteTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.MyWriteTests",
+      "Summary": "<p sourcefile=\"api/BOOSEUnitTests.MyWriteTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSEAppFinal.MyWrite\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEUnitTests.TestBase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEUnitTests.TestBase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEUnitTests.TestBase",
+      "Summary": null
     },
     {
       "type": "ManagedReference",

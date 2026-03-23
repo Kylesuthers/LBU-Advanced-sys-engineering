@@ -1,0 +1,534 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSEUnitTests.MyPeekTests
+  commentId: T:BOOSEUnitTests.MyPeekTests
+  id: MyPeekTests
+  parent: BOOSEUnitTests
+  children:
+  - BOOSEUnitTests.MyPeekTests.Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared
+  - BOOSEUnitTests.MyPeekTests.Execute_ThrowsException_WhenArrayDoesNotExist
+  - BOOSEUnitTests.MyPeekTests.Set_ThrowsException_WhenSyntaxIsInvalid
+  - BOOSEUnitTests.MyPeekTests.Setup
+  langs:
+  - csharp
+  - vb
+  name: MyPeekTests
+  nameWithType: MyPeekTests
+  fullName: BOOSEUnitTests.MyPeekTests
+  type: Class
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPeekTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: MyPeekTests
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPeekTests.cs
+    startLine: 10
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Unit tests for <xref href="BOOSEAppFinal.MyPeek" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: >-
+      [TestClass]
+
+      public class MyPeekTests : TestBase
+    content.vb: >-
+      <TestClass>
+
+      Public Class MyPeekTests Inherits TestBase
+  inheritance:
+  - System.Object
+  - BOOSEUnitTests.TestBase
+  inheritedMembers:
+  - BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  - BOOSEUnitTests.TestBase.ResetAfterEachTest
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyPeekTests.Setup
+  commentId: M:BOOSEUnitTests.MyPeekTests.Setup
+  id: Setup
+  parent: BOOSEUnitTests.MyPeekTests
+  langs:
+  - csharp
+  - vb
+  name: Setup()
+  nameWithType: MyPeekTests.Setup()
+  fullName: BOOSEUnitTests.MyPeekTests.Setup()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPeekTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Setup
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPeekTests.cs
+    startLine: 16
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Clears shared array and variable state before each test.
+  example: []
+  syntax:
+    content: >-
+      [TestInitialize]
+
+      public void Setup()
+    content.vb: >-
+      <TestInitialize>
+
+      Public Sub Setup()
+  overload: BOOSEUnitTests.MyPeekTests.Setup*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestInitializeAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestInitializeAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyPeekTests.Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared
+  commentId: M:BOOSEUnitTests.MyPeekTests.Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared
+  id: Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared
+  parent: BOOSEUnitTests.MyPeekTests
+  langs:
+  - csharp
+  - vb
+  name: Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared()
+  nameWithType: MyPeekTests.Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared()
+  fullName: BOOSEUnitTests.MyPeekTests.Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPeekTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPeekTests.cs
+    startLine: 26
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that peek reads an array value into a global variable when the target is not predeclared.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared()
+  overload: BOOSEUnitTests.MyPeekTests.Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyPeekTests.Set_ThrowsException_WhenSyntaxIsInvalid
+  commentId: M:BOOSEUnitTests.MyPeekTests.Set_ThrowsException_WhenSyntaxIsInvalid
+  id: Set_ThrowsException_WhenSyntaxIsInvalid
+  parent: BOOSEUnitTests.MyPeekTests
+  langs:
+  - csharp
+  - vb
+  name: Set_ThrowsException_WhenSyntaxIsInvalid()
+  nameWithType: MyPeekTests.Set_ThrowsException_WhenSyntaxIsInvalid()
+  fullName: BOOSEUnitTests.MyPeekTests.Set_ThrowsException_WhenSyntaxIsInvalid()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPeekTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Set_ThrowsException_WhenSyntaxIsInvalid
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPeekTests.cs
+    startLine: 46
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that invalid peek syntax throws a <xref href="BOOSE.CommandException" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Set_ThrowsException_WhenSyntaxIsInvalid()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Set_ThrowsException_WhenSyntaxIsInvalid()
+  overload: BOOSEUnitTests.MyPeekTests.Set_ThrowsException_WhenSyntaxIsInvalid*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyPeekTests.Execute_ThrowsException_WhenArrayDoesNotExist
+  commentId: M:BOOSEUnitTests.MyPeekTests.Execute_ThrowsException_WhenArrayDoesNotExist
+  id: Execute_ThrowsException_WhenArrayDoesNotExist
+  parent: BOOSEUnitTests.MyPeekTests
+  langs:
+  - csharp
+  - vb
+  name: Execute_ThrowsException_WhenArrayDoesNotExist()
+  nameWithType: MyPeekTests.Execute_ThrowsException_WhenArrayDoesNotExist()
+  fullName: BOOSEUnitTests.MyPeekTests.Execute_ThrowsException_WhenArrayDoesNotExist()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPeekTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Execute_ThrowsException_WhenArrayDoesNotExist
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyPeekTests.cs
+    startLine: 62
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that execution throws when the referenced array does not exist.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Execute_ThrowsException_WhenArrayDoesNotExist()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Execute_ThrowsException_WhenArrayDoesNotExist()
+  overload: BOOSEUnitTests.MyPeekTests.Execute_ThrowsException_WhenArrayDoesNotExist*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+references:
+- uid: BOOSEAppFinal.MyPeek
+  commentId: T:BOOSEAppFinal.MyPeek
+  href: BOOSEAppFinal.MyPeek.html
+  name: MyPeek
+  nameWithType: MyPeek
+  fullName: BOOSEAppFinal.MyPeek
+- uid: BOOSEUnitTests
+  commentId: N:BOOSEUnitTests
+  href: BOOSEUnitTests.html
+  name: BOOSEUnitTests
+  nameWithType: BOOSEUnitTests
+  fullName: BOOSEUnitTests
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: BOOSEUnitTests.TestBase
+  commentId: T:BOOSEUnitTests.TestBase
+  parent: BOOSEUnitTests
+  href: BOOSEUnitTests.TestBase.html
+  name: TestBase
+  nameWithType: TestBase
+  fullName: BOOSEUnitTests.TestBase
+- uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  name: ResetBeforeEachTest()
+  nameWithType: TestBase.ResetBeforeEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetBeforeEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+- uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetAfterEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  name: ResetAfterEachTest()
+  nameWithType: TestBase.ResetAfterEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetAfterEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: BOOSEUnitTests.MyPeekTests.Setup*
+  commentId: Overload:BOOSEUnitTests.MyPeekTests.Setup
+  href: BOOSEUnitTests.MyPeekTests.html#BOOSEUnitTests_MyPeekTests_Setup
+  name: Setup
+  nameWithType: MyPeekTests.Setup
+  fullName: BOOSEUnitTests.MyPeekTests.Setup
+- uid: BOOSEUnitTests.MyPeekTests.Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared*
+  commentId: Overload:BOOSEUnitTests.MyPeekTests.Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared
+  href: BOOSEUnitTests.MyPeekTests.html#BOOSEUnitTests_MyPeekTests_Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared
+  name: Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared
+  nameWithType: MyPeekTests.Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared
+  fullName: BOOSEUnitTests.MyPeekTests.Execute_ReadsValueFromArray_IntoGlobalVariables_WhenTargetIsUndeclared
+- uid: BOOSE.CommandException
+  commentId: T:BOOSE.CommandException
+  isExternal: true
+  name: CommandException
+  nameWithType: CommandException
+  fullName: BOOSE.CommandException
+- uid: BOOSEUnitTests.MyPeekTests.Set_ThrowsException_WhenSyntaxIsInvalid*
+  commentId: Overload:BOOSEUnitTests.MyPeekTests.Set_ThrowsException_WhenSyntaxIsInvalid
+  href: BOOSEUnitTests.MyPeekTests.html#BOOSEUnitTests_MyPeekTests_Set_ThrowsException_WhenSyntaxIsInvalid
+  name: Set_ThrowsException_WhenSyntaxIsInvalid
+  nameWithType: MyPeekTests.Set_ThrowsException_WhenSyntaxIsInvalid
+  fullName: BOOSEUnitTests.MyPeekTests.Set_ThrowsException_WhenSyntaxIsInvalid
+- uid: BOOSEUnitTests.MyPeekTests.Execute_ThrowsException_WhenArrayDoesNotExist*
+  commentId: Overload:BOOSEUnitTests.MyPeekTests.Execute_ThrowsException_WhenArrayDoesNotExist
+  href: BOOSEUnitTests.MyPeekTests.html#BOOSEUnitTests_MyPeekTests_Execute_ThrowsException_WhenArrayDoesNotExist
+  name: Execute_ThrowsException_WhenArrayDoesNotExist
+  nameWithType: MyPeekTests.Execute_ThrowsException_WhenArrayDoesNotExist
+  fullName: BOOSEUnitTests.MyPeekTests.Execute_ThrowsException_WhenArrayDoesNotExist

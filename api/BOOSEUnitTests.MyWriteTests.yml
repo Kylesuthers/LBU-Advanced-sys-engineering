@@ -1,0 +1,528 @@
+### YamlMime:ManagedReference
+items:
+- uid: BOOSEUnitTests.MyWriteTests
+  commentId: T:BOOSEUnitTests.MyWriteTests
+  id: MyWriteTests
+  parent: BOOSEUnitTests
+  children:
+  - BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingExpressionValue
+  - BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingVariableValue
+  - BOOSEUnitTests.MyWriteTests.Execute_ThrowsException_WhenExpressionIsInvalid
+  - BOOSEUnitTests.MyWriteTests.Setup
+  langs:
+  - csharp
+  - vb
+  name: MyWriteTests
+  nameWithType: MyWriteTests
+  fullName: BOOSEUnitTests.MyWriteTests
+  type: Class
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyWriteTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: MyWriteTests
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyWriteTests.cs
+    startLine: 9
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Unit tests for <xref href="BOOSEAppFinal.MyWrite" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: >-
+      [TestClass]
+
+      public class MyWriteTests : TestBase
+    content.vb: >-
+      <TestClass>
+
+      Public Class MyWriteTests Inherits TestBase
+  inheritance:
+  - System.Object
+  - BOOSEUnitTests.TestBase
+  inheritedMembers:
+  - BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  - BOOSEUnitTests.TestBase.ResetAfterEachTest
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyWriteTests.Setup
+  commentId: M:BOOSEUnitTests.MyWriteTests.Setup
+  id: Setup
+  parent: BOOSEUnitTests.MyWriteTests
+  langs:
+  - csharp
+  - vb
+  name: Setup()
+  nameWithType: MyWriteTests.Setup()
+  fullName: BOOSEUnitTests.MyWriteTests.Setup()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyWriteTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Setup
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyWriteTests.cs
+    startLine: 15
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Clears global variables before each test.
+  example: []
+  syntax:
+    content: >-
+      [TestInitialize]
+
+      public void Setup()
+    content.vb: >-
+      <TestInitialize>
+
+      Public Sub Setup()
+  overload: BOOSEUnitTests.MyWriteTests.Setup*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestInitializeAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestInitializeAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingVariableValue
+  commentId: M:BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingVariableValue
+  id: Execute_DoesNotThrow_WhenWritingVariableValue
+  parent: BOOSEUnitTests.MyWriteTests
+  langs:
+  - csharp
+  - vb
+  name: Execute_DoesNotThrow_WhenWritingVariableValue()
+  nameWithType: MyWriteTests.Execute_DoesNotThrow_WhenWritingVariableValue()
+  fullName: BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingVariableValue()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyWriteTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Execute_DoesNotThrow_WhenWritingVariableValue
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyWriteTests.cs
+    startLine: 24
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that writing a variable expression executes without throwing.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Execute_DoesNotThrow_WhenWritingVariableValue()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Execute_DoesNotThrow_WhenWritingVariableValue()
+  overload: BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingVariableValue*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingExpressionValue
+  commentId: M:BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingExpressionValue
+  id: Execute_DoesNotThrow_WhenWritingExpressionValue
+  parent: BOOSEUnitTests.MyWriteTests
+  langs:
+  - csharp
+  - vb
+  name: Execute_DoesNotThrow_WhenWritingExpressionValue()
+  nameWithType: MyWriteTests.Execute_DoesNotThrow_WhenWritingExpressionValue()
+  fullName: BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingExpressionValue()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyWriteTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Execute_DoesNotThrow_WhenWritingExpressionValue
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyWriteTests.cs
+    startLine: 47
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that writing a numeric expression executes without throwing.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Execute_DoesNotThrow_WhenWritingExpressionValue()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Execute_DoesNotThrow_WhenWritingExpressionValue()
+  overload: BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingExpressionValue*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+- uid: BOOSEUnitTests.MyWriteTests.Execute_ThrowsException_WhenExpressionIsInvalid
+  commentId: M:BOOSEUnitTests.MyWriteTests.Execute_ThrowsException_WhenExpressionIsInvalid
+  id: Execute_ThrowsException_WhenExpressionIsInvalid
+  parent: BOOSEUnitTests.MyWriteTests
+  langs:
+  - csharp
+  - vb
+  name: Execute_ThrowsException_WhenExpressionIsInvalid()
+  nameWithType: MyWriteTests.Execute_ThrowsException_WhenExpressionIsInvalid()
+  fullName: BOOSEUnitTests.MyWriteTests.Execute_ThrowsException_WhenExpressionIsInvalid()
+  type: Method
+  source:
+    remote:
+      path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyWriteTests.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Execute_ThrowsException_WhenExpressionIsInvalid
+    path: BOOSEapp/BOOSETestProject/BOOSEUnitTests/MyWriteTests.cs
+    startLine: 68
+  assemblies:
+  - BOOSETestProject
+  namespace: BOOSEUnitTests
+  summary: Verifies that invalid expressions throw during write execution.
+  example: []
+  syntax:
+    content: >-
+      [TestMethod]
+
+      public void Execute_ThrowsException_WhenExpressionIsInvalid()
+    content.vb: >-
+      <TestMethod>
+
+      Public Sub Execute_ThrowsException_WhenExpressionIsInvalid()
+  overload: BOOSEUnitTests.MyWriteTests.Execute_ThrowsException_WhenExpressionIsInvalid*
+  attributes:
+  - type: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute
+    ctor: Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute.#ctor
+    arguments: []
+references:
+- uid: BOOSEAppFinal.MyWrite
+  commentId: T:BOOSEAppFinal.MyWrite
+  href: BOOSEAppFinal.MyWrite.html
+  name: MyWrite
+  nameWithType: MyWrite
+  fullName: BOOSEAppFinal.MyWrite
+- uid: BOOSEUnitTests
+  commentId: N:BOOSEUnitTests
+  href: BOOSEUnitTests.html
+  name: BOOSEUnitTests
+  nameWithType: BOOSEUnitTests
+  fullName: BOOSEUnitTests
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: BOOSEUnitTests.TestBase
+  commentId: T:BOOSEUnitTests.TestBase
+  parent: BOOSEUnitTests
+  href: BOOSEUnitTests.TestBase.html
+  name: TestBase
+  nameWithType: TestBase
+  fullName: BOOSEUnitTests.TestBase
+- uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetBeforeEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  name: ResetBeforeEachTest()
+  nameWithType: TestBase.ResetBeforeEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetBeforeEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetBeforeEachTest
+    name: ResetBeforeEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetBeforeEachTest
+  - name: (
+  - name: )
+- uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+  commentId: M:BOOSEUnitTests.TestBase.ResetAfterEachTest
+  parent: BOOSEUnitTests.TestBase
+  href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  name: ResetAfterEachTest()
+  nameWithType: TestBase.ResetAfterEachTest()
+  fullName: BOOSEUnitTests.TestBase.ResetAfterEachTest()
+  spec.csharp:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: BOOSEUnitTests.TestBase.ResetAfterEachTest
+    name: ResetAfterEachTest
+    href: BOOSEUnitTests.TestBase.html#BOOSEUnitTests_TestBase_ResetAfterEachTest
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: BOOSEUnitTests.MyWriteTests.Setup*
+  commentId: Overload:BOOSEUnitTests.MyWriteTests.Setup
+  href: BOOSEUnitTests.MyWriteTests.html#BOOSEUnitTests_MyWriteTests_Setup
+  name: Setup
+  nameWithType: MyWriteTests.Setup
+  fullName: BOOSEUnitTests.MyWriteTests.Setup
+- uid: BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingVariableValue*
+  commentId: Overload:BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingVariableValue
+  href: BOOSEUnitTests.MyWriteTests.html#BOOSEUnitTests_MyWriteTests_Execute_DoesNotThrow_WhenWritingVariableValue
+  name: Execute_DoesNotThrow_WhenWritingVariableValue
+  nameWithType: MyWriteTests.Execute_DoesNotThrow_WhenWritingVariableValue
+  fullName: BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingVariableValue
+- uid: BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingExpressionValue*
+  commentId: Overload:BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingExpressionValue
+  href: BOOSEUnitTests.MyWriteTests.html#BOOSEUnitTests_MyWriteTests_Execute_DoesNotThrow_WhenWritingExpressionValue
+  name: Execute_DoesNotThrow_WhenWritingExpressionValue
+  nameWithType: MyWriteTests.Execute_DoesNotThrow_WhenWritingExpressionValue
+  fullName: BOOSEUnitTests.MyWriteTests.Execute_DoesNotThrow_WhenWritingExpressionValue
+- uid: BOOSEUnitTests.MyWriteTests.Execute_ThrowsException_WhenExpressionIsInvalid*
+  commentId: Overload:BOOSEUnitTests.MyWriteTests.Execute_ThrowsException_WhenExpressionIsInvalid
+  href: BOOSEUnitTests.MyWriteTests.html#BOOSEUnitTests_MyWriteTests_Execute_ThrowsException_WhenExpressionIsInvalid
+  name: Execute_ThrowsException_WhenExpressionIsInvalid
+  nameWithType: MyWriteTests.Execute_ThrowsException_WhenExpressionIsInvalid
+  fullName: BOOSEUnitTests.MyWriteTests.Execute_ThrowsException_WhenExpressionIsInvalid
