@@ -6,7 +6,7 @@ namespace BOOSEAppFinal
 {
     /// <summary>
     /// Declares or assigns a boolean variable.
-    /// Supports: boolean x = true, boolean x = false, boolean x = flag1 && flag2
+    /// Supports: <c>boolean x = true</c>, <c>boolean x = false</c>, <c>boolean x = flag1 &amp;&amp; flag2</c>
     /// </summary>
     public class MyBoolean : Command, ICommand
     {
@@ -14,6 +14,11 @@ namespace BOOSEAppFinal
         private string expr = "";
         private bool hasValue;
 
+        /// <summary>
+        /// Sets the boolean variable name and optional expression.
+        /// </summary>
+        /// <param name="program">The stored program that owns this command.</param>
+        /// <param name="paramList">The parameter list supplied to the command.</param>
         public override void Set(StoredProgram program, string paramList)
         {
             base.Set(program, paramList);
@@ -57,6 +62,11 @@ namespace BOOSEAppFinal
         }
 
 
+        /// <summary>
+        /// Evaluates a boolean expression or boolean variable reference.
+        /// </summary>
+        /// <param name="text">The text to evaluate.</param>
+        /// <returns><see langword="true"/> or <see langword="false"/> based on the expression.</returns>
         private static bool EvaluateBoolean(string text)
         {
             text = text.Trim();
@@ -95,6 +105,11 @@ namespace BOOSEAppFinal
             throw new CommandException($"Invalid boolean value: {text}");
         }
 
+        /// <summary>
+        /// Evaluates a value used inside a boolean expression.
+        /// </summary>
+        /// <param name="text">The text to evaluate.</param>
+        /// <returns>The numeric value of the expression.</returns>
         private static double EvaluateValue(string text)
         {
             if (bool.TryParse(text, out bool b))
@@ -106,6 +121,10 @@ namespace BOOSEAppFinal
             return MyExpressions.Evaluate(text);
         }
 
+        /// <summary>
+        /// Validates the command parameters for the <c>boolean</c> command.
+        /// </summary>
+        /// <param name="parameter">The parameter list to validate.</param>
         public override void CheckParameters(string[] parameter)
         {
         }

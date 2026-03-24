@@ -13,12 +13,22 @@ namespace BOOSEAppFinal
         private readonly AppCommandFactory _factory;
         private readonly MyStoredProgram _program;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MyParser"/> class with the specified command factory and stored program.
+        /// </summary>
+        /// <param name="factory">The <see cref="AppCommandFactory"/> used to create command objects.</param>
+        /// <param name="program">The <see cref="MyStoredProgram"/> instance to store compiled commands.</param>
         public MyParser(AppCommandFactory factory, MyStoredProgram program)
         {
             _factory = factory;
             _program = program;
         }
 
+        /// <summary>
+        /// Parses the provided program text, line by line, creating and compiling command objects
+        /// and storing them in the associated <see cref="MyStoredProgram"/> instance.
+        /// </summary>
+        /// <param name="programText">The program text to parse and compile.</param>
         public void ParseProgram(string programText)
         {
             if (programText == null) programText = string.Empty;

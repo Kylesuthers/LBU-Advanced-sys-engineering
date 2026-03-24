@@ -2,10 +2,18 @@
 
 namespace BOOSEAppFinal
 {
+    /// <summary>
+    /// Represents the <c>if</c> command and controls conditional branching.
+    /// </summary>
     public class MyIf : Command
     {
         private string condition = "";
 
+        /// <summary>
+        /// Sets the condition used by the <c>if</c> command.
+        /// </summary>
+        /// <param name="program">The stored program that owns this command.</param>
+        /// <param name="paramList">The condition text supplied to the command.</param>
         public override void Set(StoredProgram program, string paramList)
         {
             base.Set(program, paramList);
@@ -15,6 +23,9 @@ namespace BOOSEAppFinal
                 throw new CommandException("If requires a condition.");
         }
 
+        /// <summary>
+        /// Executes the <c>if</c> command and jumps past the matching <c>else</c> or <c>end if</c> when false.
+        /// </summary>
         public override void Execute()
         {
             if (Program is not MyStoredProgram p)
@@ -36,7 +47,7 @@ namespace BOOSEAppFinal
                 {
                     depth++;
                 }
-                else if (typeName == nameof(MyEnd))
+                else if (typeName == nameof(MyEndIf))
                 {
                     if (depth == 0)
                     {
@@ -56,6 +67,11 @@ namespace BOOSEAppFinal
             throw new StoredProgramException("If without matching end if.");
         }
 
+        /// <summary>
+        /// Evaluates a relational condition used by the <c>if</c> command.
+        /// </summary>
+        /// <param name="text">The condition text to evaluate.</param>
+        /// <returns><see langword="true"/> when the condition is satisfied; otherwise <see langword="false"/>.</returns>
         private bool EvaluateCondition(string text)
         {
             string[] operators = { "<=", ">=", "==", "!=", "<", ">" };
@@ -88,6 +104,10 @@ namespace BOOSEAppFinal
             throw new CommandException("Invalid if condition.");
         }
 
+        /// <summary>
+        /// Validates the command parameters for the <c>if</c> command.
+        /// </summary>
+        /// <param name="parameter">The parameter list to validate.</param>
         public override void CheckParameters(string[] parameter)
         {
         }

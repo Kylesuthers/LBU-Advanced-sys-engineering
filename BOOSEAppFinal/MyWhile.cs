@@ -2,10 +2,18 @@
 
 namespace BOOSEAppFinal
 {
+    /// <summary>
+    /// Represents the <c>while</c> command and controls loop execution.
+    /// </summary>
     public class MyWhile : Command
     {
         private string condition = "";
 
+        /// <summary>
+        /// Sets the loop condition for the <c>while</c> command.
+        /// </summary>
+        /// <param name="program">The stored program that owns this command.</param>
+        /// <param name="paramList">The condition text supplied to the command.</param>
         public override void Set(StoredProgram program, string paramList)
         {
             base.Set(program, paramList);
@@ -15,6 +23,9 @@ namespace BOOSEAppFinal
                 throw new CommandException("While requires a condition.");
         }
 
+        /// <summary>
+        /// Executes the <c>while</c> command and either enters the loop or jumps past it.
+        /// </summary>
         public override void Execute()
         {
             if (Program is not MyStoredProgram p)
@@ -52,6 +63,11 @@ namespace BOOSEAppFinal
             throw new StoredProgramException("While without matching end while.");
         }
 
+        /// <summary>
+        /// Evaluates the condition used by the <c>while</c> command.
+        /// </summary>
+        /// <param name="text">The condition text to evaluate.</param>
+        /// <returns><see langword="true"/> if the condition is satisfied; otherwise <see langword="false"/>.</returns>
         private bool EvaluateCondition(string text)
         {
             string[] ops = { "<=", ">=", "==", "!=", "<", ">" };
@@ -66,7 +82,6 @@ namespace BOOSEAppFinal
 
                     double L = MyExpressions.Evaluate(left, Program as MyStoredProgram);
                     double R = MyExpressions.Evaluate(right, Program as MyStoredProgram);
-
 
                     return op switch
                     {
@@ -84,6 +99,10 @@ namespace BOOSEAppFinal
             throw new CommandException("Invalid while condition.");
         }
 
+        /// <summary>
+        /// Validates the command parameters for the <c>while</c> command.
+        /// </summary>
+        /// <param name="parameter">The parameter list to validate.</param>
         public override void CheckParameters(string[] parameter) { }
     }
 }
