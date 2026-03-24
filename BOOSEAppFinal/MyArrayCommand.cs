@@ -79,7 +79,6 @@ namespace BOOSEAppFinal
                 }
                 catch
                 {
-                    Debug.WriteLine($"[MyArrayCommand.Execute] failed to evaluate sizeToken='{sizeToken}'");
                     throw new CommandException($"Invalid array size expression: {sizeToken}");
                 }
             }
@@ -92,22 +91,23 @@ namespace BOOSEAppFinal
             if (size < 1)
                 throw new CommandException("Array size must be greater than zero.");
 
+            bool isReal = typeToken.Equals("real", StringComparison.OrdinalIgnoreCase);
+
+            var store = ArrayStore.Instance;
+
             try
             {
-                var existing = ArrayStore.Instance.Get(name);
-
-                if (existing.Length == size &&
-                    existing.IsReal == typeToken.Equals("real", StringComparison.OrdinalIgnoreCase))
-                {
-                    return;
-                }
-
-                throw new CommandException($"Array '{name}' already exists.");
+                store.Get(name);
+                Debug.WriteLine($"[MyArrayCommand.Execute] Array '{name}' already exists; reusing existing array.");
+                return;
             }
-            catch (KeyNotFoundException)
+            catch (System.Collections.Generic.KeyNotFoundException)
             {
-                ArrayStore.Instance.Create(name, size, typeToken);
             }
+
+            store.Create(name, size, typeToken);
+
+            Debug.WriteLine($"[MyArrayCommand.Execute] Created array '{name}' size={size}, isReal={isReal}");
         }
 
         /// <summary>

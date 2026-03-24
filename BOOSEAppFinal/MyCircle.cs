@@ -33,7 +33,7 @@ namespace BOOSEAppFinal
         /// <param name="parameterList">The list of parameters to check.</param>
         /// <exception cref="CommandException">Thrown when the radius parameter is missing or invalid.</exception>
         public override void CheckParameters(string[] parameterList)
-        {       
+        {
             radiusExpr = string.Join(" ", parameterList).Trim();
 
             if (string.IsNullOrWhiteSpace(radiusExpr))
@@ -45,11 +45,30 @@ namespace BOOSEAppFinal
         /// with the resulting radius at the current canvas position.
         /// </summary>
         public override void Execute()
-        {   
+        {
             Debug.WriteLine($"[MyCircle.Execute] radiusExpr='{radiusExpr}'");
 
-            double radiusValue = MyExpressions.Evaluate(radiusExpr, Program as MyStoredProgram);
-            Debug.WriteLine($"[MyCircle.Execute] evaluated radiusValue={radiusValue}");
+            double radiusValue;
+
+            if (double.TryParse(radiusExpr, out double literal))
+            {
+                radiusValue = literal;
+            }
+            else
+            {
+                try
+                {
+                    radiusValue = MyVariables.Get(radiusExpr);
+                    Debug.WriteLine($"[MyCircle.Execute] radius from MyVariables = {radiusValue}");
+                }
+                catch
+                {
+                    radiusValue = MyExpressions.Evaluate(radiusExpr, Program as MyStoredProgram);
+                    Debug.WriteLine($"[MyCircle.Execute] radius from MyExpressions = {radiusValue}");
+                }
+            }
+
+            Debug.WriteLine($"[MyCircle.Execute] final radiusValue={radiusValue}");
 
             if (radiusValue < 1)
                 throw new CanvasException("Circle radius must be positive");
