@@ -74,7 +74,8 @@ namespace BOOSEAppFinal
         /// <returns><see langword="true"/> when the condition is satisfied; otherwise <see langword="false"/>.</returns>
         private bool EvaluateCondition(string text)
         {
-            string[] operators = { "<=", ">=", "==", "!=", "<", ">" };
+            // check multi-char operators first, then single-char, include single '=' as equality
+            string[] operators = { "<=", ">=", "==", "!=", "=", "<", ">" };
 
             foreach (string op in operators)
             {
@@ -95,6 +96,7 @@ namespace BOOSEAppFinal
                         "<=" => leftValue <= rightValue,
                         ">=" => leftValue >= rightValue,
                         "==" => leftValue == rightValue,
+                        "="  => leftValue == rightValue,
                         "!=" => leftValue != rightValue,
                         _ => false
                     };

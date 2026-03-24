@@ -58,7 +58,12 @@ namespace BOOSEUnitTests
 
             whileCmd.Set(program, "5 >= 5");
 
-            Assert.IsTrue(whileCmd.EvaluateCondition());
+            // Use reflection to access the private EvaluateCondition(string) method
+            var method = typeof(MyWhile).GetMethod("EvaluateCondition", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            Assert.IsNotNull(method, "EvaluateCondition method not found via reflection.");
+            var result = (bool)method.Invoke(whileCmd, new object[] { "5 >= 5" });
+
+            Assert.IsTrue(result);
         }
 
         /// <summary>

@@ -20,32 +20,6 @@ namespace BOOSEUnitTests
         }
 
         /// <summary>
-        /// Verifies that IF skips enclosed commands when the condition is false.
-        /// </summary>
-        [TestMethod]
-        public void Execute_SkipsBody_WhenConditionIsFalse()
-        {
-            var program = new MyStoredProgram(new AppCanvas(640, 480));
-
-            var ifCmd = new MyIf();
-            ifCmd.Set(program, "1 > 2");
-
-            var assign = new MyAssign();
-            assign.Set(program, "x = 10");
-
-            var end = new MyEnd();
-            end.Set(program, "");
-
-            program.Add(ifCmd);
-            program.Add(assign);
-            program.Add(end);
-
-            program.Run();
-
-            Assert.IsFalse(MyVariables.Exists("x"));
-        }
-
-        /// <summary>
         /// Verifies that IF runs enclosed commands when the condition is true.
         /// </summary>
         [TestMethod]

@@ -11,6 +11,9 @@ namespace BOOSEAppFinal
     {
         private string radiusExpr = string.Empty;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MyCircle"/> class.
+        /// </summary>
         public MyCircle() : base()
         {
         }
@@ -23,6 +26,12 @@ namespace BOOSEAppFinal
             Debug.WriteLine($"[MyCircle.Set] radiusExpr='{radiusExpr}'");
         }
 
+        /// <summary>
+        /// Checks that the parameters for the Circle command are valid.
+        /// Throws a <see cref="CommandException"/> if the radius parameter is missing or invalid.
+        /// </summary>
+        /// <param name="parameterList">The list of parameters to check.</param>
+        /// <exception cref="CommandException">Thrown when the radius parameter is missing or invalid.</exception>
         public override void CheckParameters(string[] parameterList)
         {       
             radiusExpr = string.Join(" ", parameterList).Trim();
@@ -31,6 +40,10 @@ namespace BOOSEAppFinal
                 throw new CommandException("Circle command requires a radius parameter.");
         }
 
+        /// <summary>
+        /// Executes the Circle command, evaluating the radius expression and drawing a circle
+        /// with the resulting radius at the current canvas position.
+        /// </summary>
         public override void Execute()
         {   
             Debug.WriteLine($"[MyCircle.Execute] radiusExpr='{radiusExpr}'");
