@@ -8,6 +8,7 @@ items:
   - BOOSEAppFinal.MyCircle.#ctor
   - BOOSEAppFinal.MyCircle.CheckParameters(System.String[])
   - BOOSEAppFinal.MyCircle.Execute
+  - BOOSEAppFinal.MyCircle.Set(BOOSE.StoredProgram,System.String)
   langs:
   - csharp
   - vb
@@ -22,12 +23,12 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: MyCircle
     path: BOOSEAppFinal/MyCircle.cs
-    startLine: 8
+    startLine: 9
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
   summary: >-
-    Represents the Circle command, which drawing a circle
+    Represents the Circle command, which draws a circle
 
     using the provided radius at the current canvas position.
   example: []
@@ -53,7 +54,6 @@ items:
   - BOOSE.Command.parameterList
   - BOOSE.Command.parameters
   - BOOSE.Command.paramsint
-  - BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
   - BOOSE.Command.Compile
   - BOOSE.Command.ProcessParameters(System.String)
   - BOOSE.Command.ToString
@@ -86,12 +86,10 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: .ctor
     path: BOOSEAppFinal/MyCircle.cs
-    startLine: 21
+    startLine: 13
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: Creates a new instance of <xref href="BOOSEAppFinal.MyCircle" data-throw-if-not-resolved="false"></xref>.
-  example: []
   syntax:
     content: public MyCircle()
     content.vb: Public Sub New()
@@ -99,6 +97,42 @@ items:
   nameWithType.vb: MyCircle.New()
   fullName.vb: BOOSEAppFinal.MyCircle.New()
   name.vb: New()
+- uid: BOOSEAppFinal.MyCircle.Set(BOOSE.StoredProgram,System.String)
+  commentId: M:BOOSEAppFinal.MyCircle.Set(BOOSE.StoredProgram,System.String)
+  id: Set(BOOSE.StoredProgram,System.String)
+  parent: BOOSEAppFinal.MyCircle
+  langs:
+  - csharp
+  - vb
+  name: Set(StoredProgram, string)
+  nameWithType: MyCircle.Set(StoredProgram, string)
+  fullName: BOOSEAppFinal.MyCircle.Set(BOOSE.StoredProgram, string)
+  type: Method
+  source:
+    remote:
+      path: BOOSEAppFinal/MyCircle.cs
+      branch: main
+      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
+    id: Set
+    path: BOOSEAppFinal/MyCircle.cs
+    startLine: 17
+  assemblies:
+  - BOOSEAppFinal
+  namespace: BOOSEAppFinal
+  example: []
+  syntax:
+    content: public override void Set(StoredProgram program, string paramList)
+    parameters:
+    - id: program
+      type: BOOSE.StoredProgram
+    - id: paramList
+      type: System.String
+    content.vb: Public Overrides Sub [Set](program As StoredProgram, paramList As String)
+  overridden: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
+  overload: BOOSEAppFinal.MyCircle.Set*
+  nameWithType.vb: MyCircle.Set(StoredProgram, String)
+  fullName.vb: BOOSEAppFinal.MyCircle.Set(BOOSE.StoredProgram, String)
+  name.vb: Set(StoredProgram, String)
 - uid: BOOSEAppFinal.MyCircle.CheckParameters(System.String[])
   commentId: M:BOOSEAppFinal.MyCircle.CheckParameters(System.String[])
   id: CheckParameters(System.String[])
@@ -117,28 +151,19 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: CheckParameters
     path: BOOSEAppFinal/MyCircle.cs
-    startLine: 33
+    startLine: 25
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: >-
-    Checks and captures the radius expression.
-
-    Supports spaced expressions such as <code>count * 10</code>.
   example: []
   syntax:
     content: public override void CheckParameters(string[] parameterList)
     parameters:
     - id: parameterList
       type: System.String[]
-      description: The parameter tokens the user entered.
     content.vb: Public Overrides Sub CheckParameters(parameterList As String())
   overridden: BOOSE.CommandOneParameter.CheckParameters(System.String[])
   overload: BOOSEAppFinal.MyCircle.CheckParameters*
-  exceptions:
-  - type: BOOSE.CommandException
-    commentId: T:BOOSE.CommandException
-    description: Thrown if no radius expression is provided.
   nameWithType.vb: MyCircle.CheckParameters(String())
   fullName.vb: BOOSEAppFinal.MyCircle.CheckParameters(String())
   name.vb: CheckParameters(String())
@@ -160,26 +185,16 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Execute
     path: BOOSEAppFinal/MyCircle.cs
-    startLine: 50
+    startLine: 33
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: >-
-    Runs the Circle command.
-
-    Checks the parameter is valid, then draws a circle
-
-    at the pens current position.
   example: []
   syntax:
     content: public override void Execute()
     content.vb: Public Overrides Sub Execute()
   overridden: BOOSE.Command.Execute
   overload: BOOSEAppFinal.MyCircle.Execute*
-  exceptions:
-  - type: BOOSE.CanvasException
-    commentId: T:BOOSE.CanvasException
-    description: Thrown if the radius is not a positive whole number.
 references:
 - uid: BOOSEAppFinal
   commentId: N:BOOSEAppFinal
@@ -303,47 +318,6 @@ references:
   name: paramsint
   nameWithType: Command.paramsint
   fullName: BOOSE.Command.paramsint
-- uid: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
-  commentId: M:BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
-  parent: BOOSE.Command
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.string
-  name: Set(StoredProgram, string)
-  nameWithType: Command.Set(StoredProgram, string)
-  fullName: BOOSE.Command.Set(BOOSE.StoredProgram, string)
-  nameWithType.vb: Command.Set(StoredProgram, String)
-  fullName.vb: BOOSE.Command.Set(BOOSE.StoredProgram, String)
-  name.vb: Set(StoredProgram, String)
-  spec.csharp:
-  - uid: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
-    name: Set
-    isExternal: true
-  - name: (
-  - uid: BOOSE.StoredProgram
-    name: StoredProgram
-    isExternal: true
-  - name: ','
-  - name: " "
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-  spec.vb:
-  - uid: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
-    name: Set
-    isExternal: true
-  - name: (
-  - uid: BOOSE.StoredProgram
-    name: StoredProgram
-    isExternal: true
-  - name: ','
-  - name: " "
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
 - uid: BOOSE.Command.Compile
   commentId: M:BOOSE.Command.Compile
   parent: BOOSE.Command
@@ -656,12 +630,6 @@ references:
   name: BOOSE
   nameWithType: BOOSE
   fullName: BOOSE
-- uid: BOOSEAppFinal.MyCircle
-  commentId: T:BOOSEAppFinal.MyCircle
-  href: BOOSEAppFinal.MyCircle.html
-  name: MyCircle
-  nameWithType: MyCircle
-  fullName: BOOSEAppFinal.MyCircle
 - uid: BOOSEAppFinal.MyCircle.#ctor*
   commentId: Overload:BOOSEAppFinal.MyCircle.#ctor
   href: BOOSEAppFinal.MyCircle.html#BOOSEAppFinal_MyCircle__ctor
@@ -671,12 +639,71 @@ references:
   nameWithType.vb: MyCircle.New
   fullName.vb: BOOSEAppFinal.MyCircle.New
   name.vb: New
-- uid: BOOSE.CommandException
-  commentId: T:BOOSE.CommandException
+- uid: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
+  commentId: M:BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
+  parent: BOOSE.Command
   isExternal: true
-  name: CommandException
-  nameWithType: CommandException
-  fullName: BOOSE.CommandException
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: Set(StoredProgram, string)
+  nameWithType: Command.Set(StoredProgram, string)
+  fullName: BOOSE.Command.Set(BOOSE.StoredProgram, string)
+  nameWithType.vb: Command.Set(StoredProgram, String)
+  fullName.vb: BOOSE.Command.Set(BOOSE.StoredProgram, String)
+  name.vb: Set(StoredProgram, String)
+  spec.csharp:
+  - uid: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
+    name: Set
+    isExternal: true
+  - name: (
+  - uid: BOOSE.StoredProgram
+    name: StoredProgram
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
+    name: Set
+    isExternal: true
+  - name: (
+  - uid: BOOSE.StoredProgram
+    name: StoredProgram
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: BOOSEAppFinal.MyCircle.Set*
+  commentId: Overload:BOOSEAppFinal.MyCircle.Set
+  href: BOOSEAppFinal.MyCircle.html#BOOSEAppFinal_MyCircle_Set_BOOSE_StoredProgram_System_String_
+  name: Set
+  nameWithType: MyCircle.Set
+  fullName: BOOSEAppFinal.MyCircle.Set
+- uid: BOOSE.StoredProgram
+  commentId: T:BOOSE.StoredProgram
+  parent: BOOSE
+  isExternal: true
+  name: StoredProgram
+  nameWithType: StoredProgram
+  fullName: BOOSE.StoredProgram
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
 - uid: BOOSE.CommandOneParameter.CheckParameters(System.String[])
   commentId: M:BOOSE.CommandOneParameter.CheckParameters(System.String[])
   parent: BOOSE.CommandOneParameter
@@ -741,12 +768,6 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.string
   - name: (
   - name: )
-- uid: BOOSE.CanvasException
-  commentId: T:BOOSE.CanvasException
-  isExternal: true
-  name: CanvasException
-  nameWithType: CanvasException
-  fullName: BOOSE.CanvasException
 - uid: BOOSE.Command.Execute
   commentId: M:BOOSE.Command.Execute
   parent: BOOSE.Command

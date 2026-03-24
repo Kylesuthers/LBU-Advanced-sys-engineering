@@ -24,11 +24,11 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: MyVariables
     path: BOOSEAppFinal/MyVariables.cs
-    startLine: 7
+    startLine: 8
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: Provides a static collection of named double variables and methods to manage them.
+  summary: Provides a static collection of named variables and methods to manage them.
   example: []
   syntax:
     content: public static class MyVariables
@@ -61,7 +61,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: All
     path: BOOSEAppFinal/MyVariables.cs
-    startLine: 12
+    startLine: 13
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -92,7 +92,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Set
     path: BOOSEAppFinal/MyVariables.cs
-    startLine: 19
+    startLine: 20
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -130,7 +130,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Exists
     path: BOOSEAppFinal/MyVariables.cs
-    startLine: 30
+    startLine: 32
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -168,7 +168,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Get
     path: BOOSEAppFinal/MyVariables.cs
-    startLine: 41
+    startLine: 44
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -206,7 +206,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Clear
     path: BOOSEAppFinal/MyVariables.cs
-    startLine: 50
+    startLine: 54
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal

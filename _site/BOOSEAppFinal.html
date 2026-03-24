@@ -111,14 +111,23 @@ Internally stores values as doubles; integer arrays reject fractional writes.</p
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyArrayCommand.html">MyArrayCommand</a></dt>
-      <dd><p>Creates an integer array.
-Usage: array name size</p>
+      <dd><p>Creates an array.
+Supported syntax:
+array name size
+array int name size
+array real name size</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyAssign.html">MyAssign</a></dt>
       <dd><p>Represents a custom assignment command in the BOOSE language.
 This command allows variables to be assigned values using expressions (e.g., x = 10 or x = y + 5).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyBoolean.html">MyBoolean</a></dt>
+      <dd><p>Declares or assigns a boolean variable.
+Supports: <code>boolean x = true</code>, <code>boolean x = false</code>, <code>boolean x = flag1 &amp;&amp; flag2</code></p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -136,7 +145,7 @@ Implement actual casting semantics later.</p>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyCircle.html">MyCircle</a></dt>
-      <dd><p>Represents the Circle command, which drawing a circle
+      <dd><p>Represents the Circle command, which draws a circle
 using the provided radius at the current canvas position.</p>
 </dd>
     </dl>
@@ -155,12 +164,17 @@ from the canvas’s current position to a new set of X and Y coordinates.</p>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyElse.html">MyElse</a></dt>
-      <dd></dd>
+      <dd><p>Represents the <code>else</code> command and transfers control to the matching <code>end if</code>.</p>
+</dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyEnd.html">MyEnd</a></dt>
-      <dd><p>Represents the end of a while loop in the BOOSE program.
-Handles control flow for exiting or repeating a loop based on the condition.</p>
+      <dd><p>Represents the END command in the BOOSE application, which marks the end of a WHILE loop block.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSEAppFinal.MyEndIf.html">MyEndIf</a></dt>
+      <dd><p>Represents the MyEndIf command, which marks the end of a conditional block in a stored program.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -188,7 +202,8 @@ collected body lines for each iteration.</p>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyIf.html">MyIf</a></dt>
-      <dd></dd>
+      <dd><p>Represents the <code>if</code> command and controls conditional branching.</p>
+</dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyInt.html">MyInt</a></dt>
@@ -255,13 +270,12 @@ using the provided width and height at the current canvas position.</p>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyVariables.html">MyVariables</a></dt>
-      <dd><p>Provides a static collection of named double variables and methods to manage them.</p>
+      <dd><p>Provides a static collection of named variables and methods to manage them.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSEAppFinal.MyWhile.html">MyWhile</a></dt>
-      <dd><p>Custom implementation of a WHILE loop.
-Replaces the BOOSE While command.</p>
+      <dd><p>Represents the <code>while</code> command and controls loop execution.</p>
 </dd>
     </dl>
     <dl class="jumplist">

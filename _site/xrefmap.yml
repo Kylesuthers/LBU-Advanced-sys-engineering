@@ -729,6 +729,57 @@ references:
   isSpec: "True"
   fullName: BOOSEAppFinal.MyAssign.Set
   nameWithType: MyAssign.Set
+- uid: BOOSEAppFinal.MyBoolean
+  name: MyBoolean
+  href: BOOSEAppFinal.MyBoolean.html
+  commentId: T:BOOSEAppFinal.MyBoolean
+  fullName: BOOSEAppFinal.MyBoolean
+  nameWithType: MyBoolean
+- uid: BOOSEAppFinal.MyBoolean.CheckParameters(System.String[])
+  name: CheckParameters(string[])
+  href: BOOSEAppFinal.MyBoolean.html#BOOSEAppFinal_MyBoolean_CheckParameters_System_String___
+  commentId: M:BOOSEAppFinal.MyBoolean.CheckParameters(System.String[])
+  name.vb: CheckParameters(String())
+  fullName: BOOSEAppFinal.MyBoolean.CheckParameters(string[])
+  fullName.vb: BOOSEAppFinal.MyBoolean.CheckParameters(String())
+  nameWithType: MyBoolean.CheckParameters(string[])
+  nameWithType.vb: MyBoolean.CheckParameters(String())
+- uid: BOOSEAppFinal.MyBoolean.CheckParameters*
+  name: CheckParameters
+  href: BOOSEAppFinal.MyBoolean.html#BOOSEAppFinal_MyBoolean_CheckParameters_
+  commentId: Overload:BOOSEAppFinal.MyBoolean.CheckParameters
+  isSpec: "True"
+  fullName: BOOSEAppFinal.MyBoolean.CheckParameters
+  nameWithType: MyBoolean.CheckParameters
+- uid: BOOSEAppFinal.MyBoolean.Execute
+  name: Execute()
+  href: BOOSEAppFinal.MyBoolean.html#BOOSEAppFinal_MyBoolean_Execute
+  commentId: M:BOOSEAppFinal.MyBoolean.Execute
+  fullName: BOOSEAppFinal.MyBoolean.Execute()
+  nameWithType: MyBoolean.Execute()
+- uid: BOOSEAppFinal.MyBoolean.Execute*
+  name: Execute
+  href: BOOSEAppFinal.MyBoolean.html#BOOSEAppFinal_MyBoolean_Execute_
+  commentId: Overload:BOOSEAppFinal.MyBoolean.Execute
+  isSpec: "True"
+  fullName: BOOSEAppFinal.MyBoolean.Execute
+  nameWithType: MyBoolean.Execute
+- uid: BOOSEAppFinal.MyBoolean.Set(BOOSE.StoredProgram,System.String)
+  name: Set(StoredProgram, string)
+  href: BOOSEAppFinal.MyBoolean.html#BOOSEAppFinal_MyBoolean_Set_BOOSE_StoredProgram_System_String_
+  commentId: M:BOOSEAppFinal.MyBoolean.Set(BOOSE.StoredProgram,System.String)
+  name.vb: Set(StoredProgram, String)
+  fullName: BOOSEAppFinal.MyBoolean.Set(BOOSE.StoredProgram, string)
+  fullName.vb: BOOSEAppFinal.MyBoolean.Set(BOOSE.StoredProgram, String)
+  nameWithType: MyBoolean.Set(StoredProgram, string)
+  nameWithType.vb: MyBoolean.Set(StoredProgram, String)
+- uid: BOOSEAppFinal.MyBoolean.Set*
+  name: Set
+  href: BOOSEAppFinal.MyBoolean.html#BOOSEAppFinal_MyBoolean_Set_
+  commentId: Overload:BOOSEAppFinal.MyBoolean.Set
+  isSpec: "True"
+  fullName: BOOSEAppFinal.MyBoolean.Set
+  nameWithType: MyBoolean.Set
 - uid: BOOSEAppFinal.MyCall
   name: MyCall
   href: BOOSEAppFinal.MyCall.html
@@ -885,6 +936,22 @@ references:
   isSpec: "True"
   fullName: BOOSEAppFinal.MyCircle.Execute
   nameWithType: MyCircle.Execute
+- uid: BOOSEAppFinal.MyCircle.Set(BOOSE.StoredProgram,System.String)
+  name: Set(StoredProgram, string)
+  href: BOOSEAppFinal.MyCircle.html#BOOSEAppFinal_MyCircle_Set_BOOSE_StoredProgram_System_String_
+  commentId: M:BOOSEAppFinal.MyCircle.Set(BOOSE.StoredProgram,System.String)
+  name.vb: Set(StoredProgram, String)
+  fullName: BOOSEAppFinal.MyCircle.Set(BOOSE.StoredProgram, string)
+  fullName.vb: BOOSEAppFinal.MyCircle.Set(BOOSE.StoredProgram, String)
+  nameWithType: MyCircle.Set(StoredProgram, string)
+  nameWithType.vb: MyCircle.Set(StoredProgram, String)
+- uid: BOOSEAppFinal.MyCircle.Set*
+  name: Set
+  href: BOOSEAppFinal.MyCircle.html#BOOSEAppFinal_MyCircle_Set_
+  commentId: Overload:BOOSEAppFinal.MyCircle.Set
+  isSpec: "True"
+  fullName: BOOSEAppFinal.MyCircle.Set
+  nameWithType: MyCircle.Set
 - uid: BOOSEAppFinal.MyCommand
   name: MyCommand
   href: BOOSEAppFinal.MyCommand.html
@@ -1038,6 +1105,57 @@ references:
   isSpec: "True"
   fullName: BOOSEAppFinal.MyEnd.Set
   nameWithType: MyEnd.Set
+- uid: BOOSEAppFinal.MyEndIf
+  name: MyEndIf
+  href: BOOSEAppFinal.MyEndIf.html
+  commentId: T:BOOSEAppFinal.MyEndIf
+  fullName: BOOSEAppFinal.MyEndIf
+  nameWithType: MyEndIf
+- uid: BOOSEAppFinal.MyEndIf.CheckParameters(System.String[])
+  name: CheckParameters(string[])
+  href: BOOSEAppFinal.MyEndIf.html#BOOSEAppFinal_MyEndIf_CheckParameters_System_String___
+  commentId: M:BOOSEAppFinal.MyEndIf.CheckParameters(System.String[])
+  name.vb: CheckParameters(String())
+  fullName: BOOSEAppFinal.MyEndIf.CheckParameters(string[])
+  fullName.vb: BOOSEAppFinal.MyEndIf.CheckParameters(String())
+  nameWithType: MyEndIf.CheckParameters(string[])
+  nameWithType.vb: MyEndIf.CheckParameters(String())
+- uid: BOOSEAppFinal.MyEndIf.CheckParameters*
+  name: CheckParameters
+  href: BOOSEAppFinal.MyEndIf.html#BOOSEAppFinal_MyEndIf_CheckParameters_
+  commentId: Overload:BOOSEAppFinal.MyEndIf.CheckParameters
+  isSpec: "True"
+  fullName: BOOSEAppFinal.MyEndIf.CheckParameters
+  nameWithType: MyEndIf.CheckParameters
+- uid: BOOSEAppFinal.MyEndIf.Execute
+  name: Execute()
+  href: BOOSEAppFinal.MyEndIf.html#BOOSEAppFinal_MyEndIf_Execute
+  commentId: M:BOOSEAppFinal.MyEndIf.Execute
+  fullName: BOOSEAppFinal.MyEndIf.Execute()
+  nameWithType: MyEndIf.Execute()
+- uid: BOOSEAppFinal.MyEndIf.Execute*
+  name: Execute
+  href: BOOSEAppFinal.MyEndIf.html#BOOSEAppFinal_MyEndIf_Execute_
+  commentId: Overload:BOOSEAppFinal.MyEndIf.Execute
+  isSpec: "True"
+  fullName: BOOSEAppFinal.MyEndIf.Execute
+  nameWithType: MyEndIf.Execute
+- uid: BOOSEAppFinal.MyEndIf.Set(BOOSE.StoredProgram,System.String)
+  name: Set(StoredProgram, string)
+  href: BOOSEAppFinal.MyEndIf.html#BOOSEAppFinal_MyEndIf_Set_BOOSE_StoredProgram_System_String_
+  commentId: M:BOOSEAppFinal.MyEndIf.Set(BOOSE.StoredProgram,System.String)
+  name.vb: Set(StoredProgram, String)
+  fullName: BOOSEAppFinal.MyEndIf.Set(BOOSE.StoredProgram, string)
+  fullName.vb: BOOSEAppFinal.MyEndIf.Set(BOOSE.StoredProgram, String)
+  nameWithType: MyEndIf.Set(StoredProgram, string)
+  nameWithType.vb: MyEndIf.Set(StoredProgram, String)
+- uid: BOOSEAppFinal.MyEndIf.Set*
+  name: Set
+  href: BOOSEAppFinal.MyEndIf.html#BOOSEAppFinal_MyEndIf_Set_
+  commentId: Overload:BOOSEAppFinal.MyEndIf.Set
+  isSpec: "True"
+  fullName: BOOSEAppFinal.MyEndIf.Set
+  nameWithType: MyEndIf.Set
 - uid: BOOSEAppFinal.MyEvalCommand
   name: MyEvalCommand
   href: BOOSEAppFinal.MyEvalCommand.html
@@ -2058,19 +2176,6 @@ references:
   isSpec: "True"
   fullName: BOOSEAppFinal.MyWhile.CheckParameters
   nameWithType: MyWhile.CheckParameters
-- uid: BOOSEAppFinal.MyWhile.EvaluateCondition
-  name: EvaluateCondition()
-  href: BOOSEAppFinal.MyWhile.html#BOOSEAppFinal_MyWhile_EvaluateCondition
-  commentId: M:BOOSEAppFinal.MyWhile.EvaluateCondition
-  fullName: BOOSEAppFinal.MyWhile.EvaluateCondition()
-  nameWithType: MyWhile.EvaluateCondition()
-- uid: BOOSEAppFinal.MyWhile.EvaluateCondition*
-  name: EvaluateCondition
-  href: BOOSEAppFinal.MyWhile.html#BOOSEAppFinal_MyWhile_EvaluateCondition_
-  commentId: Overload:BOOSEAppFinal.MyWhile.EvaluateCondition
-  isSpec: "True"
-  fullName: BOOSEAppFinal.MyWhile.EvaluateCondition
-  nameWithType: MyWhile.EvaluateCondition
 - uid: BOOSEAppFinal.MyWhile.Execute
   name: Execute()
   href: BOOSEAppFinal.MyWhile.html#BOOSEAppFinal_MyWhile_Execute

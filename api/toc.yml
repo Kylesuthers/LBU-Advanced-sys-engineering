@@ -28,6 +28,9 @@ items:
   - uid: BOOSEAppFinal.MyAssign
     name: MyAssign
     type: Class
+  - uid: BOOSEAppFinal.MyBoolean
+    name: MyBoolean
+    type: Class
   - uid: BOOSEAppFinal.MyCall
     name: MyCall
     type: Class
@@ -48,6 +51,9 @@ items:
     type: Class
   - uid: BOOSEAppFinal.MyEnd
     name: MyEnd
+    type: Class
+  - uid: BOOSEAppFinal.MyEndIf
+    name: MyEndIf
     type: Class
   - uid: BOOSEAppFinal.MyEvalCommand
     name: MyEvalCommand

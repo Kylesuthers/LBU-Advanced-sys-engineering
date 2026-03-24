@@ -67,17 +67,17 @@ items:
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: Initializes a new instance of the <xref href="BOOSEAppFinal.MyParser" data-throw-if-not-resolved="false"></xref> class.
+  summary: Initializes a new instance of the <xref href="BOOSEAppFinal.MyParser" data-throw-if-not-resolved="false"></xref> class with the specified command factory and stored program.
   example: []
   syntax:
     content: public MyParser(AppCommandFactory factory, MyStoredProgram program)
     parameters:
     - id: factory
       type: BOOSEAppFinal.AppCommandFactory
-      description: The command factory to use for creating commands.
+      description: The <xref href="BOOSEAppFinal.AppCommandFactory" data-throw-if-not-resolved="false"></xref> used to create command objects.
     - id: program
       type: BOOSEAppFinal.MyStoredProgram
-      description: The program storage to load commands into.
+      description: The <xref href="BOOSEAppFinal.MyStoredProgram" data-throw-if-not-resolved="false"></xref> instance to store compiled commands.
     content.vb: Public Sub New(factory As AppCommandFactory, program As MyStoredProgram)
   overload: BOOSEAppFinal.MyParser.#ctor*
   nameWithType.vb: MyParser.New(AppCommandFactory, MyStoredProgram)
@@ -101,21 +101,21 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: ParseProgram
     path: BOOSEAppFinal/MyParser.cs
-    startLine: 32
+    startLine: 31
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
   summary: >-
-    Parses the provided program text, line by line, creating and compiling command objects,
+    Parses the provided program text, line by line, creating and compiling command objects
 
-    and storing them in the associated <xref href="BOOSEAppFinal.MyStoredProgram" data-throw-if-not-resolved="false"></xref>.
+    and storing them in the associated <xref href="BOOSEAppFinal.MyStoredProgram" data-throw-if-not-resolved="false"></xref> instance.
   example: []
   syntax:
     content: public void ParseProgram(string programText)
     parameters:
     - id: programText
       type: System.String
-      description: The program text to parse and load into the program.
+      description: The program text to parse and compile.
     content.vb: Public Sub ParseProgram(programText As String)
   overload: BOOSEAppFinal.MyParser.ParseProgram*
   nameWithType.vb: MyParser.ParseProgram(String)
@@ -371,15 +371,6 @@ references:
   name: MyParser
   nameWithType: MyParser
   fullName: BOOSEAppFinal.MyParser
-- uid: BOOSEAppFinal.MyParser.#ctor*
-  commentId: Overload:BOOSEAppFinal.MyParser.#ctor
-  href: BOOSEAppFinal.MyParser.html#BOOSEAppFinal_MyParser__ctor_BOOSEAppFinal_AppCommandFactory_BOOSEAppFinal_MyStoredProgram_
-  name: MyParser
-  nameWithType: MyParser.MyParser
-  fullName: BOOSEAppFinal.MyParser.MyParser
-  nameWithType.vb: MyParser.New
-  fullName.vb: BOOSEAppFinal.MyParser.New
-  name.vb: New
 - uid: BOOSEAppFinal.AppCommandFactory
   commentId: T:BOOSEAppFinal.AppCommandFactory
   parent: BOOSEAppFinal
@@ -394,6 +385,15 @@ references:
   name: MyStoredProgram
   nameWithType: MyStoredProgram
   fullName: BOOSEAppFinal.MyStoredProgram
+- uid: BOOSEAppFinal.MyParser.#ctor*
+  commentId: Overload:BOOSEAppFinal.MyParser.#ctor
+  href: BOOSEAppFinal.MyParser.html#BOOSEAppFinal_MyParser__ctor_BOOSEAppFinal_AppCommandFactory_BOOSEAppFinal_MyStoredProgram_
+  name: MyParser
+  nameWithType: MyParser.MyParser
+  fullName: BOOSEAppFinal.MyParser.MyParser
+  nameWithType.vb: MyParser.New
+  fullName.vb: BOOSEAppFinal.MyParser.New
+  name.vb: New
 - uid: BOOSEAppFinal.MyParser.ParseProgram*
   commentId: Overload:BOOSEAppFinal.MyParser.ParseProgram
   href: BOOSEAppFinal.MyParser.html#BOOSEAppFinal_MyParser_ParseProgram_System_String_

@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class MyWhile | BOOSE API Documentation ">
       
-      <meta name="description" content="Custom implementation of a WHILE loop. Replaces the BOOSE While command.">
+      <meta name="description" content="Represents the while command and controls loop execution.">
       <link rel="icon" href="favicon.ico">
       <link rel="stylesheet" href="public/docfx.min.css">
       <link rel="stylesheet" href="public/main.css">
@@ -75,7 +75,7 @@
 
 
   <h1 id="BOOSEAppFinal_MyWhile" data-uid="BOOSEAppFinal.MyWhile" class="text-break">
-Class MyWhile  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyWhile.cs/#L9"><i class="bi bi-code-slash"></i></a>
+Class MyWhile  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyWhile.cs/#L8"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -83,8 +83,7 @@ Class MyWhile  <a class="header-action link-secondary" title="View source" href=
   <dl><dt>Assembly</dt><dd>BOOSEAppFinal.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Custom implementation of a WHILE loop.
-Replaces the BOOSE While command.</p>
+  <div class="markdown summary"><p>Represents the <code>while</code> command and controls loop execution.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -187,10 +186,10 @@ Replaces the BOOSE While command.</p>
 
   <h3 id="BOOSEAppFinal_MyWhile_CheckParameters_System_String___" data-uid="BOOSEAppFinal.MyWhile.CheckParameters(System.String[])">
   CheckParameters(string[])
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyWhile.cs/#L105"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyWhile.cs/#L106"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Checks the parameters for the MyWhile command.</p>
+  <div class="markdown level1 summary"><p>Validates the command parameters for the <code>while</code> command.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -201,43 +200,10 @@ Replaces the BOOSE While command.</p>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>parameter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
-    <dd><p>The parameters to check.</p>
+    <dd><p>The parameter list to validate.</p>
 </dd>
   </dl>
 
-
-
-
-
-
-
-
-
-
-
-
-  <a id="BOOSEAppFinal_MyWhile_EvaluateCondition_" data-uid="BOOSEAppFinal.MyWhile.EvaluateCondition*"></a>
-
-  <h3 id="BOOSEAppFinal_MyWhile_EvaluateCondition" data-uid="BOOSEAppFinal.MyWhile.EvaluateCondition">
-  EvaluateCondition()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyWhile.cs/#L115"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>Evaluates the current while loop condition using the previously set condition string.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool EvaluateCondition()</code></pre>
-  </div>
-
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p><code>true</code> if the condition evaluates to true; otherwise, <code>false</code>.</p>
-</dd>
-  </dl>
 
 
 
@@ -253,12 +219,10 @@ Replaces the BOOSE While command.</p>
 
   <h3 id="BOOSEAppFinal_MyWhile_Execute" data-uid="BOOSEAppFinal.MyWhile.Execute">
   Execute()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyWhile.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyWhile.cs/#L29"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Executes the while loop command. Evaluates the loop condition and, if false,
-skips to the command after the matching <a class="xref" href="BOOSEAppFinal.MyEnd.html">MyEnd</a>. Throws an exception
-if no matching end is found or if the program is not a <a class="xref" href="BOOSEAppFinal.MyStoredProgram.html">MyStoredProgram</a>.</p>
+  <div class="markdown level1 summary"><p>Executes the <code>while</code> command and either enters the loop or jumps past it.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -282,10 +246,10 @@ if no matching end is found or if the program is not a <a class="xref" href="BOO
 
   <h3 id="BOOSEAppFinal_MyWhile_Set_BOOSE_StoredProgram_System_String_" data-uid="BOOSEAppFinal.MyWhile.Set(BOOSE.StoredProgram,System.String)">
   Set(StoredProgram, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyWhile.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyWhile.cs/#L17"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Sets the program and condition parameter for the MyWhile command.</p>
+  <div class="markdown level1 summary"><p>Sets the loop condition for the <code>while</code> command.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -296,10 +260,10 @@ if no matching end is found or if the program is not a <a class="xref" href="BOO
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>program</code> <span class="xref">StoredProgram</span></dt>
-    <dd><p>The stored program to associate with this command.</p>
+    <dd><p>The stored program that owns this command.</p>
 </dd>
     <dt><code>paramList</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>The condition string to evaluate for the while loop.</p>
+    <dd><p>The condition text supplied to the command.</p>
 </dd>
   </dl>
 
@@ -311,12 +275,6 @@ if no matching end is found or if the program is not a <a class="xref" href="BOO
 
 
 
-  <h4 class="section">Exceptions</h4>
-  <dl class="parameters">
-    <dt><span class="xref">CommandException</span></dt>
-    <dd><p>Thrown if the condition is missing or invalid.</p>
-</dd>
-  </dl>
 
 
 
@@ -324,7 +282,7 @@ if no matching end is found or if the program is not a <a class="xref" href="BOO
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyWhile.cs/#L9" class="edit-link">Edit this page</a>
+          <a href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyWhile.cs/#L8" class="edit-link">Edit this page</a>
         </div>
 
 

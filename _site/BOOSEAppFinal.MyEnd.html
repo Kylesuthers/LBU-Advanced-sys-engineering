@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class MyEnd | BOOSE API Documentation ">
       
-      <meta name="description" content="Represents the end of a while loop in the BOOSE program. Handles control flow for exiting or repeating a loop based on the condition.">
+      <meta name="description" content="Represents the END command in the BOOSE application, which marks the end of a WHILE loop block.">
       <link rel="icon" href="favicon.ico">
       <link rel="stylesheet" href="public/docfx.min.css">
       <link rel="stylesheet" href="public/main.css">
@@ -83,8 +83,7 @@ Class MyEnd  <a class="header-action link-secondary" title="View source" href="h
   <dl><dt>Assembly</dt><dd>BOOSEAppFinal.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Represents the end of a while loop in the BOOSE program.
-Handles control flow for exiting or repeating a loop based on the condition.</p>
+  <div class="markdown summary"><p>Represents the END command in the BOOSE application, which marks the end of a WHILE loop block.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -190,7 +189,9 @@ Handles control flow for exiting or repeating a loop based on the condition.</p>
   <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyEnd.cs/#L61"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Checks the parameters for the <a class="xref" href="BOOSEAppFinal.MyEnd.html">MyEnd</a> command.
+This command never takes parameters, so any passed parameters are ignored.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -200,7 +201,8 @@ Handles control flow for exiting or repeating a loop based on the condition.</p>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>parameter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
-    <dd></dd>
+    <dd><p>The parameters to check (ignored).</p>
+</dd>
   </dl>
 
 
@@ -218,10 +220,12 @@ Handles control flow for exiting or repeating a loop based on the condition.</p>
 
   <h3 id="BOOSEAppFinal_MyEnd_Execute" data-uid="BOOSEAppFinal.MyEnd.Execute">
   Execute()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyEnd.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyEnd.cs/#L27"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Executes the <a class="xref" href="BOOSEAppFinal.MyEnd.html">MyEnd</a> command, which searches backwards for a matching <a class="xref" href="BOOSEAppFinal.MyWhile.html">MyWhile</a> command.
+If a matching <a class="xref" href="BOOSEAppFinal.MyWhile.html">MyWhile</a> is found, the program counter jumps back to it; otherwise, execution continues.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -237,6 +241,12 @@ Handles control flow for exiting or repeating a loop based on the condition.</p>
 
 
 
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">StoredProgramException</span></dt>
+    <dd><p>Thrown if the associated program is not a <a class="xref" href="BOOSEAppFinal.MyStoredProgram.html">MyStoredProgram</a>.</p>
+</dd>
+  </dl>
 
 
 
@@ -244,10 +254,12 @@ Handles control flow for exiting or repeating a loop based on the condition.</p>
 
   <h3 id="BOOSEAppFinal_MyEnd_Set_BOOSE_StoredProgram_System_String_" data-uid="BOOSEAppFinal.MyEnd.Set(BOOSE.StoredProgram,System.String)">
   Set(StoredProgram, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyEnd.cs/#L12"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers/blob/main/BOOSEAppFinal/MyEnd.cs/#L17"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Sets the <a class="xref" href="BOOSEAppFinal.MyEnd.html">MyEnd</a> command for the specified <code class="paramref">program</code>.
+This command does not accept any parameters; any provided parameters are ignored.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -257,9 +269,11 @@ Handles control flow for exiting or repeating a loop based on the condition.</p>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>program</code> <span class="xref">StoredProgram</span></dt>
-    <dd></dd>
+    <dd><p>The program to associate with this command.</p>
+</dd>
     <dt><code>paramList</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd></dd>
+    <dd><p>The parameter list (ignored).</p>
+</dd>
   </dl>
 
 

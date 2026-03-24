@@ -89,10 +89,12 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: .ctor
     path: BOOSEAppFinal/MyRect.cs
-    startLine: 16
+    startLine: 19
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: Initializes a new instance of the <xref href="BOOSEAppFinal.MyRect" data-throw-if-not-resolved="false"></xref> class.
+  example: []
   syntax:
     content: public MyRect()
     content.vb: Public Sub New()
@@ -118,7 +120,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: CheckParameters
     path: BOOSEAppFinal/MyRect.cs
-    startLine: 25
+    startLine: 28
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -153,7 +155,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Execute
     path: BOOSEAppFinal/MyRect.cs
-    startLine: 40
+    startLine: 43
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -661,6 +663,12 @@ references:
   name: BOOSE
   nameWithType: BOOSE
   fullName: BOOSE
+- uid: BOOSEAppFinal.MyRect
+  commentId: T:BOOSEAppFinal.MyRect
+  href: BOOSEAppFinal.MyRect.html
+  name: MyRect
+  nameWithType: MyRect
+  fullName: BOOSEAppFinal.MyRect
 - uid: BOOSEAppFinal.MyRect.#ctor*
   commentId: Overload:BOOSEAppFinal.MyRect.#ctor
   href: BOOSEAppFinal.MyRect.html#BOOSEAppFinal_MyRect__ctor

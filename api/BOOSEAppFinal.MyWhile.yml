@@ -6,7 +6,6 @@ items:
   parent: BOOSEAppFinal
   children:
   - BOOSEAppFinal.MyWhile.CheckParameters(System.String[])
-  - BOOSEAppFinal.MyWhile.EvaluateCondition
   - BOOSEAppFinal.MyWhile.Execute
   - BOOSEAppFinal.MyWhile.Set(BOOSE.StoredProgram,System.String)
   langs:
@@ -23,14 +22,11 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: MyWhile
     path: BOOSEAppFinal/MyWhile.cs
-    startLine: 8
+    startLine: 7
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: >-
-    Custom implementation of a WHILE loop.
-
-    Replaces the BOOSE While command.
+  summary: Represents the <code>while</code> command and controls loop execution.
   example: []
   syntax:
     content: 'public class MyWhile : Command, ICommand'
@@ -78,28 +74,24 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Set
     path: BOOSEAppFinal/MyWhile.cs
-    startLine: 18
+    startLine: 16
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: Sets the program and condition parameter for the MyWhile command.
+  summary: Sets the loop condition for the <code>while</code> command.
   example: []
   syntax:
     content: public override void Set(StoredProgram program, string paramList)
     parameters:
     - id: program
       type: BOOSE.StoredProgram
-      description: The stored program to associate with this command.
+      description: The stored program that owns this command.
     - id: paramList
       type: System.String
-      description: The condition string to evaluate for the while loop.
+      description: The condition text supplied to the command.
     content.vb: Public Overrides Sub [Set](program As StoredProgram, paramList As String)
   overridden: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
   overload: BOOSEAppFinal.MyWhile.Set*
-  exceptions:
-  - type: BOOSE.CommandException
-    commentId: T:BOOSE.CommandException
-    description: Thrown if the condition is missing or invalid.
   nameWithType.vb: MyWhile.Set(StoredProgram, String)
   fullName.vb: BOOSEAppFinal.MyWhile.Set(BOOSE.StoredProgram, String)
   name.vb: Set(StoredProgram, String)
@@ -121,16 +113,11 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Execute
     path: BOOSEAppFinal/MyWhile.cs
-    startLine: 32
+    startLine: 28
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: >-
-    Executes the while loop command. Evaluates the loop condition and, if false,
-
-    skips to the command after the matching <xref href="BOOSEAppFinal.MyEnd" data-throw-if-not-resolved="false"></xref>. Throws an exception
-
-    if no matching end is found or if the program is not a <xref href="BOOSEAppFinal.MyStoredProgram" data-throw-if-not-resolved="false"></xref>.
+  summary: Executes the <code>while</code> command and either enters the loop or jumps past it.
   example: []
   syntax:
     content: public override void Execute()
@@ -155,55 +142,24 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: CheckParameters
     path: BOOSEAppFinal/MyWhile.cs
-    startLine: 104
+    startLine: 105
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: Checks the parameters for the MyWhile command.
+  summary: Validates the command parameters for the <code>while</code> command.
   example: []
   syntax:
     content: public override void CheckParameters(string[] parameter)
     parameters:
     - id: parameter
       type: System.String[]
-      description: The parameters to check.
+      description: The parameter list to validate.
     content.vb: Public Overrides Sub CheckParameters(parameter As String())
   overridden: BOOSE.Command.CheckParameters(System.String[])
   overload: BOOSEAppFinal.MyWhile.CheckParameters*
   nameWithType.vb: MyWhile.CheckParameters(String())
   fullName.vb: BOOSEAppFinal.MyWhile.CheckParameters(String())
   name.vb: CheckParameters(String())
-- uid: BOOSEAppFinal.MyWhile.EvaluateCondition
-  commentId: M:BOOSEAppFinal.MyWhile.EvaluateCondition
-  id: EvaluateCondition
-  parent: BOOSEAppFinal.MyWhile
-  langs:
-  - csharp
-  - vb
-  name: EvaluateCondition()
-  nameWithType: MyWhile.EvaluateCondition()
-  fullName: BOOSEAppFinal.MyWhile.EvaluateCondition()
-  type: Method
-  source:
-    remote:
-      path: BOOSEAppFinal/MyWhile.cs
-      branch: main
-      repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
-    id: EvaluateCondition
-    path: BOOSEAppFinal/MyWhile.cs
-    startLine: 114
-  assemblies:
-  - BOOSEAppFinal
-  namespace: BOOSEAppFinal
-  summary: Evaluates the current while loop condition using the previously set condition string.
-  example: []
-  syntax:
-    content: public bool EvaluateCondition()
-    return:
-      type: System.Boolean
-      description: <code>true</code> if the condition evaluates to true; otherwise, <code>false</code>.
-    content.vb: Public Function EvaluateCondition() As Boolean
-  overload: BOOSEAppFinal.MyWhile.EvaluateCondition*
 references:
 - uid: BOOSEAppFinal
   commentId: N:BOOSEAppFinal
@@ -583,12 +539,6 @@ references:
   name: BOOSE
   nameWithType: BOOSE
   fullName: BOOSE
-- uid: BOOSE.CommandException
-  commentId: T:BOOSE.CommandException
-  isExternal: true
-  name: CommandException
-  nameWithType: CommandException
-  fullName: BOOSE.CommandException
 - uid: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
   commentId: M:BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
   parent: BOOSE.Command
@@ -654,19 +604,6 @@ references:
   nameWithType.vb: String
   fullName.vb: String
   name.vb: String
-- uid: BOOSEAppFinal.MyEnd
-  commentId: T:BOOSEAppFinal.MyEnd
-  href: BOOSEAppFinal.MyEnd.html
-  name: MyEnd
-  nameWithType: MyEnd
-  fullName: BOOSEAppFinal.MyEnd
-- uid: BOOSEAppFinal.MyStoredProgram
-  commentId: T:BOOSEAppFinal.MyStoredProgram
-  parent: BOOSEAppFinal
-  href: BOOSEAppFinal.MyStoredProgram.html
-  name: MyStoredProgram
-  nameWithType: MyStoredProgram
-  fullName: BOOSEAppFinal.MyStoredProgram
 - uid: BOOSE.Command.Execute
   commentId: M:BOOSE.Command.Execute
   parent: BOOSE.Command
@@ -756,20 +693,3 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.string
   - name: (
   - name: )
-- uid: BOOSEAppFinal.MyWhile.EvaluateCondition*
-  commentId: Overload:BOOSEAppFinal.MyWhile.EvaluateCondition
-  href: BOOSEAppFinal.MyWhile.html#BOOSEAppFinal_MyWhile_EvaluateCondition
-  name: EvaluateCondition
-  nameWithType: MyWhile.EvaluateCondition
-  fullName: BOOSEAppFinal.MyWhile.EvaluateCondition
-- uid: System.Boolean
-  commentId: T:System.Boolean
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.boolean
-  name: bool
-  nameWithType: bool
-  fullName: bool
-  nameWithType.vb: Boolean
-  fullName.vb: Boolean
-  name.vb: Boolean

@@ -12,6 +12,7 @@ items:
   - BOOSEAppFinal.MyArray
   - BOOSEAppFinal.MyArrayCommand
   - BOOSEAppFinal.MyAssign
+  - BOOSEAppFinal.MyBoolean
   - BOOSEAppFinal.MyCall
   - BOOSEAppFinal.MyCast
   - BOOSEAppFinal.MyCircle
@@ -19,6 +20,7 @@ items:
   - BOOSEAppFinal.MyDrawTo
   - BOOSEAppFinal.MyElse
   - BOOSEAppFinal.MyEnd
+  - BOOSEAppFinal.MyEndIf
   - BOOSEAppFinal.MyEvalCommand
   - BOOSEAppFinal.MyExpressions
   - BOOSEAppFinal.MyFlow
@@ -100,6 +102,12 @@ references:
   name: MyAssign
   nameWithType: MyAssign
   fullName: BOOSEAppFinal.MyAssign
+- uid: BOOSEAppFinal.MyBoolean
+  commentId: T:BOOSEAppFinal.MyBoolean
+  href: BOOSEAppFinal.MyBoolean.html
+  name: MyBoolean
+  nameWithType: MyBoolean
+  fullName: BOOSEAppFinal.MyBoolean
 - uid: BOOSEAppFinal.MyCall
   commentId: T:BOOSEAppFinal.MyCall
   href: BOOSEAppFinal.MyCall.html
@@ -142,6 +150,12 @@ references:
   name: MyEnd
   nameWithType: MyEnd
   fullName: BOOSEAppFinal.MyEnd
+- uid: BOOSEAppFinal.MyEndIf
+  commentId: T:BOOSEAppFinal.MyEndIf
+  href: BOOSEAppFinal.MyEndIf.html
+  name: MyEndIf
+  nameWithType: MyEndIf
+  fullName: BOOSEAppFinal.MyEndIf
 - uid: BOOSEAppFinal.MyEvalCommand
   commentId: T:BOOSEAppFinal.MyEvalCommand
   href: BOOSEAppFinal.MyEvalCommand.html
