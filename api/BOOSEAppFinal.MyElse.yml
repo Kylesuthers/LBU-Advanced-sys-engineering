@@ -22,10 +22,12 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: MyElse
     path: BOOSEAppFinal/MyElse.cs
-    startLine: 4
+    startLine: 7
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: Represents the <code>else</code> command and transfers control to the matching <code>end if</code>.
+  example: []
   syntax:
     content: 'public class MyElse : Command, ICommand'
     content.vb: Public Class MyElse Inherits Command Implements ICommand
@@ -72,18 +74,21 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Set
     path: BOOSEAppFinal/MyElse.cs
-    startLine: 6
+    startLine: 14
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: Sets the command parameters for the <code>else</code> command.
   example: []
   syntax:
     content: public override void Set(StoredProgram program, string paramList)
     parameters:
     - id: program
       type: BOOSE.StoredProgram
+      description: The stored program that owns this command.
     - id: paramList
       type: System.String
+      description: The parameter list supplied to the command.
     content.vb: Public Overrides Sub [Set](program As StoredProgram, paramList As String)
   overridden: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
   overload: BOOSEAppFinal.MyElse.Set*
@@ -108,10 +113,11 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Execute
     path: BOOSEAppFinal/MyElse.cs
-    startLine: 11
+    startLine: 22
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: Executes the <code>else</code> command by jumping to the instruction after the matching <code>end if</code>.
   example: []
   syntax:
     content: public override void Execute()
@@ -136,16 +142,18 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: CheckParameters
     path: BOOSEAppFinal/MyElse.cs
-    startLine: 40
+    startLine: 55
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: Validates the command parameters for the <code>else</code> command.
   example: []
   syntax:
     content: public override void CheckParameters(string[] parameter)
     parameters:
     - id: parameter
       type: System.String[]
+      description: The parameter list to validate.
     content.vb: Public Overrides Sub CheckParameters(parameter As String())
   overridden: BOOSE.Command.CheckParameters(System.String[])
   overload: BOOSEAppFinal.MyElse.CheckParameters*

@@ -22,10 +22,12 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: MyIf
     path: BOOSEAppFinal/MyIf.cs
-    startLine: 4
+    startLine: 7
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: Represents the <code>if</code> command and controls conditional branching.
+  example: []
   syntax:
     content: 'public class MyIf : Command, ICommand'
     content.vb: Public Class MyIf Inherits Command Implements ICommand
@@ -72,18 +74,21 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Set
     path: BOOSEAppFinal/MyIf.cs
-    startLine: 8
+    startLine: 16
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: Sets the condition used by the <code>if</code> command.
   example: []
   syntax:
     content: public override void Set(StoredProgram program, string paramList)
     parameters:
     - id: program
       type: BOOSE.StoredProgram
+      description: The stored program that owns this command.
     - id: paramList
       type: System.String
+      description: The condition text supplied to the command.
     content.vb: Public Overrides Sub [Set](program As StoredProgram, paramList As String)
   overridden: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
   overload: BOOSEAppFinal.MyIf.Set*
@@ -108,10 +113,11 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Execute
     path: BOOSEAppFinal/MyIf.cs
-    startLine: 17
+    startLine: 28
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: Executes the <code>if</code> command and jumps past the matching <code>else</code> or <code>end if</code> when false.
   example: []
   syntax:
     content: public override void Execute()
@@ -136,16 +142,18 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: CheckParameters
     path: BOOSEAppFinal/MyIf.cs
-    startLine: 90
+    startLine: 110
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: Validates the command parameters for the <code>if</code> command.
   example: []
   syntax:
     content: public override void CheckParameters(string[] parameter)
     parameters:
     - id: parameter
       type: System.String[]
+      description: The parameter list to validate.
     content.vb: Public Overrides Sub CheckParameters(parameter As String())
   overridden: BOOSE.Command.CheckParameters(System.String[])
   overload: BOOSEAppFinal.MyIf.CheckParameters*

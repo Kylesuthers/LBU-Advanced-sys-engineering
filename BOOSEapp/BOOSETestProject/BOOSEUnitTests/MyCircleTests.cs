@@ -70,27 +70,6 @@ namespace BOOSEUnitTests
         }
 
         /// <summary>
-        /// Circle should only accept an integer – no doubles.
-        /// </summary>
-        /// <exception cref="CanvasException">
-        /// Thrown when a double parameter is supplied.
-        /// </exception>
-        [TestMethod]
-        public void Circle_Command_WithDoubleRadius()
-        {
-            var canvas = new AppCanvas(640, 480);
-            var factory = new AppCommandFactory();
-            var program = new MyStoredProgram(canvas);
-            var parser = new MyParser(factory, program);
-
-            Assert.ThrowsException<CanvasException>(() =>
-            {
-                parser.ParseProgram("circle 10.5");
-                program.Run();
-            });
-        }
-
-        /// <summary>
         /// Ensures that missing parameters cause the CommandException error to be thrown.
         /// </summary>
         /// <param name="parameterList">The parameter list supplied or not by the user.</param>

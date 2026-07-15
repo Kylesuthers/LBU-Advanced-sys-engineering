@@ -26,10 +26,7 @@ items:
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: >-
-    Represents the end of a while loop in the BOOSE program.
-
-    Handles control flow for exiting or repeating a loop based on the condition.
+  summary: Represents the END command in the BOOSE application, which marks the end of a WHILE loop block.
   example: []
   syntax:
     content: 'public class MyEnd : Command, ICommand'
@@ -77,18 +74,24 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Set
     path: BOOSEAppFinal/MyEnd.cs
-    startLine: 11
+    startLine: 16
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: >-
+    Sets the <xref href="BOOSEAppFinal.MyEnd" data-throw-if-not-resolved="false"></xref> command for the specified <code class="paramref">program</code>.
+
+    This command does not accept any parameters; any provided parameters are ignored.
   example: []
   syntax:
     content: public override void Set(StoredProgram program, string paramList)
     parameters:
     - id: program
       type: BOOSE.StoredProgram
+      description: The program to associate with this command.
     - id: paramList
       type: System.String
+      description: The parameter list (ignored).
     content.vb: Public Overrides Sub [Set](program As StoredProgram, paramList As String)
   overridden: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
   overload: BOOSEAppFinal.MyEnd.Set*
@@ -113,16 +116,24 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Execute
     path: BOOSEAppFinal/MyEnd.cs
-    startLine: 17
+    startLine: 26
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: >-
+    Executes the <xref href="BOOSEAppFinal.MyEnd" data-throw-if-not-resolved="false"></xref> command, which searches backwards for a matching <xref href="BOOSEAppFinal.MyWhile" data-throw-if-not-resolved="false"></xref> command.
+
+    If a matching <xref href="BOOSEAppFinal.MyWhile" data-throw-if-not-resolved="false"></xref> is found, the program counter jumps back to it; otherwise, execution continues.
   example: []
   syntax:
     content: public override void Execute()
     content.vb: Public Overrides Sub Execute()
   overridden: BOOSE.Command.Execute
   overload: BOOSEAppFinal.MyEnd.Execute*
+  exceptions:
+  - type: BOOSE.StoredProgramException
+    commentId: T:BOOSE.StoredProgramException
+    description: Thrown if the associated program is not a <xref href="BOOSEAppFinal.MyStoredProgram" data-throw-if-not-resolved="false"></xref>.
 - uid: BOOSEAppFinal.MyEnd.CheckParameters(System.String[])
   commentId: M:BOOSEAppFinal.MyEnd.CheckParameters(System.String[])
   id: CheckParameters(System.String[])
@@ -145,12 +156,17 @@ items:
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
+  summary: >-
+    Checks the parameters for the <xref href="BOOSEAppFinal.MyEnd" data-throw-if-not-resolved="false"></xref> command.
+
+    This command never takes parameters, so any passed parameters are ignored.
   example: []
   syntax:
     content: public override void CheckParameters(string[] parameter)
     parameters:
     - id: parameter
       type: System.String[]
+      description: The parameters to check (ignored).
     content.vb: Public Overrides Sub CheckParameters(parameter As String())
   overridden: BOOSE.Command.CheckParameters(System.String[])
   overload: BOOSEAppFinal.MyEnd.CheckParameters*
@@ -536,6 +552,12 @@ references:
   name: BOOSE
   nameWithType: BOOSE
   fullName: BOOSE
+- uid: BOOSEAppFinal.MyEnd
+  commentId: T:BOOSEAppFinal.MyEnd
+  href: BOOSEAppFinal.MyEnd.html
+  name: MyEnd
+  nameWithType: MyEnd
+  fullName: BOOSEAppFinal.MyEnd
 - uid: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
   commentId: M:BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
   parent: BOOSE.Command
@@ -601,6 +623,25 @@ references:
   nameWithType.vb: String
   fullName.vb: String
   name.vb: String
+- uid: BOOSEAppFinal.MyWhile
+  commentId: T:BOOSEAppFinal.MyWhile
+  href: BOOSEAppFinal.MyWhile.html
+  name: MyWhile
+  nameWithType: MyWhile
+  fullName: BOOSEAppFinal.MyWhile
+- uid: BOOSEAppFinal.MyStoredProgram
+  commentId: T:BOOSEAppFinal.MyStoredProgram
+  parent: BOOSEAppFinal
+  href: BOOSEAppFinal.MyStoredProgram.html
+  name: MyStoredProgram
+  nameWithType: MyStoredProgram
+  fullName: BOOSEAppFinal.MyStoredProgram
+- uid: BOOSE.StoredProgramException
+  commentId: T:BOOSE.StoredProgramException
+  isExternal: true
+  name: StoredProgramException
+  nameWithType: StoredProgramException
+  fullName: BOOSE.StoredProgramException
 - uid: BOOSE.Command.Execute
   commentId: M:BOOSE.Command.Execute
   parent: BOOSE.Command

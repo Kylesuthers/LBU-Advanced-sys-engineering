@@ -1,5 +1,6 @@
 ﻿using BOOSE;
 using System.Globalization;
+using System.Text;
 
 namespace BOOSEAppFinal
 {
@@ -31,7 +32,11 @@ namespace BOOSEAppFinal
 
             string output;
 
-            if (MyVariables.Exists(expr))
+            if (ContainsStringLiteral(expr))
+            {
+                output = EvaluateTextExpression(expr);
+            }
+            else if (MyVariables.Exists(expr))
             {
                 output = MyVariables.Get(expr).ToString(CultureInfo.InvariantCulture);
             }
@@ -42,6 +47,38 @@ namespace BOOSEAppFinal
             }
 
             AppCanvas.Current.WriteText(output);
+        }
+
+        private static bool ContainsStringLiteral(string expression)
+        {
+            return expression.Contains('\"');
+        }
+
+        private string EvaluateTextExpression(string expression)
+        {
+            var parts = expression.Split('+', System.StringSplitOptions.RemoveEmptyEntries);
+            var builder = new StringBuilder();
+
+            foreach (var part in parts)
+            {
+                string token = part.Trim();
+
+                if (token.Length >= 2 && token.StartsWith('\"') && token.EndsWith('\"'))
+                {
+                    builder.Append(token[1..^1]);
+                    continue;
+                }
+
+                if (MyVariables.Exists(token))
+                {
+                    builder.Append(MyVariables.Get(token).ToString(CultureInfo.InvariantCulture));
+                    continue;
+                }
+
+                builder.Append(MyExpressions.Evaluate(token).ToString(CultureInfo.InvariantCulture));
+            }
+
+            return builder.ToString();
         }
 
         /// <summary>

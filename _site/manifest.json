@@ -106,7 +106,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEAppFinal.MyArrayCommand",
-      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyArrayCommand.yml\" sourcestartlinenumber=\"1\">Creates an integer array.\nUsage: array name size</p>\n"
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyArrayCommand.yml\" sourcestartlinenumber=\"1\">Creates an array.\nSupported syntax:\narray name size\narray int name size\narray real name size</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -121,6 +121,20 @@
       "IsMRef": true,
       "Title": "BOOSEAppFinal.MyAssign",
       "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyAssign.yml\" sourcestartlinenumber=\"1\">Represents a custom assignment command in the BOOSE language.\nThis command allows variables to be assigned values using expressions (e.g., x = 10 or x = y + 5).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyBoolean.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyBoolean.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyBoolean",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyBoolean.yml\" sourcestartlinenumber=\"1\">Declares or assigns a boolean variable.\nSupports: <code>boolean x = true</code>, <code>boolean x = false</code>, <code>boolean x = flag1 &amp;&amp; flag2</code></p>\n"
     },
     {
       "type": "ManagedReference",
@@ -162,7 +176,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEAppFinal.MyCircle",
-      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyCircle.yml\" sourcestartlinenumber=\"1\">Represents the Circle command, which drawing a circle\nusing the provided radius at the current canvas position.</p>\n"
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyCircle.yml\" sourcestartlinenumber=\"1\">Represents the Circle command, which draws a circle\nusing the provided radius at the current canvas position.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -204,7 +218,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEAppFinal.MyElse",
-      "Summary": null
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyElse.yml\" sourcestartlinenumber=\"1\">Represents the <code>else</code> command and transfers control to the matching <code>end if</code>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -218,7 +232,21 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEAppFinal.MyEnd",
-      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyEnd.yml\" sourcestartlinenumber=\"1\">Represents the end of a while loop in the BOOSE program.\nHandles control flow for exiting or repeating a loop based on the condition.</p>\n"
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyEnd.yml\" sourcestartlinenumber=\"1\">Represents the END command in the BOOSE application, which marks the end of a WHILE loop block.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEAppFinal.MyEndIf.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BOOSEAppFinal.MyEndIf.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEAppFinal.MyEndIf",
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyEndIf.yml\" sourcestartlinenumber=\"1\">Represents the MyEndIf command, which marks the end of a conditional block in a stored program.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -288,7 +316,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEAppFinal.MyIf",
-      "Summary": null
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyIf.yml\" sourcestartlinenumber=\"1\">Represents the <code>if</code> command and controls conditional branching.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -456,7 +484,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEAppFinal.MyVariables",
-      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyVariables.yml\" sourcestartlinenumber=\"1\">Provides a static collection of named double variables and methods to manage them.</p>\n"
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyVariables.yml\" sourcestartlinenumber=\"1\">Provides a static collection of named variables and methods to manage them.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -470,7 +498,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEAppFinal.MyWhile",
-      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyWhile.yml\" sourcestartlinenumber=\"1\">Custom implementation of a WHILE loop.\nReplaces the BOOSE While command.</p>\n"
+      "Summary": "<p sourcefile=\"api/BOOSEAppFinal.MyWhile.yml\" sourcestartlinenumber=\"1\">Represents the <code>while</code> command and controls loop execution.</p>\n"
     },
     {
       "type": "ManagedReference",

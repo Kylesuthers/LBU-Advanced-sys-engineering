@@ -1,39 +1,39 @@
 ﻿using BOOSE;
+using System.Diagnostics;
 
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Represents the Circle command, which drawing a circle
+    /// Represents the Circle command, which draws a circle
     /// using the provided radius at the current canvas position.
     /// </summary>
     public class MyCircle : CommandOneParameter
     {
-        /// <summary>
-        /// Holds the radius value after the parameters have been processed.
-        /// </summary>
-        private int radius;
-
-        // Store expression for variable/expression support.
-        private string radiusExpr = "";
+        private string radiusExpr = string.Empty;
 
         /// <summary>
-        /// Creates a new instance of <see cref="MyCircle"/>.
+        /// Initializes a new instance of the <see cref="MyCircle"/> class.
         /// </summary>
         public MyCircle() : base()
         {
         }
 
+        public override void Set(StoredProgram program, string paramList)
+        {
+            base.Set(program, paramList);
+
+            radiusExpr = (paramList ?? string.Empty).Trim();
+            Debug.WriteLine($"[MyCircle.Set] radiusExpr='{radiusExpr}'");
+        }
+
         /// <summary>
-        /// Checks and captures the radius expression.
-        /// Supports spaced expressions such as <c>count * 10</c>.
+        /// Checks that the parameters for the Circle command are valid.
+        /// Throws a <see cref="CommandException"/> if the radius parameter is missing or invalid.
         /// </summary>
-        /// <param name="parameterList">The parameter tokens the user entered.</param>
-        /// <exception cref="CommandException">
-        /// Thrown if no radius expression is provided.
-        /// </exception>
+        /// <param name="parameterList">The list of parameters to check.</param>
+        /// <exception cref="CommandException">Thrown when the radius parameter is missing or invalid.</exception>
         public override void CheckParameters(string[] parameterList)
         {
-            // Accept expressions with spaces (e.g. "count * 10").
             radiusExpr = string.Join(" ", parameterList).Trim();
 
             if (string.IsNullOrWhiteSpace(radiusExpr))
@@ -41,29 +41,39 @@ namespace BOOSEAppFinal
         }
 
         /// <summary>
-        /// Runs the Circle command.
-        /// Checks the parameter is valid, then draws a circle
-        /// at the pens current position.
+        /// Executes the Circle command, evaluating the radius expression and drawing a circle
+        /// with the resulting radius at the current canvas position.
         /// </summary>
-        /// <exception cref="CanvasException">
-        /// Thrown if the radius is not a positive whole number.
-        /// </exception>
         public override void Execute()
         {
-            double value;
+            Debug.WriteLine($"[MyCircle.Execute] radiusExpr='{radiusExpr}'");
 
-            if (MyVariables.Exists(radiusExpr))
-                value = MyVariables.Get(radiusExpr);
+            double radiusValue;
+
+            if (double.TryParse(radiusExpr, out double literal))
+            {
+                radiusValue = literal;
+            }
             else
-                value = MyExpressions.Evaluate(radiusExpr);
+            {
+                try
+                {
+                    radiusValue = MyVariables.Get(radiusExpr);
+                    Debug.WriteLine($"[MyCircle.Execute] radius from MyVariables = {radiusValue}");
+                }
+                catch
+                {
+                    radiusValue = MyExpressions.Evaluate(radiusExpr, Program as MyStoredProgram);
+                    Debug.WriteLine($"[MyCircle.Execute] radius from MyExpressions = {radiusValue}");
+                }
+            }
 
-            if (value % 1 != 0)
-                throw new CanvasException("Circle command does not accept decimal values.");
+            Debug.WriteLine($"[MyCircle.Execute] final radiusValue={radiusValue}");
 
-            radius = (int)value;
+            if (radiusValue < 1)
+                throw new CanvasException("Circle radius must be positive");
 
-            if (radius < 1)
-                throw new CanvasException("Circle radius must be a positive number.");
+            int radius = (int)System.Math.Round(radiusValue, MidpointRounding.AwayFromZero);
 
             Canvas.Circle(radius, false);
         }

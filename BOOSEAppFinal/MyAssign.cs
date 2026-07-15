@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using BOOSE;
 
 namespace BOOSEAppFinal
@@ -31,6 +32,8 @@ namespace BOOSEAppFinal
         {
             base.Set(program, paramList);
 
+            Debug.WriteLine($"[MyAssign.Set] paramList='{paramList}'");
+
             var parts = paramList.Split('=');
 
             if (parts.Length != 2)
@@ -38,6 +41,8 @@ namespace BOOSEAppFinal
 
             name = parts[0].Trim();
             expr = parts[1].Trim();
+
+            Debug.WriteLine($"[MyAssign.Set] name='{name}', expr='{expr}'");
         }
 
         /// <summary>
@@ -45,7 +50,9 @@ namespace BOOSEAppFinal
         /// </summary>
         public override void Execute()
         {
+            Debug.WriteLine($"[MyAssign.Execute] name='{name}', expr='{expr}'");
             double value = GetValue(expr);
+            Debug.WriteLine($"[MyAssign.Execute] value={value}");
             MyVariables.Set(name, value);
         }
 

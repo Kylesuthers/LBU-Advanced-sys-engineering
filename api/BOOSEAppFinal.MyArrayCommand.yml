@@ -22,14 +22,20 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: MyArrayCommand
     path: BOOSEAppFinal/MyArrayCommand.cs
-    startLine: 8
+    startLine: 14
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
   summary: >-
-    Creates an integer array.
+    Creates an array.
 
-    Usage: array name size
+    Supported syntax:
+
+    array name size
+
+    array int name size
+
+    array real name size
   example: []
   syntax:
     content: 'public class MyArrayCommand : Command, ICommand'
@@ -77,21 +83,19 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Set
     path: BOOSEAppFinal/MyArrayCommand.cs
-    startLine: 18
+    startLine: 23
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: Sets the parameters for the array command.
+  summary: Parses parameters for the array command.
   example: []
   syntax:
     content: public override void Set(StoredProgram program, string paramList)
     parameters:
     - id: program
       type: BOOSE.StoredProgram
-      description: The stored program context.
     - id: paramList
       type: System.String
-      description: The parameter list containing the array name and size.
     content.vb: Public Overrides Sub [Set](program As StoredProgram, paramList As String)
   overridden: BOOSE.Command.Set(BOOSE.StoredProgram,System.String)
   overload: BOOSEAppFinal.MyArrayCommand.Set*
@@ -116,11 +120,11 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Execute
     path: BOOSEAppFinal/MyArrayCommand.cs
-    startLine: 32
+    startLine: 62
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: Executes the command to create an integer array with the specified name and size.
+  summary: Executes the command and creates the array.
   example: []
   syntax:
     content: public override void Execute()
@@ -145,18 +149,17 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: CheckParameters
     path: BOOSEAppFinal/MyArrayCommand.cs
-    startLine: 45
+    startLine: 115
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
-  summary: Checks the parameters for the array command. (No implementation required.)
+  summary: Parameter checks are handled in Set().
   example: []
   syntax:
     content: public override void CheckParameters(string[] parameter)
     parameters:
     - id: parameter
       type: System.String[]
-      description: The parameters to check.
     content.vb: Public Overrides Sub CheckParameters(parameter As String())
   overridden: BOOSE.Command.CheckParameters(System.String[])
   overload: BOOSEAppFinal.MyArrayCommand.CheckParameters*

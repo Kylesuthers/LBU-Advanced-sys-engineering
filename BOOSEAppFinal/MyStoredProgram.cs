@@ -6,6 +6,8 @@ using BOOSE;
 
 namespace BOOSEAppFinal
 {
+
+    /// https://thunderous-torrone-b5cc9b.netlify.app/
     /// <summary>
     /// Represents a stored program containing commands, variables, methods, and output management for execution.
     /// </summary>
@@ -46,6 +48,7 @@ namespace BOOSEAppFinal
             PC = 0;
             ClearVariables();
             ClearOutput();
+            ArrayStore.Instance.Clear();
         }
 
         /// <summary>

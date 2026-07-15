@@ -22,7 +22,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: MyReal
     path: BOOSEAppFinal/MyReal.cs
-    startLine: 7
+    startLine: 8
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -74,7 +74,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Set
     path: BOOSEAppFinal/MyReal.cs
-    startLine: 18
+    startLine: 19
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -113,7 +113,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Execute
     path: BOOSEAppFinal/MyReal.cs
-    startLine: 44
+    startLine: 48
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -142,7 +142,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: CheckParameters
     path: BOOSEAppFinal/MyReal.cs
-    startLine: 62
+    startLine: 68
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal

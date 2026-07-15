@@ -21,7 +21,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: MyExpressions
     path: BOOSEAppFinal/MyExpressions.cs
-    startLine: 10
+    startLine: 11
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -58,7 +58,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Evaluate
     path: BOOSEAppFinal/MyExpressions.cs
-    startLine: 18
+    startLine: 19
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal
@@ -99,7 +99,7 @@ items:
       repo: https://github.com/ASE2025repos/ase-boose-assignment-Kylesuthers.git
     id: Evaluate
     path: BOOSEAppFinal/MyExpressions.cs
-    startLine: 29
+    startLine: 30
   assemblies:
   - BOOSEAppFinal
   namespace: BOOSEAppFinal

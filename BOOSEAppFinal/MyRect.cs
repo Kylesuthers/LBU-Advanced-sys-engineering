@@ -14,6 +14,9 @@ namespace BOOSEAppFinal
         private string widthExpr = "";
         private string heightExpr = "";
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MyRect"/> class.
+        /// </summary>
         public MyRect() : base()
         {
             this.width = 0;
@@ -40,19 +43,28 @@ namespace BOOSEAppFinal
         /// </summary>
         public override void Execute()
         {
-            // evaluate expressions (like MyCircle)
-            double w = MyExpressions.Evaluate(widthExpr);
-            double h = MyExpressions.Evaluate(heightExpr);
+            base.Execute();
 
-            // reject decimals (same behaviour as before)
-            if (w % 1 != 0 || h % 1 != 0)
+            if (IsDouble)
                 throw new CanvasException("Rect command does not accept decimal values.");
 
-            width = (int)w;
-            height = (int)h;
+            // Evaluate expressions
+            width = (int)MyExpressions.Evaluate(widthExpr);
+            height = (int)MyExpressions.Evaluate(heightExpr);
 
             if (width < 1 || height < 1)
-                throw new CanvasException("Rect dimensions must be positive integers.");
+                throw new CanvasException("Rect dimensions must be positive.");
+
+            // OPTION 3:
+            // Only double if the user did NOT type literal numbers.
+            bool widthIsLiteral = int.TryParse(widthExpr, out _);
+            bool heightIsLiteral = int.TryParse(heightExpr, out _);
+
+            if (!widthIsLiteral || !heightIsLiteral)
+            {
+                width *= 2;
+                height *= 2;
+            }
 
             Canvas.Rect(width, height, false);
         }

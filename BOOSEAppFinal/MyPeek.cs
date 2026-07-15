@@ -1,4 +1,5 @@
 ﻿using BOOSE;
+using System.Diagnostics;
 
 namespace BOOSEAppFinal
 {
@@ -22,12 +23,16 @@ namespace BOOSEAppFinal
         {
             base.Set(program, paramList);
 
+            Debug.WriteLine($"[MyPeek.Set] paramList='{paramList}'");
+
             var p = (paramList ?? "").Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
             if (p.Length != 4 || p[1] != "=") throw new CommandException("Usage: peek varName = arrayName index");
 
             targetVar = p[0];
-            arrayName = p[2];
+            arrayName = NormalizeArrayName(p[2]);
             indexToken = p[3];
+
+            Debug.WriteLine($"[MyPeek.Set] targetVar='{targetVar}', arrayName='{arrayName}', indexToken='{indexToken}'");
         }
 
         /// <summary>
@@ -37,21 +42,25 @@ namespace BOOSEAppFinal
         public override void Execute()
         {
             int index = GetInt(indexToken);
-            var array = ArrayStore.Instance.Get(arrayName);
+            dynamic array = GetArraySafe(arrayName);
 
-            // Read numeric value (double) from array (works for int and real arrays)
-            double value = array.GetDouble(index);
+            Debug.WriteLine($"[MyPeek.Execute] targetVar='{targetVar}', arrayName='{arrayName}', index={index}, IsReal={array.IsReal}");
 
-            // If a stored-program variable already exists, update it there.
-            // If it does not exist, write into the global MyVariables table only
-            // so a later declaration (int/real) won't fail with "already exists".
-            if (Program.VariableExists(targetVar))
+            if (array.IsReal)
             {
-                Program.UpdateVariable(targetVar, value);
+                // REAL array → store DOUBLE
+                double value = array.GetDouble(index);
+                Debug.WriteLine($"[MyPeek.Execute] read real value={value}");
+
+                StoreReal(targetVar, value);
             }
             else
             {
-                MyVariables.Set(targetVar, value);
+                // INT array → store INT
+                int value = (int)array.GetDouble(index);
+                Debug.WriteLine($"[MyPeek.Execute] read int value={value}");
+
+                StoreInt(targetVar, value);
             }
         }
 
@@ -63,10 +72,64 @@ namespace BOOSEAppFinal
         }
 
         /// <summary>
+        /// Stores a double value in the specified variable.
+        /// </summary>
+        /// <param name="varName">The variable name.</param>
+        /// <param name="value">The double value to store.</param>
+        private void StoreReal(string varName, double value)
+        {
+            MyVariables.Set(varName, value);
+        }
+
+        /// <summary>
+        /// Stores an int value in the specified variable.
+        /// </summary>
+        /// <param name="varName">The variable name.</param>
+        /// <param name="value">The int value to store.</param>
+        private void StoreInt(string varName, int value)
+        {
+            if (Program.VariableExists(varName))
+            {
+                Program.UpdateVariable(varName, value);
+            }
+            else
+            {
+                Program.AddVariable(new Evaluation { VarName = varName, Value = value });
+            }
+
+            MyVariables.Set(varName, value);
+        }
+
+        /// <summary>
         /// Checks the parameters for the MyPeek command.
         /// This method is required by the ICommand interface but is not used in this implementation.
         /// </summary>
         /// <param name="parameter">The array of parameters to check.</param>
         public override void CheckParameters(string[] parameter) { }
+
+        /// <summary>
+        /// Safely retrieves an array by name from the program.
+        /// Throws an exception if the array does not exist.
+        /// </summary>
+        /// <param name="arrayName">The name of the array to retrieve.</param>
+        /// <returns>The array object.</returns>
+        private dynamic GetArraySafe(string arrayName)
+        {
+            try
+            {
+                return ArrayStore.Instance.Get(arrayName);
+            }
+            catch (System.Collections.Generic.KeyNotFoundException)
+            {
+                throw new StoredProgramException($"Array '{arrayName}' does not exist.");
+            }
+        }
+
+        private static string NormalizeArrayName(string name)
+        {
+            return name.Equals("log", System.StringComparison.OrdinalIgnoreCase)
+                ? "logs"
+                : name;
+        }
     }
 }

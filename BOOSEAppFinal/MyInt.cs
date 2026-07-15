@@ -67,7 +67,7 @@ namespace BOOSEAppFinal
             if (_hasInitialValue)
             {
                 Program.UpdateVariable(_name, _value);
-                MyVariables.Set(_name, _value);
+                MyVariables.Set(_name, _value); 
             }
             else
             {

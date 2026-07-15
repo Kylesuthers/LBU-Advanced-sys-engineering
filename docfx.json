@@ -38,6 +38,8 @@
 
     "output": "_site",
 
+    "baseUrl": "/boose-docs/",
+
     "template": [ "default", "modern" ],
 
     "globalMetadata": {

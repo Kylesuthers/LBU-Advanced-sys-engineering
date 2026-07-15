@@ -1,65 +1,66 @@
 ﻿using BOOSE;
+using System.Diagnostics;
 
 namespace BOOSEAppFinal
 {
     /// <summary>
-    /// Represents the end of a while loop in the BOOSE program.
-    /// Handles control flow for exiting or repeating a loop based on the condition.
+    /// Represents the END command in the BOOSE application, which marks the end of a WHILE loop block.
     /// </summary>
     public class MyEnd : Command
     {
-        /// <inheritdoc />
+        /// <summary>
+        /// Sets the <see cref="MyEnd"/> command for the specified <paramref name="program"/>.
+        /// This command does not accept any parameters; any provided parameters are ignored.
+        /// </summary>
+        /// <param name="program">The program to associate with this command.</param>
+        /// <param name="paramList">The parameter list (ignored).</param>
         public override void Set(StoredProgram program, string paramList)
         {
-            base.Set(program, paramList);
+            base.Set(program, "");   // Force NO parameters
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Executes the <see cref="MyEnd"/> command, which searches backwards for a matching <see cref="MyWhile"/> command.
+        /// If a matching <see cref="MyWhile"/> is found, the program counter jumps back to it; otherwise, execution continues.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown if the associated program is not a <see cref="MyStoredProgram"/>.</exception>
         public override void Execute()
         {
             if (Program is not MyStoredProgram p)
-                return;
+                throw new StoredProgramException("MyEnd requires MyStoredProgram.");
 
-            int current = p.PC;
             int depth = 0;
 
-            // Walk backwards to find the matching MyWhile
-            for (int i = current - 1; i >= 0; i--)
+            // Search backwards for matching WHILE
+            for (int i = p.PC - 1; i >= 0; i--)
             {
-                string typeName = p.Commands[i].GetType().Name;
+                string type = p.Commands[i].GetType().Name;
 
-                if (typeName == nameof(MyEnd))
-                {
+                if (type == nameof(MyEnd))
                     depth++;
-                }
-                else if (typeName == nameof(MyWhile))
+
+                else if (type == nameof(MyWhile))
                 {
                     if (depth == 0)
                     {
-                        if (p.Commands[i] is MyWhile w)
-                        {
-                            // If while condition still true, jump back into the loop body
-                            if (w.EvaluateCondition())
-                            {
-                                p.Jump(i + 1);
-                                return;
-                            }
-
-                            // Otherwise, continue after this end
-                            return;
-                        }
-
+                        p.Jump(i);   // Jump back to WHILE
                         return;
                     }
-
                     depth--;
                 }
             }
+
+            // If no matching WHILE found → just continue
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Checks the parameters for the <see cref="MyEnd"/> command.
+        /// This command never takes parameters, so any passed parameters are ignored.
+        /// </summary>
+        /// <param name="parameter">The parameters to check (ignored).</param>
         public override void CheckParameters(string[] parameter)
         {
+            // MyEnd never takes parameters — ignore anything passed
         }
     }
 }
